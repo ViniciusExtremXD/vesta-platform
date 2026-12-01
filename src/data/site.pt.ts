@@ -110,9 +110,9 @@ export const waMessages: typeof en.waMessages = {
   hero: 'Olá, Vinícius! Conheci a Vesta e quero um preço de site para a minha empresa.',
   visibility: 'Olá, Vinícius! Quero ajuda para a minha empresa ser encontrada no Google. Meu site é: ',
   pricing: {
-    landing: 'Olá, Vinícius! Quero uma análise de preço grátis para uma landing page.',
-    google: 'Olá, Vinícius! Quero uma análise de preço grátis para uma landing page + Google.',
-    complete: 'Olá, Vinícius! Quero uma análise de preço grátis para um site completo.',
+    landing: 'Olá, Vinícius! Quero um orçamento grátis para uma landing page.',
+    google: 'Olá, Vinícius! Quero um orçamento grátis para uma landing page + Google.',
+    complete: 'Olá, Vinícius! Quero um orçamento grátis para um site completo.',
   },
   care: 'Olá, Vinícius! Quero saber sobre o plano Care.',
   founding: 'Olá, Vinícius! Quero saber sobre uma vaga de cliente fundador.',
@@ -207,10 +207,10 @@ export const primaryCta: typeof en.primaryCta = {
 };
 
 export const webCta: typeof en.webCta = {
-  label: 'Peça um preço no WhatsApp',
+  label: 'Peça um orçamento no WhatsApp',
   text: waMessages.hero,
   href: wa(waMessages.hero),
-  price: 'Análise grátis',
+  price: 'Orçamento grátis',
 };
 
 export const generalCta: typeof en.generalCta = {
@@ -923,7 +923,7 @@ export const websitesPage: typeof en.websitesPage = {
   seo: {
     title: 'Criação de sites · Vesta',
     description:
-      'A Vesta cria sites de alto padrão para empresas, novos ou refeitos, e os prepara para aparecer no Google. Todo preço começa com uma análise grátis.',
+      'A Vesta cria sites de alto padrão para empresas, novos ou refeitos, e os prepara para aparecer no Google. Todo preço começa com um orçamento grátis.',
   },
 };
 
@@ -940,8 +940,8 @@ export const hero: typeof en.hero = {
   lead: 'A Vesta cria sites para empresas, novos ou refeitos, e os prepara para aparecer no Google.',
   primary: { label: 'Peça um preço no WhatsApp', text: waMessages.hero },
   secondary: { label: 'Ver pacotes', href: '#pricing' },
-  email: { label: 'Enviar e-mail', subject: 'Análise de preço de site' },
-  micro: 'Todo projeto começa com uma análise de preço grátis. Você fala com o fundador, que desenvolve cada site.',
+  email: { label: 'Enviar e-mail', subject: 'Orçamento de site' },
+  micro: 'Todo projeto começa com um orçamento grátis. Você fala com o fundador, que desenvolve cada site.',
   status: 'Respostas de seg a sex, 9h–18h, horário de São Paulo (UTC−3).',
   plate: {
     url: concept.domain,
@@ -967,7 +967,7 @@ export const specBand: typeof en.specBand = {
   cells: [
     {
       value: 'Grátis',
-      unit: 'Análise',
+      unit: 'Orçamento',
       caption: 'Todo preço começa olhando a sua empresa e o site atual.',
       count: null,
     },
@@ -1257,7 +1257,7 @@ export const testDrive: typeof en.testDrive = {
 
 /* --------------------------------------------------------- 5.7 packages */
 
-const priceOnAnalysis = 'Preço sob análise';
+const priceOnAnalysis = 'Sob orçamento';
 const [landingEn, googleEn, completeEn] = en.packages;
 /* Brazil: one starting price for every package, no ceiling. The dial and the
    JSON-LD are drawn from these numbers. */
@@ -1281,7 +1281,7 @@ export const packages: Package[] = [
       { text: 'Títulos, descrições e Search Console configurados', confirmed: true },
       { text: 'Código e contas entregues a você', confirmed: true },
     ],
-    cta: 'Pedir análise de preço →',
+    cta: 'Pedir orçamento →',
     waText: waMessages.pricing.landing,
     configure: { label: 'Configurar', href: landingEn.configure.href },
     optionLabel: 'Landing page',
@@ -1304,7 +1304,7 @@ export const packages: Package[] = [
       { text: 'Perfil da Empresa no Google configurado', confirmed: true },
       { text: 'Relatório do Lighthouse no lançamento', confirmed: true },
     ],
-    cta: 'Pedir análise de preço →',
+    cta: 'Pedir orçamento →',
     waText: waMessages.pricing.google,
     configure: { label: 'Configurar', href: googleEn.configure.href },
     optionLabel: 'Landing page + Google',
@@ -1331,7 +1331,7 @@ export const packages: Package[] = [
       { text: 'Perfil da Empresa no Google configurado', confirmed: true },
       { text: 'Contato direto com o fundador do começo ao fim', confirmed: true },
     ],
-    cta: 'Pedir análise de preço →',
+    cta: 'Pedir orçamento →',
     waText: waMessages.pricing.complete,
     configure: { label: 'Configurar', href: completeEn.configure.href },
     optionLabel: 'Site completo',
@@ -1349,14 +1349,14 @@ export function getPackage(id: PackageId): Package {
 export const pricing: typeof en.pricing = {
   id: 'pricing',
   label: { index: '06', name: 'Preços' },
-  h2: 'Três pacotes. Uma análise de preço grátis.',
-  lead: 'Conte à Vesta o que a empresa precisa. O preço sai de uma análise grátis e é fechado por escrito antes de o trabalho começar.',
+  h2: 'Três pacotes. Um orçamento grátis.',
+  lead: 'Conte à Vesta o que a empresa precisa. O preço sai de um orçamento grátis e é fechado por escrito antes de o trabalho começar.',
   rangeNote: {
     title: 'Quanto custa um site',
-    text: 'Sites a partir de R$\u00a0497, com domínio e hospedagem no primeiro ano. O valor final é combinado antes de o trabalho começar.',
+    text: 'Sites a partir de R$\u00a0497, com domínio e hospedagem no primeiro ano. A partir do segundo ano, a renovação de domínio e hospedagem começa em R$\u00a0147 por ano. O valor final é combinado antes de o trabalho começar.',
     range: 'A partir de R$\u00a0497',
   },
-  analysisCta: 'Pedir análise de preço',
+  analysisCta: 'Pedir orçamento',
   priceLabel: priceOnAnalysis,
   differentiator:
     'Uma landing page é uma página para uma oferta. Um site completo tem uma página para cada serviço e unidade, com orçamento antes de o trabalho começar.',
@@ -1402,7 +1402,7 @@ export const compare: typeof en.compare = {
 
 export const care: typeof en.care = {
   title: 'Cuidado depois do lançamento.',
-  body: 'Hospedagem, monitoramento, atualizações e um relatório mensal curto. O domínio e a hospedagem do primeiro ano já vêm no preço do site. O preço do plano é definido junto com o seu projeto.',
+  body: 'Hospedagem, monitoramento, atualizações e um relatório mensal curto. O domínio e a hospedagem do primeiro ano já vêm no preço do site. A partir do segundo ano, a renovação de domínio e hospedagem começa em R$\u00a0147 por ano. O preço do plano é definido junto com o seu projeto.',
   priced: 'junto com o projeto',
   cta: { label: 'Perguntar sobre o plano Care →', text: waMessages.care },
 };
@@ -1448,7 +1448,7 @@ function buildSheetRows(sel: ConfigSelection): SheetRow[] {
     { key: 'package', label: 'Pacote', value: p.name, note: null },
     { key: 'start', label: 'Ponto de partida', value: start, note: null },
     { key: 'options', label: 'Opções', value: sel.care ? 'Plano Care' : 'Nenhuma', note: null },
-    { key: 'price', label: 'Preço', value: 'Análise de preço grátis', note: sel.care ? 'Care orçado com o projeto' : 'A partir de R$\u00a0497, com domínio e hospedagem no 1º ano' },
+    { key: 'price', label: 'Preço', value: 'Orçamento grátis', note: sel.care ? 'Care orçado com o projeto' : 'A partir de R$\u00a0497, com domínio e hospedagem no 1º ano; renovação a partir de R$\u00a0147/ano' },
     { key: 'delivery', label: 'Prazo', value: p.daysLabel, note: null },
     { key: 'payment', label: 'Pagamento', value: 'Pix: 50% no início, 50% na entrega', note: null },
   ];
@@ -1656,7 +1656,7 @@ export const faq: typeof en.faq = [
   },
   {
     q: 'Quanto custa?',
-    a: 'Os sites começam em R$\u00a0497, com domínio e hospedagem no primeiro ano. O valor final é combinado por escrito antes de o trabalho começar.',
+    a: 'Os sites começam em R$\u00a0497, com domínio e hospedagem no primeiro ano. A partir do segundo ano, a renovação de domínio e hospedagem começa em R$\u00a0147 por ano. O valor final é combinado por escrito antes de o trabalho começar.',
     confirmed: true,
   },
   {
@@ -1716,7 +1716,7 @@ export const faq: typeof en.faq = [
 
 export const finale: typeof en.finale = {
   id: 'finale',
-  h2: 'Envie seu site atual. Receba uma análise de preço grátis.',
+  h2: 'Envie seu site atual. Receba um orçamento grátis.',
   body: 'Cole o link, ou o nome da empresa se ainda não houver site. Quem responde é quem faria o site.',
   intentsLabel: 'Do que você precisa?',
   intents: [
@@ -1730,7 +1730,7 @@ export const finale: typeof en.finale = {
     text: waMessages.hero,
     withIntent: (intentLabel: string): string => `Abrir WhatsApp: ${intentLabel}`,
   },
-  email: { label: 'E-mail', address: contact.email.address, aria: 'Enviar e-mail ao Vinícius em', subject: 'Análise de preço de site' },
+  email: { label: 'E-mail', address: contact.email.address, aria: 'Enviar e-mail ao Vinícius em', subject: 'Orçamento de site' },
   number: {
     display: contact.whatsapp.display,
     copy: 'Copiar número',
@@ -1954,7 +1954,7 @@ export const work: typeof en.work = {
   },
   label: { index: null, name: 'Projetos' },
   h1: 'Trabalhos de clientes, publicados com permissão.',
-  lead: 'Cada case exige a permissão do cliente e números medidos. Os três primeiros projetos estão sendo feitos agora.',
+  lead: 'Cada case exige a permissão do cliente e números medidos. Há três vagas abertas para os primeiros projetos.',
   founding: {
     title: founding.title,
     cta: founding.cta,
@@ -1997,7 +1997,7 @@ export const conceptPage: typeof en.conceptPage = {
   layers: { title: 'As seis camadas' },
   pricing: {
     title: 'Como seria o preço',
-    text: 'Este escopo seria um site completo, com preço definido depois de uma análise grátis.',
+    text: 'Este escopo seria um site completo, com preço definido depois de um orçamento grátis.',
     cta: { label: 'Pedir um orçamento no WhatsApp →', text: waMessages.pricing.complete },
   },
   study: {
@@ -2014,9 +2014,9 @@ export const conceptPage: typeof en.conceptPage = {
     pricing: {
       kicker: 'Preço',
       title: 'Como seria o preço',
-      line: 'Preço definido depois de uma análise grátis.',
-      text: 'Este escopo seria um site completo. O preço sai de uma análise grátis e é fechado por escrito antes de o trabalho começar.',
-      cta: 'Pedir análise de preço',
+      line: 'Preço definido depois de um orçamento grátis.',
+      text: 'Este escopo seria um site completo. O preço sai de um orçamento grátis e é fechado por escrito antes de o trabalho começar.',
+      cta: 'Pedir orçamento',
       mail: 'Ou escreva por e-mail',
     },
     next: { label: 'Próximo estudo', all: 'Os cinco estudos' },
@@ -2028,7 +2028,7 @@ export const conceptPage: typeof en.conceptPage = {
 export const privacy: typeof en.privacy = {
   seo: {
     title: 'Privacidade · Vesta',
-    description: 'O que este site coleta (estatísticas anônimas de visita pelo Google Analytics) e como pedir à Vesta os seus dados.',
+    description: 'O que este site coleta (estatísticas de visita pelo Google Analytics, só com a sua permissão) e como pedir à Vesta os seus dados.',
   },
   h1: 'Privacidade',
   updated: en.privacy.updated,
@@ -2046,7 +2046,8 @@ export const privacy: typeof en.privacy = {
       id: 'collects',
       title: 'O que este site coleta',
       paragraphs: [
-        'Este site usa o Google Tag Manager e o Google Analytics para contar visitas e ver quais botões levam a uma conversa (por exemplo, um clique no WhatsApp ou no e-mail). O Google pode gravar cookies para isso. Não há tags de publicidade nem de remarketing, e nada do que você digita no configurador é enviado.',
+        'Este site usa o Google Tag Manager e o Google Analytics para contar visitas e ver quais botões levam a uma conversa (por exemplo, um clique no WhatsApp ou no e-mail). Cookies de medição só são gravados se você aceitar no aviso; sem a sua permissão, o Google recebe apenas sinais sem cookies, com dados técnicos da visita. Não há tags de publicidade nem de remarketing, e nada do que você digita no configurador é enviado.',
+        'A sua escolha fica guardada neste navegador e pode ser mudada a qualquer momento pelo botão abaixo.',
         'As fontes são servidas pelo próprio site, não por terceiros.',
       ],
       links: [{ label: 'Como o Google usa os dados ↗', href: en.privacy.clauses[1].links[0].href }],

@@ -15,7 +15,7 @@ import Arrow from '../components/ui/Arrow.astro';
 import { isExternal } from '../lib/url';
 import { useI18n } from '../i18n';
 
-const { t, date, href } = useI18n(Astro.url);
+const { t, ui, date, href } = useI18n(Astro.url);
 const { privacy } = t;
 
 const clauses = privacy.clauses.map((c, i) => ({ ...c, n: String(i + 1).padStart(2, '0') }));
@@ -61,6 +61,11 @@ const bare = (s: string) => s.replace(/\s*↗\s*$/, '');
                   {c.paragraphs.map((p) => (
                     <p>{p}</p>
                   ))}
+                  {c.id === 'collects' && (
+                    <button type="button" class="tlink pv-cookie" data-cookie-open>
+                      <span>{ui.cookie.change}</span>
+                    </button>
+                  )}
                   {c.links.length > 0 && (
                     <ul class="pv-links">
                       {c.links.map((l) => (
@@ -129,6 +134,15 @@ const bare = (s: string) => s.replace(/\s*↗\s*$/, '');
 </script>
 
 <style>
+  .pv-cookie {
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
   .pv {
     position: relative;
     padding-block: clamp(3.5rem, 2rem + 5vw, 7rem) var(--section-y);

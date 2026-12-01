@@ -42,6 +42,15 @@ const en = {
       `Concept ${c.number} is a study by Vesta for a fictional ${c.niche.toLowerCase()}. It is not client work.`,
   },
   work: { clientWork: 'Client work', conceptMail: (niche: string) => `Price analysis · ${niche}` },
+  /** LGPD notice (CookieNotice.astro) and the button on the privacy page. */
+  cookie: {
+    label: 'Cookie notice',
+    text: 'Visits are measured with Google Analytics only if you allow it.',
+    more: 'Learn more',
+    reject: 'Decline',
+    accept: 'Accept',
+    change: 'Change my cookie choice',
+  },
   /** 404: the links under the number. */
   whereToGo: 'Where to go',
   ld: {
@@ -90,7 +99,15 @@ const pt: typeof en = {
     steps: 'Ir para uma camada',
     caption: (c) => `O Conceito ${c.number} é um estudo da Vesta para ${ptNiche[c.id]}. Não é trabalho para cliente.`,
   },
-  work: { clientWork: 'Trabalhos para clientes', conceptMail: (niche) => `Análise de preço · ${niche}` },
+  work: { clientWork: 'Trabalhos para clientes', conceptMail: (niche) => `Orçamento · ${niche}` },
+  cookie: {
+    label: 'Aviso de cookies',
+    text: 'As visitas só são medidas pelo Google Analytics se você permitir.',
+    more: 'Saiba mais',
+    reject: 'Recusar',
+    accept: 'Aceitar',
+    change: 'Mudar minha escolha de cookies',
+  },
   whereToGo: 'Para onde ir',
   ld: {
     areaServed: ['Brasil', 'Mundo todo'],

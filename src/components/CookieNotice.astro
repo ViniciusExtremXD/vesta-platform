@@ -1,0 +1,139 @@
+---
+/**
+ * Aviso de cookies (LGPD) with Google Consent Mode v2: measurement cookies only
+ * after the visitor accepts (the denied default is set in Base.astro, before
+ * Tag Manager). A compact bar, never a wall. Any [data-cookie-open] element
+ * opens it again (the privacy page has one).
+ */
+import { useI18n } from '../i18n';
+
+const { ui, href } = useI18n(Astro.url);
+const c = ui.cookie;
+---
+
+<aside class="cookie" data-cookie-bar aria-label={c.label} hidden>
+  <p class="cookie-text">{c.text} <a href={href('/privacy/')}>{c.more}</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn" data-cookie-choice="denied">{c.reject}</button>
+    <button type="button" class="cookie-btn cookie-yes" data-cookie-choice="granted">{c.accept}</button>
+  </div>
+</aside>
+
+<script>
+  const KEY = 'vesta-consent';
+  const bar = document.querySelector<HTMLElement>('[data-cookie-bar]');
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+
+  function saved(): string | null {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function open() {
+    if (!bar) return;
+    bar.hidden = false;
+    requestAnimationFrame(() => bar.classList.add('is-in'));
+  }
+
+  function choose(value: 'granted' | 'denied') {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch {
+      /* private mode: just close */
+    }
+    w.gtag?.('consent', 'update', { analytics_storage: value });
+    if (!bar) return;
+    bar.classList.remove('is-in');
+    bar.hidden = true;
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = (e.target as Element | null)?.closest<HTMLElement>('[data-cookie-choice], [data-cookie-open]');
+    if (!t) return;
+    if (t.hasAttribute('data-cookie-open')) open();
+    else choose(t.dataset.cookieChoice === 'granted' ? 'granted' : 'denied');
+  });
+
+  if (!saved()) window.setTimeout(open, 1200);
+</script>
+
+<style>
+  .cookie {
+    position: fixed;
+    inset-inline: 8px;
+    bottom: calc(64px + env(safe-area-inset-bottom)); /* above the phone sticky bar */
+    z-index: calc(var(--z-sticky-bar) + 1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 12px 14px;
+    color: var(--starlight);
+    background-color: var(--night);
+    border: 1px solid var(--line-dark-strong);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    transform: translate3d(0, 14px, 0);
+    transition: transform 520ms var(--ease-expo);
+  }
+
+  .cookie[hidden] {
+    display: none;
+  }
+
+  .cookie.is-in {
+    transform: none;
+  }
+
+  .cookie-text {
+    flex: 1 1 220px;
+    margin: 0;
+    color: var(--starlight);
+  }
+
+  .cookie-text a {
+    color: var(--lilac);
+    text-underline-offset: 3px;
+  }
+
+  .cookie-actions {
+    display: flex;
+    gap: 8px;
+    margin-inline-start: auto;
+  }
+
+  .cookie-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--starlight);
+    background: transparent;
+    border: 1px solid var(--line-dark-strong);
+    cursor: pointer;
+  }
+
+  .cookie-yes {
+    color: #fff;
+    background-color: var(--violet);
+    border-color: var(--violet);
+  }
+
+  @media (min-width: 768px) {
+    .cookie {
+      inset-inline: 0;
+      bottom: 20px;
+      width: max-content;
+      max-width: min(640px, calc(100% - 40px));
+      margin-inline: auto;
+      flex-wrap: nowrap;
+    }
+
+    .cookie-text {
+      flex: 1 1 auto;
+    }
+  }
+</style>
