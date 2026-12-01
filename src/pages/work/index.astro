@@ -20,12 +20,12 @@ import ConceptPlate from '../../components/ConceptPlate.astro';
 import SplitText from '../../components/ui/SplitText.astro';
 import Expand from '../../components/ui/Expand.astro';
 import Cosmos from '../../components/Cosmos.astro';
-import { concepts } from '../../data/concepts';
 import Arrow from '../../components/ui/Arrow.astro';
 import WaGlyph from '../../components/ui/WaGlyph.astro';
-import { TODO_SITE_CASES } from '../../components/work/verticals';
-import { work, founding, wa } from '../../data/site';
-import { url } from '../../lib/url';
+import { useI18n } from '../../i18n';
+
+const { locale, t, ui, concepts, href } = useI18n(Astro.url);
+const { work, founding, wa, webCta } = t;
 
 const cases = (await getCollection('cases'))
   .filter((c) => c.data.confirmed)
@@ -41,11 +41,13 @@ const slots = founding.slots.map((s) => ({
 }));
 ---
 
-<Base title={work.seo.title} description={work.seo.description} canonical="/work/">
+<Base title={work.seo.title} description={work.seo.description} canonical="/work/" cta={webCta}>
   <PageHead label={work.label.name} h1={work.h1} lead={work.lead} layout="split" />
 
   {/* ------------------------------------------------ founding clients */}
-  <section class="s-paper section wf" data-nav-theme="light" aria-labelledby="wf-title">
+  {/* Portuguese is taller: the scene entrance's tilt can then poke a pixel past
+      a narrow phone while it moves, so that section clips sideways */}
+  <section class="s-paper section wf" data-nav-theme="light" aria-labelledby="wf-title" style={locale === 'pt' ? 'overflow-x: clip' : undefined}>
     <div class="wrap g" data-scene="soft">
       <div class="wf-copy">
         <SplitText as="h2" id="wf-title" class="d2 wf-title" text={work.founding.title} />
@@ -86,7 +88,7 @@ const slots = founding.slots.map((s) => ({
     cases.length > 0 && (
       <section class="s-void section wk" data-nav-theme="dark" aria-labelledby="wk-title">
         <div class="wrap">
-          <SplitText as="h2" id="wk-title" class="d2 wk-title" text={TODO_SITE_CASES.listTitle} />
+          <SplitText as="h2" id="wk-title" class="d2 wk-title" text={ui.work.clientWork} />
           <ol class="wk-list">
             {cases.map((c, i) => (
               <CaseRow index={i} slug={c.id} data={c.data} />
@@ -114,7 +116,7 @@ const slots = founding.slots.map((s) => ({
         {
           concepts.map((c, i) => (
             <li class:list={['wg-item', i % 2 ? 'wg-item--l' : 'wg-item--r']} data-wg style={`--side:${i % 2 ? -1 : 1}`}>
-              <a class="wg-card" href={url(c.href)} data-reveal="fade">
+              <a class="wg-card" href={href(c.href)} data-reveal="fade">
                 <span class="wg-stage" aria-hidden="true" data-tilt="6" data-wg-light>
                   <span class="wg-before">
                     <ConceptPlate concept={c.id} mode="static" state="before" bar={false} />

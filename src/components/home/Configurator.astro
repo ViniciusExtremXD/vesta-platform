@@ -39,9 +39,12 @@ import Arrow from '../ui/Arrow.astro';
 import WaGlyph from '../ui/WaGlyph.astro';
 import MailGlyph from '../ui/MailGlyph.astro';
 import ConceptPlate from '../ConceptPlate.astro';
-import { configure, hero, packages, pricing, getPackage, wa, mail, type ConfigSelection } from '../../data/site';
-import { concepts } from '../../data/concepts';
+import type { ConfigSelection } from '../../data/site';
 import type { ConceptPalette } from '../../data/concepts';
+import { useI18n } from '../../i18n';
+
+const { t, concepts } = useI18n(Astro.url);
+const { configure, hero, packages, pricing, getPackage, wa, mail } = t;
 
 const d = configure.defaults;
 const p0 = getPackage(d.packageId);

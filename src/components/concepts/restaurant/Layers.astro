@@ -18,8 +18,10 @@
  * flickers and the pasta steams (transform/opacity only, paused offscreen).
  * Everything draws in --u (one reference px of the 760 × 475 drawing).
  */
-import { restaurant, ombra } from '../../../data/concepts/restaurant';
+import { useI18n } from '../../../i18n';
 
+const { art } = useI18n(Astro.url);
+const { restaurant, ombra } = art;
 const A = restaurant.after;
 const lines = A.headline.split(/(?<=\.)\s+/);
 

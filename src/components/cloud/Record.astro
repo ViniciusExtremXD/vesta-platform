@@ -11,8 +11,9 @@
 import SectionLabel from '../ui/SectionLabel.astro';
 import SplitText from '../ui/SplitText.astro';
 import Arrow from '../ui/Arrow.astro';
-import { record, contact, confirmedOnly } from '../../data/site';
+import { useI18n } from '../../i18n';
 
+const { record, contact, confirmedOnly } = useI18n(Astro.url).t;
 const roles = confirmedOnly(record.experience);
 const creds = confirmedOnly(record.credentials);
 const show = roles.length > 0 || creds.length > 0;

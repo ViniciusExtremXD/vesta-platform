@@ -273,8 +273,9 @@ function startCounter(el: HTMLElement): void {
   const decimals = Number(el.dataset.countDecimals ?? 0);
   const prefix = el.dataset.countPrefix ?? '';
   const suffix = el.dataset.countSuffix ?? '';
+  const locale = document.documentElement.lang.startsWith('pt') ? 'pt-BR' : 'en-US';
   const fmt = (n: number) =>
-    prefix + n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
+    prefix + n.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
 
   if (isReduced()) {
     el.textContent = fmt(target);
@@ -500,36 +501,19 @@ function initScroll(): void {
 }
 
 /* ---------------------------------------------------------------------- */
-/* 5. pointer: magnetic (fine pointers only)                              */
+/* 5. pointer: tilt and button gleam (fine pointers only)                 */
 /* ---------------------------------------------------------------------- */
 
 function initPointer(): void {
   if (!window.matchMedia('(pointer: fine)').matches) return;
 
-  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-    const strength = Number(el.dataset.magnetic || 0.2);
-    const clampPx = 8;
-    el.addEventListener('pointermove', (e) => {
-      if (isReduced()) return;
-      const r = el.getBoundingClientRect();
-      const gx = Math.max(-clampPx, Math.min(clampPx, (e.clientX - (r.left + r.width / 2)) * strength));
-      const gy = Math.max(-clampPx, Math.min(clampPx, (e.clientY - (r.top + r.height / 2)) * strength));
-      el.classList.add('is-pulling');
-      setVar(el, '--mag-x', `${gx.toFixed(1)}px`);
-      setVar(el, '--mag-y', `${gy.toFixed(1)}px`);
-    });
-    const reset = () => {
-      el.classList.remove('is-pulling');
-      setVar(el, '--mag-x', '0px');
-      setVar(el, '--mag-y', '0px');
-    };
-    el.addEventListener('pointerleave', reset);
-    el.addEventListener('blur', reset);
-  });
+  /* No magnetic pull (owner, Dec/2026: calmer, more executive). Buttons stay
+     put; [data-magnetic] is kept as a marker and has no motion of its own. */
 
   /* 3D tilt toward the pointer: [data-tilt] or [data-tilt="6"] (max degrees) */
   document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
-    const max = Number(el.dataset.tilt || 5);
+    /* half the authored angle: a calmer tilt */
+    const max = Number(el.dataset.tilt || 5) * 0.5;
     el.addEventListener('pointermove', (e) => {
       if (isReduced()) return;
       const r = el.getBoundingClientRect();

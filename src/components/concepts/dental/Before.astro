@@ -13,18 +13,20 @@
  * anchors: src/data/concepts/dental.ts. Sizes use --u (one reference px of
  * the 760 × 475 drawing).
  */
-import { dental, dentalArt } from '../../../data/concepts/dental';
+import { useI18n } from '../../../i18n';
 
 export interface Props {
   class?: string;
 }
 const { class: cls = '' } = Astro.props;
 
+const { art, pick } = useI18n(Astro.url);
+const { dental, dentalArt } = art;
 const B = dental.before;
 const X = dentalArt.before;
 
 /* drawing-only strings (period copy, fictional business) */
-const T = {
+const T = pick({
   bubble: ['New Patients', 'Welcome!'],
   pager: ['1', '2', '3', '4'],
   intro:
@@ -47,7 +49,30 @@ const T = {
   tipHead: 'Tip of the Month',
   tip: 'Replace your toothbrush every three months, or after a cold!',
   rights: 'Copyright © 2016. All Rights Reserved.',
-};
+}, {
+  bubble: ['Novos pacientes', 'Bem-vindos!'],
+  pager: ['1', '2', '3', '4'],
+  intro:
+    'A Pellwood Dental oferece cuidado completo para toda a família em um ambiente acolhedor. Novos pacientes são sempre bem-vindos! Ligue hoje para agendar.',
+  banner: '★ Convênios aceitos ★ Horários à noite ★ Urgências no mesmo dia ★',
+  hoursHead: 'Horários',
+  hours: [
+    ['Seg – Qui', '8h – 17h'],
+    ['Sexta', '8h – 14h'],
+    ['Sábado', 'Hora marcada'],
+    ['Domingo', 'Fechado'],
+  ],
+  formsHead: 'Novos pacientes',
+  formsText: 'Ganhe tempo! Imprima e preencha antes da consulta:',
+  facebook: 'Siga a Pellwood no Facebook',
+  kidsHead: 'Cantinho kids!',
+  kidsText: 'Desenhos para colorir e curiosidades!',
+  galleryHead: 'Sorrisos',
+  gallery: 'Em breve!',
+  tipHead: 'Dica do mês',
+  tip: 'Troque a escova a cada três meses, ou depois de um resfriado!',
+  rights: 'Copyright © 2016. Todos os direitos reservados.',
+});
 
 const toothPath =
   'M13 4.2C10.6 2.2 7.6 1.6 5.2 2.8 2.2 4.3 1.4 8.2 2.6 12c.9 2.8 1.6 5.2 2 8.4.4 3 .9 5.6 2.6 5.6 2 0 2.2-3 2.8-6 .5-2.4 1.4-3.6 3-3.6s2.5 1.2 3 3.6c.6 3 .8 6 2.8 6 1.7 0 2.2-2.6 2.6-5.6.4-3.2 1.1-5.6 2-8.4 1.2-3.8.4-7.7-2.6-9.2C18.4 1.6 15.4 2.2 13 4.2Z';

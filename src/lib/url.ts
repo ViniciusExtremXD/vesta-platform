@@ -26,10 +26,10 @@ export function absolute(pathname: string, site: URL | undefined): string {
   return new URL(url(pathname), origin).href;
 }
 
-/** "September 22, 2026" */
-export function formatDate(date: Date | string): string {
+/** "September 22, 2026" ('pt-BR': "22 de setembro de 2026") */
+export function formatDate(date: Date | string, locale = 'en-US'): string {
   const d = typeof date === 'string' ? new Date(date) : date;
-  return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
 }
 
 export function isoDate(date: Date | string): string {

@@ -14,8 +14,10 @@
  * Each layer is position:absolute; inset:0 inside its positioned parent and
  * draws in --u units (one reference px of a 760×475 drawing).
  */
-import { halden } from '../../../data/concepts/halden';
+import { useI18n } from '../../../i18n';
 
+const { art } = useI18n(Astro.url);
+const { halden } = art;
 const A = halden.after;
 ---
 

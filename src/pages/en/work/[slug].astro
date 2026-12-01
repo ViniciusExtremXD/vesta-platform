@@ -1,0 +1,8 @@
+---
+/* /en/work/<case>/ in English: the same page and the same routes as /work/<case>/. */
+import Page, { getStaticPaths as paths } from '../../work/[slug].astro';
+
+export const getStaticPaths = paths;
+---
+
+<Page {...Astro.props} />

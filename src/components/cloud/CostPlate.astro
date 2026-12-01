@@ -18,8 +18,10 @@
  *   1900+ each finding is struck, then its fix lands (140ms apart)
  * Default styles are the final state, so no-JS and motion-off read complete.
  */
-import { costPlate } from '../../data/site';
+import { useI18n } from '../../i18n';
 
+const { t, ui } = useI18n(Astro.url);
+const { costPlate } = t;
 const n = costPlate.bars.length;
 const at = costPlate.reviewAfter / n;
 ---
@@ -62,7 +64,7 @@ const at = costPlate.reviewAfter / n;
               <span class="cpl-name">{f.name}</span>
               <span class="cpl-was">
                 <s class="cpl-before">{f.before}</s>
-                <span class="visually-hidden">, now </span>
+                <span class="visually-hidden">{ui.now}</span>
                 <span class="cpl-after">{f.after}</span>
               </span>
             </li>

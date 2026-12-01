@@ -15,8 +15,12 @@ import Base from '../layouts/Base.astro';
 import Cosmos from '../components/Cosmos.astro';
 import Arrow from '../components/ui/Arrow.astro';
 import WaGlyph from '../components/ui/WaGlyph.astro';
-import { notFound } from '../data/site';
-import { url } from '../lib/url';
+import { useI18n } from '../i18n';
+
+/* GitHub Pages serves this one file for every missing URL, in the default
+   language. */
+const { t, ui, href } = useI18n(Astro.url);
+const { notFound } = t;
 
 const digits = notFound.numeral.split('');
 /* orbit ellipse in a 1000 × 400 box, tilted −24° about its centre (the
@@ -83,10 +87,10 @@ const PY = +(CY + RY * Math.sin(T)).toFixed(1);
 
     <div class="wrap g nf-foot">
       <p class="lead nf-text" data-load style="--d:900ms">{notFound.text}</p>
-      <nav class="nf-links" aria-label="Where to go" data-load style="--d:1000ms">
+      <nav class="nf-links" aria-label={ui.whereToGo} data-load style="--d:1000ms">
         {
           notFound.links.map((l) => (
-            <a class="tlink" href={url(l.href)}>
+            <a class="tlink" href={href(l.href)}>
               <span>{l.label}</span>
               <Arrow />
             </a>

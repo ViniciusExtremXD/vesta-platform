@@ -19,21 +19,24 @@ import SplitText from '../ui/SplitText.astro';
 import Arrow from '../ui/Arrow.astro';
 import WaGlyph from '../ui/WaGlyph.astro';
 import Expand from '../ui/Expand.astro';
-import { visibility as v, concept, wa, getPackage } from '../../data/site';
 import type { PackageId } from '../../data/site';
 import measured from '../../data/measurements.json';
+import { useI18n } from '../../i18n';
+
+const { t, ui, info } = useI18n(Astro.url);
+const { visibility: v, concept, wa, getPackage } = t;
 
 const shortDate = (iso: string) =>
-  new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+  new Intl.DateTimeFormat(info.format, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 
 /* Aria-only / illustration-only strings (kept here, next to the drawing). */
 const TODO_SITE = {
   /** role="img" label for the panel. */
-  panelAria: `Illustration: a search for "${v.panel.query}". The result for Halden Roofing, a fictional business, goes from a page called "Home" to a clear title, description, opening hours, questions, a map listing, a speed check and tracked calls.`,
+  panelAria: ui.visibility.panelAria(v.panel.query),
   /** Small label inside the query field. */
-  queryLabel: 'Query',
+  queryLabel: ui.visibility.query,
   /** Under the "Speed" gauge label. The number is this page's measured score. */
-  gaugeNote: ['Lighthouse, mobile', `This page · ${shortDate(measured.date)}`],
+  gaugeNote: [ui.visibility.lighthouse, ui.visibility.thisPage(shortDate(measured.date))],
 };
 
 const STEPS = 6;

@@ -30,9 +30,9 @@
  * Progress: the orbit planet replaces the 2px [data-progress] line from
  * Base.astro, which is hidden below (one indicator, not two).
  */
-import { nav, navUi, mobileMenu, primaryCta, contact, mail } from '../data/site';
 import type { Link, PageCta } from '../data/site';
-import { url } from '../lib/url';
+import { useI18n } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
 import Logo from './Logo.astro';
 import Cosmos from './Cosmos.astro';
 import WaGlyph from './ui/WaGlyph.astro';
@@ -40,17 +40,19 @@ import MailGlyph from './ui/MailGlyph.astro';
 import Arrow from './ui/Arrow.astro';
 
 export interface Props {
-  /** Page-level action (Base `cta`); defaults to the Azure practice's. */
+  /** Page-level action (Base `cta`); defaults to the one for both fronts. */
   cta?: Link & PageCta;
 }
-const { cta = primaryCta } = Astro.props;
+const { t, ui, href: to } = useI18n(Astro.url);
+const { nav, navUi, mobileMenu, generalCta, contact, mail } = t;
+const { cta = generalCta } = Astro.props;
 const menuCta = Astro.props.cta ?? mobileMenu.cta;
 
 const path = Astro.url.pathname;
 /** Page links only; home-section anchors are tracked live by the script. */
 const isCurrent = (href: string) => {
   if (href.includes('#')) return false;
-  const full = url(href);
+  const full = to(href);
   return path === full || (href !== '/' && path.startsWith(full));
 };
 
@@ -69,7 +71,7 @@ const ORY = 4.6;
 
 <header class="nav" data-nav data-theme="dark">
   <div class="nav-in wrap">
-    <a class="nav-home" href={url('/')} aria-label={navUi.homeAria} data-nav-home>
+    <a class="nav-home" href={to('/')} aria-label={navUi.homeAria} data-nav-home>
       <span class="nav-logo">
         <Logo eager alt="" height={36} />
       </span>
@@ -111,14 +113,14 @@ const ORY = 4.6;
       </svg>
     </a>
 
-    <nav class="nav-primary" aria-label="Primary">
+    <nav class="nav-primary" aria-label={ui.primaryNav}>
       <ul class="nav-links">
         {
           nav.map((item, n) => (
-            <li style={`--n:${n}`}>
+            <li style={`--n:${n}`} class:list={[item.front ? 'is-front' : 'is-other', !item.front && nav[n - 1]?.front && 'is-split']}>
               <a
                 class="nav-link"
-                href={url(item.href)}
+                href={to(item.href)}
                 data-section={item.section ?? undefined}
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
               >
@@ -139,6 +141,8 @@ const ORY = 4.6;
     </nav>
 
     <div class="nav-actions">
+      <LangSwitch class="nav-lang" />
+
       <a class="btn btn-sm btn-line nav-btn nav-mail" href={mailHref} aria-label={navUi.emailAria} data-magnetic=".3">
         <span class="nav-btn-in">
           <MailGlyph size={16} />
@@ -210,12 +214,12 @@ const ORY = 4.6;
     </div>
 
     <div class="menu-in wrap">
-      <nav class="menu-nav" aria-label="Menu">
+      <nav class="menu-nav" aria-label={ui.menuNav}>
         <ul class="menu-list">
           {
             mobileMenu.links.map((l, i) => (
               <li class="menu-item" style={`--i:${i}`}>
-                <a class="menu-link" href={url(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                <a class="menu-link" href={to(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined}>
                   <span class="menu-idx-mask" aria-hidden="true">
                     <span class="menu-idx label num">{l.index}</span>
                   </span>
@@ -246,6 +250,7 @@ const ORY = 4.6;
           </a>
         </div>
         <div class="menu-meta">
+          <LangSwitch class="menu-lang" />
           <a class="tlink menu-li" href={mobileMenu.linkedin.href} target="_blank" rel="noopener">
             {linkedinLabel}
             <Arrow dir="up-right" size={12} />
@@ -412,9 +417,8 @@ const ORY = 4.6;
     }
   }
 
-  /* --------------------------------------------------- the letter roll */
-  /* Each letter carries its twin one line below (::after). On hover or
-     keyboard focus the pair rolls up, one letter after the next. */
+  /* --------------------------------------------------- the letter box */
+  /* Labels are split per letter for the load entrance; no hover motion. */
 
   .roll {
     display: inline-flex;
@@ -436,18 +440,6 @@ const ORY = 4.6;
     position: absolute;
     left: 0;
     top: calc(100% + 0.3em);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .nav-link:hover .rc,
-    .nav-btn:hover .rc {
-      transform: translate3d(0, calc(-100% - 0.3em), 0);
-    }
-  }
-
-  .nav-link:focus-visible .rc,
-  .nav-btn:focus-visible .rc {
-    transform: translate3d(0, calc(-100% - 0.3em), 0);
   }
 
   /* ------------------------------------------------------ desktop links */
@@ -478,8 +470,25 @@ const ORY = 4.6;
   }
 
   .nav-link.is-active,
-  .nav-link[aria-current='page'] {
+  .nav-link[aria-current='page'],
+  .is-front .nav-link {
     color: var(--fg);
+  }
+
+  .nav-links .is-split {
+    position: relative;
+    margin-inline-start: 6px;
+    padding-inline-start: 6px;
+  }
+
+  .nav-links .is-split::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(50% - 8px);
+    width: 1px;
+    height: 16px;
+    background-color: var(--line-dark-strong);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -522,6 +531,11 @@ const ORY = 4.6;
     align-items: center;
     flex: 0 0 auto;
     gap: 8px;
+  }
+
+  /* phones: the switcher lives in the menu */
+  .nav-actions :global(.nav-lang) {
+    display: none;
   }
 
   .nav-btn {
@@ -640,35 +654,86 @@ const ORY = 4.6;
       display: inline-flex;
     }
 
+    .nav-actions :global(.nav-lang) {
+      display: flex;
+    }
+
     .nav-menu {
       margin-inline-start: 12px;
     }
   }
 
   @media (min-width: 1100px) {
-    .nav-in {
-      display: grid;
-      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-      column-gap: var(--gap);
-    }
-
-    .nav-home {
-      grid-column: 1 / span 3;
-      justify-self: start;
-    }
-
+    /* logo | the two fronts · the rest (centred in the room left) | actions */
     .nav-primary {
-      display: block;
-      grid-column: 5 / span 5;
-    }
-
-    .nav-actions {
-      grid-column: 10 / -1;
-      justify-self: end;
+      display: flex;
+      justify-content: center;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .nav-menu {
       display: none;
+    }
+
+    .nav-link {
+      padding-inline: 11px;
+      white-space: nowrap;
+    }
+
+    /* the tracking lives on the label (.label), so it is set there */
+    .nav-link .nav-label {
+      letter-spacing: 0.12em;
+    }
+
+    .nav-actions {
+      gap: 10px;
+    }
+  }
+
+  /* below 1320px the email button keeps only its glyph */
+  @media (min-width: 1100px) and (max-width: 1319px) {
+    .nav-mail {
+      width: 40px;
+      padding: 0;
+    }
+
+    .nav-mail .nav-btn-text {
+      display: none;
+    }
+
+    .nav-link {
+      padding-inline: 8px;
+    }
+
+    .nav-link .nav-label {
+      letter-spacing: 0.08em;
+    }
+  }
+
+  /* longer Portuguese labels: drop the orbit mark to make room */
+  @media (min-width: 1100px) and (max-width: 1319px) {
+    :global(html:lang(pt-BR)) .nav-sep,
+    :global(html:lang(pt-BR)) .nav-orbit {
+      display: none;
+    }
+
+    :global(html:lang(pt-BR)) .nav-link {
+      padding-inline: 7px;
+    }
+
+    :global(html:lang(pt-BR)) .nav-link .nav-label {
+      letter-spacing: 0.05em;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .nav-link {
+      padding-inline: 16px;
+    }
+
+    .nav-link .nav-label {
+      letter-spacing: 0.18em;
     }
   }
 
@@ -944,7 +1009,7 @@ const ORY = 4.6;
   .menu-txt {
     display: block;
     font-stretch: var(--wd-display);
-    font-size: 2.5rem;
+    font-size: clamp(1.75rem, 7.6vw, 2.5rem);
     font-weight: 600;
     line-height: 1.04;
     letter-spacing: -0.025em;
@@ -1085,7 +1150,7 @@ const ORY = 4.6;
   .menu-meta {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: var(--s-8) var(--s-24);
   }
@@ -1264,9 +1329,8 @@ const ORY = 4.6;
       spinAt = performance.now();
       requestFrame();
     };
-    // one lap as the page arrives, and one whenever the wordmark is hovered
+    // one lap as the page arrives
     window.setTimeout(lap, 380);
-    if (fine.matches) nav.querySelector('[data-nav-home]')?.addEventListener('pointerenter', lap);
   }
 
   /* ------------------------------------------------------------------ */

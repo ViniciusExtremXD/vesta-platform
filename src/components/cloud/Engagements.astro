@@ -15,13 +15,14 @@ import Arrow from '../ui/Arrow.astro';
 import WaGlyph from '../ui/WaGlyph.astro';
 import MailGlyph from '../ui/MailGlyph.astro';
 import Expand from '../ui/Expand.astro';
-import { engagements, contact, wa, mail, confirmedOnly } from '../../data/site';
+import { useI18n } from '../../i18n';
 
 export interface Props {
   /** No label and no H2: /engagements/ says it in its page head. */
   bare?: boolean;
 }
 const { bare = false } = Astro.props;
+const { engagements, contact, wa, mail, confirmedOnly } = useI18n(Astro.url).t;
 
 const showEmail = contact.email.confirmed;
 const models = engagements.models.map((m) => ({ ...m, includesOn: confirmedOnly(m.includes) }));
@@ -63,7 +64,7 @@ const models = engagements.models.map((m) => ({ ...m, includesOn: confirmedOnly(
 
               <div class="en-price">
                 <p class="label en-k">{engagements.labels.price}</p>
-                <p class:list={['en-pv', m.price === 'Free' && 'is-free']}>{m.price}</p>
+                <p class:list={['en-pv', m.id === 'review' && 'is-free']}>{m.price}</p>
               </div>
 
               <div class="en-best">

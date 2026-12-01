@@ -9,10 +9,13 @@ import Method from '../components/cloud/Method.astro';
 import Doors from '../components/cloud/Doors.astro';
 import Catalog from '../components/cloud/Catalog.astro';
 import CostPlate from '../components/cloud/CostPlate.astro';
-import { azurePage, cloudProblem, cloudServices, cloudFinale, doors } from '../data/site';
 import type { Door } from '../data/site';
+import { useI18n } from '../i18n';
 
-/* /azure/ — the Azure practice in full: the illustrated cost review beside
+const { t } = useI18n(Astro.url);
+const { azurePage, cloudProblem, cloudServices, cloudFinale, doors, primaryCta } = t;
+
+/* /azure/ — the cloud front in full: the illustrated cost review beside
    the head, why (problem), the stance, the six services (#catalog, one
    anchor each: #aks, #cost, #cleanup, #sustaining, #pipelines, #support),
    what the free review reads (pillars), how (method). One door at the end
@@ -20,7 +23,7 @@ import type { Door } from '../data/site';
 const next: Door[] = doors.items.filter((d) => d.href === azurePage.next.href);
 ---
 
-<Base title={azurePage.seo.title} description={azurePage.seo.description} canonical="/azure/" expect="page-head">
+<Base title={azurePage.seo.title} description={azurePage.seo.description} canonical="/azure/" cta={primaryCta} expect="page-head">
   <PageHead label={azurePage.label} h1={azurePage.h1} lead={azurePage.lead}>
     <CostPlate />
   </PageHead>

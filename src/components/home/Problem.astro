@@ -25,18 +25,20 @@
 import SectionLabel from '../ui/SectionLabel.astro';
 import SplitText from '../ui/SplitText.astro';
 import Expand from '../ui/Expand.astro';
-import { problem as studioProblem } from '../../data/site';
+import type * as Site from '../../data/site';
+import { useI18n } from '../../i18n';
 
 export interface Props {
-  /** Defaults to the website studio's copy; the Azure home passes its own. */
-  data?: typeof studioProblem;
+  /** Defaults to the website studio's copy; /azure/ passes its own. */
+  data?: typeof Site.problem;
 }
-const { data: problem = studioProblem } = Astro.props;
+const { t, ui } = useI18n(Astro.url);
+const { data: problem = t.problem } = Astro.props;
 
 /* Typesetting only: tie one-letter words to the next word so no line ends
    on a stranded "A" or "I". The words are unchanged. */
 const NBSP = String.fromCharCode(160);
-const tie = (t: string) => t.replace(/(^|\s)([AaI])\s+/g, (_m, pre: string, w: string) => pre + w + NBSP);
+const tie = (s: string) => s.replace(ui.shortWords, (_m, pre: string, w: string) => pre + w + NBSP);
 
 const rows = problem.rows as Array<(typeof problem.rows)[number] & { keywords?: string[] }>;
 const last = rows.length - 1;

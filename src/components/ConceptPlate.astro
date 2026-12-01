@@ -68,8 +68,8 @@
  *   x. No JS ⇒ --x stays 1 and a 140px BEFORE thumbnail appears.
  */
 import { getDrawing } from './concepts/registry';
-import { getConcept, type ConceptId } from '../data/concepts';
-import { hero } from '../data/site';
+import type { ConceptId } from '../data/concepts';
+import { useI18n } from '../i18n';
 
 export interface Props {
   /** Which study to draw. Default 'halden' (Concept 01). */
@@ -87,6 +87,8 @@ export interface Props {
 
 const { concept: id = 'halden', mode = 'hero', state = 'after', bar, caption = true, class: cls = '', style: hostStyle, ...rest } = Astro.props;
 
+const { t, getConcept } = useI18n(Astro.url);
+const hero = t.hero;
 const c = getConcept(id);
 const { Before, Layers } = getDrawing(c.id);
 

@@ -16,13 +16,18 @@
      WhatsApp prefills included. No gendered pronouns for the founder.
    - No live clocks anywhere (owner decision). Hours are always the static
      `contact.hours.label`.
-   - Two practices, one brand. The home page (/) is a short hub: the Azure
-     hero with the founder's face, the six main services (each a link into
-     /azure/), three doors (one per page) and the close. The detail lives on its
-     own page: /azure/ (services, review, method), /engagements/ (how to
-     start, FAQ), /websites/ (the website studio) and /about/. Exports for
-     the Azure practice are prefixed `cloud`; the unprefixed hero/problem/
-     services/... exports are the website studio's and render on /websites/.
+   - Two fronts of equal weight, one brand: website creation and cloud
+     operations on Azure. The home page (/) shows both on the first screen:
+     the hero (`homeHero`) with one card per front and the founder's face,
+     the two fronts side by side (`fronts`), three doors and the close
+     (`homeFinale`). The detail lives on its own page: /websites/ (the
+     website studio), /azure/ (cloud services, review, method),
+     /engagements/ (how to start, FAQ) and /about/. Exports for the cloud
+     front are prefixed `cloud`; the unprefixed hero/problem/services/...
+     exports are the website studio's and render on /websites/.
+   - Voice: executive. Short, factual sentences; no wordplay, no hype.
+   - Brazilian Portuguese is the default language of the site: site.pt.ts
+     mirrors this file for the root pages; this file serves /en/.
    - Internal links are root-absolute ("/about/", "/websites/#pricing") so they work
      from every page. Pass every href through `url()` from src/lib/url.ts so
      the GitHub Pages base path is applied. Hrefs that start with "#" are
@@ -126,17 +131,17 @@ export const brand: Brand = {
   region: 'SP',
   country: 'Brazil',
   countryCode: 'BR',
-  tagline: 'Azure that costs less and runs better.',
+  tagline: 'Website creation and cloud operations.',
   description:
-    'Vesta administers and optimizes Microsoft Azure: AKS management, cost reduction, environment cleanup, sustaining operations, build and pipeline optimization and 24/7 support. Every engagement starts with a free cost review. Websites built to the same standard.',
+    'Vesta builds websites for businesses and runs Microsoft Azure environments: administration, cost reduction, AKS, pipelines and 24/7 support. Every project starts with a free analysis.',
   seo: {
-    title: 'Vesta — Azure administration and cloud cost optimization',
+    title: 'Vesta — Website creation and cloud operations on Azure',
     description:
-      'Azure administration by Vinícius Magno: AKS management, cost reduction, environment cleanup, pipeline optimization and 24/7 support. Free cost review.',
+      'Business websites and Microsoft Azure operations by Vinícius Magno: administration, cost reduction, AKS and 24/7 support. Free first analysis.',
   },
   og: {
-    headline: 'Azure that costs less and runs better.',
-    sub: 'Administration · Cost optimization · Operations',
+    headline: 'Website creation and cloud operations.',
+    sub: 'Websites · Azure operations · One engineer',
   },
   schema: {
     /** Empty: the Azure work is scoped after the free review, so no range is published. */
@@ -152,9 +157,10 @@ export const founder = {
   firstName: 'Vinícius',
   role: 'Founder',
   /** The practice, as it reads under the name and in the Person JSON-LD jobTitle. */
-  title: 'Azure administration and cloud cost optimization',
+  title: 'Website creation and Azure cloud operations',
   /** Person JSON-LD knowsAbout. Only what the owner has stated as the practice. */
   knowsAbout: [
+    'Web development',
     'Microsoft Azure',
     'Azure administration',
     'Azure Kubernetes Service (AKS)',
@@ -163,7 +169,6 @@ export const founder = {
     'FinOps',
     'Operational excellence',
     'Azure Well-Architected Framework',
-    'Web development',
   ],
   education: 'B.S. Computer Science, Mackenzie Presbyterian University',
   location: 'São Paulo, Brazil · UTC−3',
@@ -196,7 +201,7 @@ export const contact = {
   email: {
     address: 'vima8251273@gmail.com',
     /** Subject line for mailto: links. */
-    subject: 'Azure cost review',
+    subject: 'Website or cloud operations',
     label: 'Email',
     confirmed: true,
   },
@@ -308,7 +313,9 @@ export interface HelperInput {
 }
 
 export interface WaMessages {
-  /** Hero primary CTA, nav button, sticky bar, generic links. */
+  /** Pages that speak for both fronts: home, about, contact, privacy, footer. */
+  general: string;
+  /** Website studio: hero primary CTA, nav button, sticky bar. */
   hero: string;
   /** #visibility text-link CTA. */
   visibility: string;
@@ -326,7 +333,7 @@ export interface WaMessages {
   finale: Record<FinaleIntentId, string>;
   /** /contact/ quick-start buttons. */
   contact: Record<QuickStartId, string>;
-  /** The Azure practice (home page). */
+  /** The cloud front. */
   cloud: {
     /** Home hero, nav button, sticky bar, mobile menu. */
     hero: string;
@@ -341,6 +348,7 @@ export interface WaMessages {
 }
 
 export const waMessages: WaMessages = {
+  general: "Hi Vinícius, I found Vesta and I'd like to talk about a website or cloud operations.",
   hero: "Hi Vinícius, I found Vesta and I'd like a price for a website for my business.",
   visibility: "Hi Vinícius, I'd like help getting my business found on Google. My website is: ",
   pricing: {
@@ -438,13 +446,15 @@ function contactHelperMessage(input: HelperInput): string {
 export interface NavLink extends Link {
   /** Home section id for the sliding active bar; null for other pages. */
   section: string | null;
+  /** One of the two business fronts: set brighter and apart in the nav. */
+  front?: boolean;
 }
 
-/** Desktop nav links, in order (§4 Nav). One page each; the Azure practice first. */
+/** Desktop nav links, in order (§4 Nav). The two fronts first, set apart. */
 export const nav: NavLink[] = [
-  { label: 'Azure', href: '/azure/', section: null },
+  { label: 'Websites', href: '/websites/', section: null, front: true },
+  { label: 'Cloud operations', href: '/azure/', section: null, front: true },
   { label: 'Engagements', href: '/engagements/', section: null },
-  { label: 'Websites', href: '/websites/', section: null },
   { label: 'About', href: '/about/', section: null },
 ];
 
@@ -457,7 +467,7 @@ export interface PageCta {
   price: string;
 }
 
-/** The one primary action on every page (the Azure practice). */
+/** Cloud pages (/azure/, /engagements/): the free cost review. */
 export const primaryCta: Link & PageCta = {
   label: 'Free cost review on WhatsApp',
   text: waMessages.cloud.hero,
@@ -471,6 +481,14 @@ export const webCta: Link & PageCta = {
   text: waMessages.hero,
   href: wa(waMessages.hero),
   price: 'Free price analysis',
+};
+
+/** The default page-level action: both fronts. */
+export const generalCta: Link & PageCta = {
+  label: 'Talk to Vinícius on WhatsApp',
+  text: waMessages.general,
+  href: wa(waMessages.general),
+  price: 'Free first analysis',
 };
 
 /** Small UI strings for the nav and layout chrome. */
@@ -491,13 +509,13 @@ export const navUi = {
 /** Full-screen mobile menu (§4). Links carry a 01–05 index in smoke. */
 export const mobileMenu = {
   links: [
-    { index: '01', label: 'Azure', href: '/azure/' },
-    { index: '02', label: 'Engagements', href: '/engagements/' },
-    { index: '03', label: 'Websites', href: '/websites/' },
+    { index: '01', label: 'Websites', href: '/websites/' },
+    { index: '02', label: 'Cloud operations', href: '/azure/' },
+    { index: '03', label: 'Engagements', href: '/engagements/' },
     { index: '04', label: 'About', href: '/about/' },
     { index: '05', label: 'Contact', href: '/contact/' },
   ],
-  cta: primaryCta,
+  cta: generalCta,
   linkedin: { label: contact.linkedin.label, href: contact.linkedin.url },
   /** Static hours line where the spec had a live clock. */
   hours: contact.hours.label,
@@ -507,11 +525,11 @@ export const mobileMenu = {
  *  override price and text with a PageCta (Base `cta` prop). */
 export const stickyBar = {
   /** Bone. */
-  price: primaryCta.price,
+  price: generalCta.price,
   /** Ash. */
   note: 'Reply in one business day',
   button: 'WhatsApp',
-  text: primaryCta.text,
+  text: generalCta.text,
 };
 
 /* ------------------------------------------------ Concept 01 (fictional) */
@@ -581,33 +599,33 @@ export const concept = {
 };
 
 /* =========================================================================
-   HOME PAGE · the Azure practice. One export per section, in page order.
-   Copy rules as everywhere: no number without a source, no promised saving.
-   Savings are always "estimated" in the review and "measured" after it.
+   HOME PAGE · both fronts. Then the cloud front's exports (/azure/,
+   /engagements/). Copy rules as everywhere: no number without a source, no
+   promised saving. Savings are always "estimated" in the review and
+   "measured" after it.
    ========================================================================= */
 
 /* --------------------------------------------------------------- #hero */
 
-export const cloudHero = {
+export const homeHero = {
   id: 'hero',
   meta: {
-    left: 'Vesta · Azure administration and cost optimization',
+    left: 'Vesta · Two fronts, one engineer',
     right: null,
-    mobile: 'Azure administration and FinOps',
+    mobile: 'Two fronts, one engineer',
   },
-  h1: 'Azure that costs less and runs better.',
-  lead: 'Vesta administers and optimizes Microsoft Azure: AKS clusters, a smaller bill, clean environments, faster pipelines and support around the clock.',
-  primary: { label: 'Free cost review on WhatsApp', text: waMessages.cloud.hero } satisfies WaCta,
-  secondary: { label: 'See the services', href: '/azure/' } satisfies Link,
-  email: { label: 'Email Vinícius', subject: 'Azure cost review' },
-  micro: 'Every engagement starts with a free, read-only cost review. You talk to the engineer who does the work.',
+  h1: 'Website creation and cloud operations.',
+  lead: 'Vesta builds websites for businesses and runs Microsoft Azure environments. One engineer answers for the work.',
+  primary: { label: 'Talk to Vinícius on WhatsApp', text: waMessages.general } satisfies WaCta,
+  email: { label: 'Email Vinícius', subject: 'Website or cloud operations' },
+  micro: 'Both start with a free analysis: a price for the website, or a read-only review of the Azure bill.',
   /** The face up front: the hero stage on desktop, a chip above the H1 on phones. */
   person: {
     name: founder.name,
-    role: 'Founder · Azure and FinOps',
-    line: 'The person in the photo is the engineer who does the work.',
+    role: 'Founder · Websites and cloud',
+    line: 'The engineer who does the work.',
     alt: 'Vinícius Magno, founder of Vesta',
-    focus: ['AKS', 'FinOps', '24/7 support'],
+    focus: ['Websites', 'Azure', 'FinOps'],
   },
 };
 
@@ -721,6 +739,67 @@ export const catalog = {
   ] satisfies CatalogItem[],
 };
 
+/* ------------------------------------------------------- the two fronts */
+
+export interface FrontItem {
+  title: string;
+  text: string;
+  href: string;
+}
+
+export interface Front {
+  id: 'websites' | 'cloud';
+  index: string;
+  title: string;
+  /** One line: the hero card. */
+  summary: string;
+  /** Under the title in the two-column section. */
+  intro: string;
+  href: string;
+  cta: string;
+  list: FrontItem[];
+  more: Link;
+}
+
+/** The home page's two fronts: a card each in the hero, a column each below. */
+export const fronts = {
+  id: 'services',
+  label: { index: '01', name: 'Two fronts' } satisfies SectionLabel,
+  h2: 'What Vesta delivers.',
+  heroAria: 'The two fronts',
+  items: [
+    {
+      id: 'websites',
+      index: '01',
+      title: 'Website creation',
+      summary: 'New or rebuilt, in custom code, set up to be found on Google.',
+      intro: 'Designed and built in custom code. The code and every login are yours.',
+      href: '/websites/',
+      cta: 'See website creation',
+      list: [
+        { title: 'Landing pages', text: 'One page, one offer.', href: '/websites/#pricing' },
+        { title: 'Complete websites', text: 'Several pages, new or rebuilt.', href: '/websites/#pricing' },
+        { title: 'Rebuilds', text: 'Same domain, old links redirected.', href: '/websites/#faq' },
+        { title: 'Google setup', text: 'Search Console, sitemap and structured data.', href: '/websites/#visibility' },
+        { title: 'Tracking', text: 'Analytics and conversion events.', href: '/websites/#visibility' },
+        { title: 'Care after launch', text: 'Hosting, updates and a monthly report.', href: '/websites/#pricing' },
+      ],
+      more: { label: 'Website studies', href: '/work/' },
+    },
+    {
+      id: 'cloud',
+      index: '02',
+      title: 'Cloud operations',
+      summary: 'Azure administration, cost reduction, AKS, pipelines and 24/7 support.',
+      intro: 'Microsoft Azure run day to day, with every change documented.',
+      href: '/azure/',
+      cta: 'See cloud operations',
+      list: catalog.items.map((it) => ({ title: it.title, text: it.short, href: `/azure/#${it.id}` })),
+      more: { label: 'How to start', href: '/engagements/' },
+    },
+  ] satisfies Front[],
+};
+
 /* --------------------------------------------------------------- #doors */
 
 export interface Door {
@@ -734,15 +813,15 @@ export interface Door {
   glyph: 'cost' | 'steps' | 'browser' | 'portrait';
 }
 
-/** Home page: one door per page. The detail lives behind each one. */
+/** Home page: the next step on each front, and the engineer. */
 export const doors = {
   id: 'start',
-  label: { index: '02', name: 'Where to go next' } satisfies SectionLabel,
-  h2: 'Pick what you need.',
+  label: { index: '02', name: 'Next steps' } satisfies SectionLabel,
+  h2: 'Where to start.',
   items: [
     {
       index: '01',
-      title: 'Engagements',
+      title: 'Cloud engagements',
       text: 'A free, read-only cost review first. Then an optimization project or managed operations.',
       keys: ['Free review', 'Fixed price', 'Monthly'],
       href: '/engagements/',
@@ -751,11 +830,11 @@ export const doors = {
     },
     {
       index: '02',
-      title: 'Websites',
-      text: 'High-end websites for businesses, new or rebuilt, set up to be found on Google.',
-      keys: ['Custom code', 'Google setup', 'Five studies'],
-      href: '/websites/',
-      cta: 'See the studio',
+      title: 'Website studies',
+      text: 'Five fictional businesses: the old site and the rebuild. Not client work.',
+      keys: ['Five niches', 'Before and after', 'Fictional'],
+      href: '/work/',
+      cta: 'See the studies',
       glyph: 'browser',
     },
     {
@@ -774,12 +853,12 @@ export const doors = {
 
 export const azurePage = {
   seo: {
-    title: 'Azure services · Vesta',
+    title: 'Cloud operations on Azure · Vesta',
     description:
       'AKS management, cost reduction, environment cleanup, sustaining operations, pipeline optimization and 24/7 support for Microsoft Azure. One engineer.',
   } satisfies Seo,
-  label: 'Azure services',
-  h1: 'Azure, run like an operation.',
+  label: 'Cloud operations',
+  h1: 'Cloud operations on Microsoft Azure.',
   lead: 'AKS management, cost reduction, environment cleanup, sustaining operations, build and pipeline optimization and 24/7 support. One engineer, every change documented.',
   next: { label: 'Next', title: 'Engagements', text: 'How to start: a free, read-only cost review.', href: '/engagements/' },
 };
@@ -802,7 +881,7 @@ export const engagementsPage = {
 export const cloudProblem = {
   id: 'problem',
   label: { index: '01', name: 'The problem' } satisfies SectionLabel,
-  h2: 'Most Azure bills pay for things nobody uses.',
+  h2: 'Where Azure costs build up unnoticed.',
   rows: [
     {
       index: '01',
@@ -823,7 +902,7 @@ export const cloudProblem = {
       keywords: ['No alerts', 'Untested backups', 'Stale access'],
     },
   ],
-  closing: 'Vesta fixes all three, for good.',
+  closing: 'Vesta addresses all three.',
 };
 
 /* ------------------------------------------------------------ #services */
@@ -832,9 +911,9 @@ export const cloudServices = {
   id: 'services',
   label: { index: '02', name: 'What Vesta does' } satisfies SectionLabel,
   stance: {
-    text: 'The cloud bills by the hour. So does neglect.',
-    desktop: ['The cloud bills', 'by the hour.', 'So does neglect.'],
-    mobile: ['The cloud', 'bills by', 'the hour.', 'So does', 'neglect.'],
+    text: 'The cloud bills by the hour. It needs an owner.',
+    desktop: ['The cloud bills', 'by the hour.', 'It needs an owner.'],
+    mobile: ['The cloud', 'bills by', 'the hour.', 'It needs', 'an owner.'],
   },
   lead: 'Vesta runs the Azure side of a business as an operation, not a pile of resources: what it costs, who can touch it, and what happens when something breaks.',
   detail: {
@@ -870,7 +949,7 @@ export const cloudServices = {
       deliverables: ['Azure Monitor and alerts', 'Runbooks', 'Monthly operations report'],
     },
   ],
-  modernize: 'Need a website too? Vesta builds those as well, to the same standard.',
+  modernize: 'Need a website as well? Website creation is Vesta\'s other front.',
 };
 
 /* -------------------------------------------------------------- #review */
@@ -948,7 +1027,7 @@ export interface MethodStep {
 export const method = {
   id: 'method',
   label: { index: '05', name: 'Method' } satisfies SectionLabel,
-  h2: 'Measure. Fix. Keep it fixed.',
+  h2: 'Measure, fix, maintain.',
   sub: 'One engineer from the first call to the monthly report.',
   steps: [
     {
@@ -1143,7 +1222,7 @@ export const record = {
 export const cloudFaqSection = {
   id: 'faq',
   label: { index: '01', name: 'Questions' } satisfies SectionLabel,
-  h2: 'Straight answers.',
+  h2: 'Frequently asked questions.',
   side: { label: 'Ask anything on WhatsApp →', text: waMessages.cloud.question } satisfies WaCta,
   email: { label: 'Or send it by email', subject: 'A question about Azure' },
 };
@@ -1195,8 +1274,8 @@ export const cloudFaq: FaqItem[] = [
     confirmed: true,
   },
   {
-    q: 'Do you still build websites?',
-    a: 'Yes. Vesta designs and builds high-end websites for businesses, new or rebuilt, set up to be found on Google. The website studio has its own page, with packages and five example studies.',
+    q: 'Does Vesta also build websites?',
+    a: 'Yes. Website creation is one of Vesta\'s two fronts: websites for businesses, new or rebuilt, set up to be found on Google. It has its own page, with packages and five example studies.',
     confirmed: true,
   },
   {
@@ -1239,11 +1318,44 @@ export const cloudFinale = {
   ] satisfies Link[],
 };
 
+/** The close for pages that speak for both fronts (home, /about/). */
+export const homeFinale = {
+  id: 'finale',
+  h2: 'Send a few lines. Get a free first analysis.',
+  body: 'The business, what you need and any deadline. The answer comes from the engineer who would do the work.',
+  intentsLabel: 'What do you need?',
+  intents: [
+    { id: 'new', label: 'A new website', text: waMessages.finale.new },
+    { id: 'rebuild', label: 'Rebuild my website', text: waMessages.finale.rebuild },
+    { id: 'admin', label: 'Cloud operations', text: waMessages.cloud.finale.admin },
+    { id: 'cost', label: 'Lower my Azure bill', text: waMessages.cloud.finale.cost },
+    { id: 'question', label: 'Just a question', text: waMessages.finale.question },
+  ] satisfies FinaleIntent[],
+  button: {
+    label: 'Open WhatsApp',
+    text: waMessages.general,
+    withIntent: (intentLabel: string): string => `Open WhatsApp: ${intentLabel}`,
+  },
+  email: { label: 'Email', address: contact.email.address, aria: 'Email Vinícius at', subject: contact.email.subject },
+  number: {
+    display: contact.whatsapp.display,
+    copy: 'Copy number',
+    copied: 'Copied',
+    copiedMs: 1600,
+  },
+  reassurance: 'A Brazilian number. WhatsApp messages are free from any country.',
+  secondary: [
+    { label: contact.linkedin.label, href: contact.linkedin.url },
+    { label: 'Website packages', href: '/websites/#pricing' },
+    { label: 'Cloud engagements', href: '/engagements/' },
+  ] satisfies Link[],
+};
+
 /* ----------------------------------------------------- /websites/ page */
 
 export const websitesPage = {
   seo: {
-    title: 'Websites · Vesta',
+    title: 'Website creation · Vesta',
     description:
       'Vesta designs and builds high-end websites for businesses, new or rebuilt, and sets them up to be found on Google. Every price starts with a free analysis.',
   } satisfies Seo,
@@ -1260,14 +1372,14 @@ export const websitesPage = {
 export const hero = {
   id: 'hero',
   meta: {
-    left: 'Vesta · Website design and build studio',
+    left: 'Vesta · Website creation',
     /** Removed by the owner (2026-09-23): no audience or coordinates line. */
     right: null,
     /** At 390px the meta row collapses to this. */
-    mobile: 'Website design and build studio',
+    mobile: 'Website creation',
   },
-  h1: 'Your business is better than its website.',
-  lead: 'Vesta designs and builds high-end websites for businesses, new or rebuilt from the one you have, and sets them up to be found on Google.',
+  h1: 'Websites that match the business.',
+  lead: 'Vesta designs and builds websites for businesses, new or rebuilt, and sets them up to be found on Google.',
   primary: { label: 'Get a price on WhatsApp', text: waMessages.hero } satisfies WaCta,
   secondary: { label: 'See packages', href: '#pricing' } satisfies Link,
   /** Beside WhatsApp: the professional email. */
@@ -1346,7 +1458,7 @@ export const specBand: { cells: SpecCell[]; footnote: string } = {
 export const problem = {
   id: 'problem',
   label: { index: '01', name: 'The problem' } satisfies SectionLabel,
-  h2: 'Most good businesses have a website that undersells them.',
+  h2: 'Where business websites fall short.',
   rows: [
     {
       index: '01',
@@ -1368,7 +1480,7 @@ export const problem = {
       keywords: ['Hidden phone', 'Nine-field form', 'Broken mobile menu'],
     },
   ],
-  closing: 'Vesta fixes all three in one project.',
+  closing: 'Vesta addresses all three in one project.',
 };
 
 /* -------------------------------------------------------- 5.3 #services */
@@ -1379,10 +1491,10 @@ export const services = {
   /** A. Stance stage (carbon). */
   stance: {
     /** Full statement, for the accessible name and no-JS. */
-    text: 'Ads rent attention. A great website owns it.',
+    text: 'Ads are rented. A website is yours.',
     /** One `.ln` span per entry. */
-    desktop: ['Ads rent attention.', 'A great website', 'owns it.'],
-    mobile: ['Ads rent', 'attention.', 'A great', 'website', 'owns it.'],
+    desktop: ['Ads are rented.', 'A website', 'is yours.'],
+    mobile: ['Ads are', 'rented.', 'A website', 'is yours.'],
   },
   /** Round 2: the one visible line after the stage (bodyA/bodyB/follow move into `detail`). */
   lead: 'Vesta builds the website people judge your business by, and sets it up so Google can find it.',
@@ -1440,8 +1552,8 @@ export interface BuildLayer {
 
 export const build = {
   id: 'build',
-  label: { index: '03', name: 'The build' } satisfies SectionLabel,
-  h2: 'Take one apart.',
+  label: { index: '03', name: 'How it is built' } satisfies SectionLabel,
+  h2: 'Inside a Vesta website.',
   lead: 'Six layers, one builder. Scroll to see what sits inside a Vesta site.',
   /** Renders as `{label} {n} {total}`, e.g. "Layer 3 / 6". */
   counter: { label: 'Layer', total: '/ 6' },
@@ -1487,7 +1599,7 @@ export const build = {
   final: 'Assembled. Handed over with the repository, the domain access and every login.',
   /** 12px smoke, always visible. */
   caption: 'Concept 01 is a study by Vesta for a fictional roofing company. It is not client work.',
-  skip: { label: 'Skip the teardown ↓', href: '#visibility' } satisfies Link,
+  skip: { label: 'Skip to Google visibility ↓', href: '#visibility' } satisfies Link,
 };
 
 /* ------------------------------------------------------ 5.5 #visibility */
@@ -1615,7 +1727,7 @@ export const testDrive = {
     return [m.performance, m.accessibility, m.bestPractices, m.seo].every((v) => v >= TEST_DRIVE_MIN_SCORE);
   },
   label: { index: '05', name: 'Telemetry' } satisfies SectionLabel,
-  h2: "Don't take adjectives on trust. Measure this page.",
+  h2: 'This page, measured.',
   lead: "You're looking at a Vesta build right now. Here is its technical data, measured and not promised.",
   gauges: [
     { key: 'performance', label: 'Speed' },
@@ -1654,13 +1766,14 @@ export const testDrive = {
 /* --------------------------------------------------------- 5.7 packages */
 
 export interface Price {
-  /** Lowest price in USD. */
+  /** Lowest price, in `currency`. */
   min: number;
-  /** Highest price in USD; null when the price is "from" (quoted after a brief). */
+  /** Highest price; null when the price is "from" (quoted after a brief). */
   max: number | null;
-  /** True when the price reads "from $X". */
+  /** True when the price reads "from X". */
   from: boolean;
-  currency: 'USD';
+  /** USD on the English pages, BRL on the Portuguese ones (site.pt.ts). */
+  currency: 'USD' | 'BRL';
   /** Exactly as rendered: '$500–$700', '$750', 'from $750'. */
   display: string;
   /** Sub-line under the price, or null. */
@@ -1803,7 +1916,7 @@ export const pricing = {
   /** The owner's observation (2026-09-23). Rendered once, near the packages. */
   rangeNote: {
     title: 'What a project usually costs',
-    text: 'From system to system, a project runs $750–$1,000. The analysis often brings that number down.',
+    text: 'Depending on the system, a project runs $750–$1,000. The analysis often brings that number down.',
     range: '$750–$1,000',
   },
   analysisCta: 'Request a price analysis',
@@ -1888,7 +2001,7 @@ export interface FoundingSlot {
 export const founding = {
   confirmed: true,
   title: 'Founding clients: three places.',
-  body: 'Vesta is new, so there are no borrowed logos here. The first three client projects are built at a reduced price, in exchange for permission to publish the work and its measured before-and-after. Real case studies, or none at all.',
+  body: 'Vesta is new. The first three client projects are built at a reduced price, in exchange for permission to publish the work and its measured before-and-after.',
   /** Rendered as "01 Open · 02 Open · 03 Open". */
   slots: [
     { n: 1, status: 'open' },
@@ -1904,7 +2017,7 @@ export const launchEdition = { slots: founding.slots };
 
 /** "The fine print, printed large." Six cells, value / caption. */
 export const paperwork = {
-  title: 'The fine print, printed large.',
+  title: 'Terms, stated up front.',
   cells: [
     { value: '50/50', caption: 'Half to start, half at launch' },
     { value: '2', caption: 'Revision rounds included' },
@@ -1969,7 +2082,7 @@ const configDefaults: ConfigSelection = {
 export const configure = {
   id: 'configure',
   label: { index: '07', name: 'Configure' } satisfies SectionLabel,
-  h2: 'Put your name on it.',
+  h2: 'Configure your website.',
   lead: 'Pick, name it, send. The build sheet arrives filled in.',
   /** No-JS state: Landing Page + Google preselected. */
   defaults: configDefaults,
@@ -2200,7 +2313,7 @@ export interface FaqItem {
 export const faqSection = {
   id: 'faq',
   label: { index: '10', name: 'Questions' } satisfies SectionLabel,
-  h2: 'Straight answers.',
+  h2: 'Frequently asked questions.',
   side: { label: 'Ask anything on WhatsApp →', text: waMessages.question } satisfies WaCta,
   /** Round 2: the same question by email (mailto via mail()). */
   email: { label: 'Or send it by email', subject: 'A question about Vesta' },
@@ -2225,7 +2338,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'How much does it cost?',
-    a: 'Every project starts with a free price analysis. From system to system, projects run $750–$1,000, and the analysis often brings the price down. The price is fixed in writing before any work starts.',
+    a: 'Every project starts with a free price analysis. Depending on the system, projects run $750–$1,000, and the analysis often brings the price down. The price is fixed in writing before any work starts.',
     confirmed: true,
   },
   {
@@ -2329,35 +2442,43 @@ export const finale = {
 
 export const footer = {
   brand: {
-    blurb: 'Azure administration, AKS, cost reduction, 24/7 support and websites. São Paulo.',
+    blurb: 'Website creation and cloud operations on Azure. São Paulo.',
     tagline: brand.tagline,
   },
   columns: {
-    /** Key kept as `pricing` (Footer.astro); it is the services column now. */
-    pricing: {
-      title: 'Services',
+    /** The two fronts, then the company. */
+    websites: {
+      title: 'Websites',
       links: [
+        { label: 'Website creation', href: '/websites/' },
+        { label: 'Packages', href: '/websites/#pricing' },
+        { label: 'Website studies', href: '/work/' },
+      ] satisfies Link[],
+    },
+    cloud: {
+      title: 'Cloud operations',
+      links: [
+        { label: 'Cloud operations', href: '/azure/' },
         { label: 'AKS management', href: '/azure/#aks' },
         { label: 'Cost reduction', href: '/azure/#cost' },
         { label: 'Environment cleanup', href: '/azure/#cleanup' },
         { label: 'Sustaining operations', href: '/azure/#sustaining' },
         { label: 'Build and pipelines', href: '/azure/#pipelines' },
         { label: '24/7 support', href: '/azure/#support' },
-        { label: 'Websites', href: '/websites/' },
+        { label: 'Engagements', href: '/engagements/' },
       ] satisfies Link[],
     },
     studio: {
       title: 'Vesta',
       links: [
         { label: 'About', href: '/about/' },
-        { label: 'Website work', href: '/work/' },
         { label: 'Contact', href: '/contact/' },
         { label: 'Privacy', href: '/privacy/' },
       ] satisfies Link[],
     },
     contact: {
       title: 'Contact',
-      whatsapp: { label: `WhatsApp ${contact.whatsapp.display}`, text: waMessages.cloud.hero } satisfies WaCta,
+      whatsapp: { label: `WhatsApp ${contact.whatsapp.display}`, text: waMessages.general } satisfies WaCta,
       linkedin: { label: contact.linkedin.name, href: contact.linkedin.url } satisfies Link,
       /** Static hours where the spec had a live clock. */
       hours: contact.hours.label,
@@ -2399,11 +2520,11 @@ export const about = {
   seo: {
     title: 'About · Vesta',
     description:
-      'Vesta is one engineer: Vinícius Magno, who administers and optimizes Azure environments and builds websites. Background, company facts and how Vesta works.',
+      'Vesta is one engineer: Vinícius Magno, who builds websites and runs Azure environments. Background, company facts and how Vesta works.',
   } satisfies Seo,
   label: { index: null, name: 'About' } satisfies SectionLabel,
-  h1: "Vesta is one engineer. That's the point.",
-  lead: 'Vinícius Magno administers and optimizes Azure environments, and designs and builds websites, personally.',
+  h1: 'One engineer, accountable for the work.',
+  lead: 'Vinícius Magno builds websites and runs Azure environments, personally.',
   /** Portrait section (same `founder.portrait.confirmed` gate). */
   bio: [
     'Most small Azure environments are run by whoever set them up, years ago, with nobody reading the bill. Vesta is the opposite: one accountable engineer, every change documented, a fixed price in writing.',
@@ -2413,11 +2534,11 @@ export const about = {
   howVestaWorks: {
     title: 'How Vesta works',
     items: [
-      'A free, read-only review first. Then a fixed price.',
+      'A free analysis first. Then a fixed price.',
       'The person you talk to does the work.',
       'Every change has a reason, a risk and a rollback, in writing.',
       'Measured, not claimed: savings come from your own bill, before and after.',
-      'Azure first. Websites built to the same standard.',
+      'Two fronts, one standard: websites and cloud operations.',
     ],
   },
   /** Static replacement for the spec's live 24-hour bands. */
@@ -2482,7 +2603,7 @@ export const contactPage = {
   seo: {
     title: 'Contact · Vesta',
     description:
-      'Message Vinícius Magno on WhatsApp or by email for a free Azure cost review, Azure administration or a website. Replies Mon–Fri, 9:00–18:00 São Paulo time.',
+      'Message Vinícius Magno on WhatsApp or by email about a website or Azure operations. Free first analysis. Replies Mon–Fri, 9:00–18:00 São Paulo time.',
   } satisfies Seo,
   label: { index: null, name: 'Contact' } satisfies SectionLabel,
   h1: 'Talk to the engineer who does the work.',
@@ -2494,9 +2615,9 @@ export const contactPage = {
     label: 'WhatsApp',
     number: contact.whatsapp.display,
     quickStarts: [
-      { id: 'cost', label: 'Review my Azure costs', text: waMessages.contact.cost },
-      { id: 'admin', label: 'I need Azure administration', text: waMessages.contact.admin },
       { id: 'website', label: 'I need a website', text: waMessages.contact.website },
+      { id: 'admin', label: 'I need cloud operations', text: waMessages.contact.admin },
+      { id: 'cost', label: 'Review my Azure costs', text: waMessages.contact.cost },
     ] satisfies QuickStart[],
   },
   /** Desktop QR code for the generic link, generated at build time. */
@@ -2513,10 +2634,10 @@ export const contactPage = {
       need: {
         legend: 'What you need',
         options: [
-          { id: 'cost', label: 'Azure costs' },
+          { id: 'website', label: 'Website' },
           { id: 'admin', label: 'Administration' },
           { id: 'ops', label: 'Operations' },
-          { id: 'website', label: 'Website' },
+          { id: 'cost', label: 'Azure costs' },
           { id: 'question', label: 'A question' },
         ] satisfies { id: HelperNeed; label: string }[],
       },
@@ -2565,8 +2686,8 @@ export const work = {
       'Vesta publishes client work only with permission and measured numbers. Three founding-client places are open.',
   } satisfies Seo,
   label: { index: null, name: 'Work' } satisfies SectionLabel,
-  h1: 'No borrowed logos.',
-  lead: "Vesta publishes client work only with the client's permission and measured numbers. The first three client projects are being built now.",
+  h1: 'Client work, published with permission.',
+  lead: "Each case needs the client's permission and measured numbers. The first three client projects are being built now.",
   /** Founding-clients list and CTA: reuse `founding.slots`, `founding.statusLabels`, `founding.cta`. */
   founding: {
     title: founding.title,
@@ -2731,18 +2852,19 @@ export const privacy = {
 export const notFound = {
   seo: {
     title: 'Page not found · Vesta',
-    description: "This page doesn't exist. The rest of the site does.",
+    description: 'This page was not found.',
     noindex: true,
   } satisfies Seo,
   numeral: '404',
   /** Label on the framing dimension lines (CSS uppercase). */
   dimension: 'Route not found',
-  text: "This page doesn't exist. The rest of the site does.",
+  text: 'This page was not found.',
   links: [
     { label: 'Home', href: '/' },
-    { label: 'Engagements', href: '/engagements/' },
+    { label: 'Websites', href: '/websites/' },
+    { label: 'Cloud operations', href: '/azure/' },
   ] satisfies Link[],
-  cta: primaryCta,
+  cta: generalCta,
 };
 
 /* ------------------------------------------------------------------ legal */

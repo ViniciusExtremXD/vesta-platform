@@ -36,13 +36,17 @@
 import SectionLabel from '../ui/SectionLabel.astro';
 import SplitText from '../ui/SplitText.astro';
 import Expand from '../ui/Expand.astro';
-import { process as processData } from '../../data/site';
+import { process as processEn } from '../../data/site';
 import type { Milestone, PackageId, ProcessPlan } from '../../data/site';
+import { useI18n } from '../../i18n';
 
-/* Missing from site.ts (aria-only). Report to the data owner. */
+const { t, ui } = useI18n(Astro.url);
+const { process: processData } = t;
+
+/* aria-only strings (src/i18n/ui.ts). */
 const TODO_SITE = {
-  tabsLabel: 'Timeline by package',
-  readLabel: 'Milestone detail',
+  tabsLabel: ui.process.tabs,
+  readLabel: ui.process.detail,
 };
 
 /* Desktop geometry, in fractions of the rail width. BW is mirrored in CSS
@@ -57,10 +61,13 @@ const def: PackageId = processData.defaultPlan;
 const plans = processData.plans as Record<PackageId, ProcessPlan>;
 
 const KNOWN = ['conversation', 'kickoff', 'design', 'build', 'google', 'content', 'launch', 'care'];
-const keyOf = (m: Milestone): string => {
-  const t = m.title.toLowerCase();
-  return KNOWN.find((k) => t.startsWith(k) || (k === 'kickoff' && t.includes('kickoff'))) ?? t.replace(/[^a-z0-9]+/g, '-');
+const keyOfTitle = (m: Milestone): string => {
+  const s = m.title.toLowerCase();
+  return KNOWN.find((k) => s.startsWith(k) || (k === 'kickoff' && s.includes('kickoff'))) ?? s.replace(/[^a-z0-9]+/g, '-');
 };
+/* Milestone keys come from the English plan at the same position, so every
+   language shares the same keys (and the same movement between tabs). */
+const keyOf = (id: PackageId, i: number): string => keyOfTitle(processEn.plans[id].milestones[i]);
 
 /* One slot per role across all plans, in chronological order. Roles shared
    by several plans (conversation, design, build, launch) move on a tab change
@@ -68,8 +75,8 @@ const keyOf = (m: Milestone): string => {
 const union: string[] = [];
 for (const id of [def, ...ORDER.filter((i) => i !== def)]) {
   let prev = -1;
-  for (const m of plans[id].milestones) {
-    const k = keyOf(m);
+  for (let i = 0; i < plans[id].milestones.length; i++) {
+    const k = keyOf(id, i);
     let at = union.indexOf(k);
     if (at === -1) {
       at = prev + 1;
@@ -114,7 +121,7 @@ function layout(plan: ProcessPlan): PlanLayout {
   plan.milestones.forEach((m, i) => {
     const after = !m.span;
     const f = after ? 1 - BW : m1 > m0 ? ((mid(m) - m0) / (m1 - m0)) * S : 0;
-    slots[keyOf(m)] = {
+    slots[keyOf(plan.id, i)] = {
       time: m.time,
       title: m.title,
       body: m.body,

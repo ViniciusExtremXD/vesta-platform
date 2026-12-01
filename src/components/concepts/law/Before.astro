@@ -16,18 +16,20 @@
  * sizes use --u (one reference px of the 760-wide drawing). Renders twice in
  * hero mode: no ids.
  */
-import { law, lawDrawing } from '../../../data/concepts/law';
+import { useI18n } from '../../../i18n';
 
 export interface Props {
   class?: string;
 }
 const { class: cls = '' } = Astro.props;
 
+const { art, pick } = useI18n(Astro.url);
+const { law, lawDrawing } = art;
 const B = law.before;
 const X = lawDrawing.before;
 
 /* drawing-only strings (the dated site's own clutter) */
-const L = {
+const L = pick({
   welcome: 'Welcome to Marlowe & Pike Injury Law!!!',
   util: ['Home', 'Site Map', 'Bookmark This Page'],
   navExtra: ['Links', 'FAQ'],
@@ -45,7 +47,25 @@ const L = {
   ],
   construction: 'Case Results page under construction. Check back soon!',
   submit: 'Submit',
-};
+}, {
+  welcome: 'Bem-vindo à Marlowe & Pike Injury Law!!!',
+  util: ['Início', 'Mapa do site', 'Favoritar'],
+  navExtra: ['Links', 'FAQ'],
+  ticker: ['Hablamos Español', 'Consulta grátis', 'Só paga se ganhar', 'Atlanta e toda a Geórgia'],
+  practiceMore: ['Caminhões', 'Mordida de cão', 'Maus-tratos em asilo'],
+  visitors: 'Visitas:',
+  counter: '004127',
+  updated: 'Atualizado em: 02/12/2014',
+  photoCap: 'Centro de Atlanta',
+  newsTitle: 'Notícias jurídicas',
+  news: [
+    ['24/11/2014', 'Recesso de fim de ano'],
+    ['04/08/2014', 'Novo endereço: sala 400'],
+    ['15/04/2014', 'Informativo disponível'],
+  ],
+  construction: 'Página de resultados em construção. Volte em breve!',
+  submit: 'Enviar',
+});
 const practice = [...X.practice, ...L.practiceMore];
 
 /* low-res stock photo: a 20 × 14 skyline, drawn as runs of pixels */
@@ -109,7 +129,7 @@ const burst = Array.from({ length: 36 }, (_, i) => {
       </svg>
       <span class="b-name">
         <span class="b-firm">{B.logo}</span>
-        <span class="b-atty">Injury Law &nbsp;·&nbsp; {B.heroSub}</span>
+        <span class="b-atty">{pick('Injury Law', 'Danos pessoais')} &nbsp;·&nbsp; {B.heroSub}</span>
         <span class="b-serve">{X.topLeft}</span>
       </span>
       <svg class="b-cols" viewBox="0 0 90 74" aria-hidden="true">

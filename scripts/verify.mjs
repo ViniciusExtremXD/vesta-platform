@@ -19,10 +19,15 @@
  *      e não salto de 0 para 1;
  *   7. com JavaScript desligado, nada fica invisível;
  *   8. screenshot de viewport cheio para conferência visual;
- *   9. CTA de WhatsApp inteiro na primeira dobra da home (1440×900, 390×844);
- *  10. zero vocabulário proibido no texto renderizado (cara de texto de IA);
+ *   9. CTA de WhatsApp inteiro na primeira dobra das duas homes (1440×900, 390×844);
+ *  10. zero vocabulário proibido no texto renderizado (cara de texto de IA),
+ *      em inglês e, nas páginas em português, também em português;
  *  11. nenhuma cortina [data-cover] sobrando sobre o conteúdo;
- *  12. zero overflow também em 320px e 360px.
+ *  12. zero overflow também em 320px e 360px;
+ *  13. idioma: raiz com <html lang="pt-BR">, /en/ com lang="en";
+ *  14. todo link interno leva a uma página que existe no build;
+ *  15. nenhuma página em português com termo dos EUA (US$, USD, Stripe, Wise,
+ *      W-8BEN), contando meta e JSON-LD.
  *
  * Nota de Windows: o Chrome recusa perfis em caminho longo (MAX_PATH), e o
  * diretório deste projeto já é longo por si só. Por isso o user-data-dir vai
@@ -35,6 +40,13 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
+
+/** Portuguese at the root, English under /en/. */
+const langOf = (route) => (/^\/en(\/|$)/.test(route) ? 'en' : 'pt-BR');
+/** The two home pages. */
+const HOMES = ['/', '/en/'];
+/** Portuguese pages sell in Brazil: none of these, anywhere in the HTML. */
+const US_TERMS = /US\$|\bUSD\b|\bStripe\b|\bWise\b|W-8BEN/g;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -516,6 +528,22 @@ const IN_PAGE = {
     // "we / our / us" (voz da marca é "Vesta" ou "Vinícius"); "US" maiúsculo = país.
     const pron = text.match(/\b(we|our|ours|us)\b/gi) || [];
     for (const w of pron) if (w !== 'US') hits.push(w);
+    // Páginas em português: o mesmo critério em português (além da lista acima).
+    if (document.documentElement.lang.startsWith('pt')) {
+      const pt = [
+        /desbloque/i, /sem esforço/i, /potencializ/i, /alavanc/i, /revolucion/i, /inovador/i, /sinergia/i,
+        /robust/i, /holístic/i, /(?<!\p{L})jornada/iu, /mágic/i, /sob medida/i, /artesanal(?:mente)? (?:feit|criad)/i,
+        /impulsion/i, /transformador/i, /incríve/i, /deslumbrante/i, /classe mundial/i, /mergulh/i, /desvend/i,
+        /empoder/i, /(?<!\p{L})eleve(?!\p{L})/iu, /(?<!\p{L})liberte(?!\p{L})/iu, /de ponta(?! a ponta)/i,
+        /cósmic/i, /celestia/i, /místic/i, /sagrad/i, /astrolog/i,
+        // primeira pessoa do plural: quem fala é "a Vesta" ou "o Vinícius"
+        /(?<!\p{L})(nós|nosso|nossa|nossos|nossas|a gente|somos|fazemos|temos|vamos|podemos|queremos|oferecemos|cuidamos|entregamos|trabalhamos|atendemos|criamos)(?!\p{L})/iu,
+      ];
+      for (const re of pt) {
+        const m = text.match(re);
+        if (m) hits.push(m[0]);
+      }
+    }
     return [...new Set(hits)];
   },
 
@@ -685,13 +713,13 @@ const routes = ROUTES_ARG
           if (['_astro', 'fonts', 'og'].includes(entry.name)) continue;
           const route = `${prefix}/${entry.name}/`;
           if (existsSync(path.join(dir, entry.name, 'index.html'))) found.push(route);
-          // só um nível de profundidade extra, senão auditamos 316 posts
-          if (prefix === '') await walk(path.join(dir, entry.name), `/${entry.name}`);
+          // até três níveis (/en/work/concept-01/), sem descer em posts de blog
+          if (prefix.split('/').length < 3) await walk(path.join(dir, entry.name), `${prefix}/${entry.name}`);
         }
       };
       await walk(DIST);
       // amostra do blog: índice + um post, não os 316
-      return found.filter((r) => !/^\/blog\/\d{4}/.test(r) && !r.startsWith('/lab/')).slice(0, 24);
+      return found.filter((r) => !/^\/blog\/\d{4}/.test(r) && !r.startsWith('/lab/')).slice(0, 80);
     })();
 
 /**
@@ -764,7 +792,19 @@ O navegador carregou "${served}" em ${route} — nao e este site. Abortando.`);
 
     // espera a coreografia de entrada do topo terminar antes de medir a dobra
     await page.evaluate(() => new Promise((r) => setTimeout(r, 2200)));
-    const waFold = route === '/' ? await page.evaluate(IN_PAGE.waAboveFold) : true;
+    const waFold = HOMES.includes(route) ? await page.evaluate(IN_PAGE.waAboveFold) : true;
+    const lang = await page.evaluate(() => document.documentElement.lang);
+    const wrongLang = lang === langOf(route) ? [] : [`<html lang="${lang}">, esperado "${langOf(route)}"`];
+    const brokenLinks = (
+      await page.evaluate(() => [...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href')))
+    ).filter((href) => {
+      const p = decodeURIComponent(href.split(/[?#]/)[0]);
+      return !existsSync(path.join(DIST, p, p.endsWith('/') ? 'index.html' : ''));
+    });
+    const usTerms =
+      langOf(route) === 'pt-BR'
+        ? [...new Set((await readFile(path.join(DIST, route, 'index.html'), 'utf8')).match(US_TERMS) || [])]
+        : [];
 
     await page.evaluate(IN_PAGE.scrollThrough);
 
@@ -788,10 +828,16 @@ O navegador carregou "${served}" em ${route} — nao e este site. Abortando.`);
       banned,
       covers,
       waFold,
+      wrongLang,
+      brokenLinks,
+      usTerms,
     };
 
     const bad =
       !waFold ||
+      wrongLang.length > 0 ||
+      brokenLinks.length > 0 ||
+      usTerms.length > 0 ||
       banned.length > 0 ||
       covers.length > 0 ||
       consoleErrors.length > 0 ||
@@ -814,8 +860,8 @@ O navegador carregou "${served}" em ${route} — nao e este site. Abortando.`);
     await page.screenshot({ path: shot, fullPage: false });
     entry.screenshot = path.relative(ROOT, shot);
 
-    // curva de entrada: só na home, só no desktop, em elementos representativos
-    if (route === '/' && vp.name === 'desktop') {
+    // curva de entrada: só nas homes, só no desktop, em elementos representativos
+    if (HOMES.includes(route) && vp.name === 'desktop') {
       // Elementos representativos de CONTEÚDO. Medir o primeiro [data-reveal]
       // do documento pegava o grafismo de fundo do hero, que não é
       // representativo do que o visitante lê.
@@ -854,11 +900,11 @@ for (const w of [320, 360]) {
 /* ------------------------------------------------------------- sem JavaScript */
 
 console.log('\n--- com JavaScript desligado ---');
-for (const vp of VIEWPORTS) {
+for (const [vp, home] of VIEWPORTS.flatMap((v) => HOMES.map((h) => [v, h]))) {
   const page = await browser.newPage();
   await page.setJavaScriptEnabled(false);
   await page.setViewport({ width: vp.width, height: vp.height, deviceScaleFactor: 1 });
-  await page.goto(`${ORIGIN}/`, { waitUntil: 'networkidle2', timeout: 45000 });
+  await page.goto(`${ORIGIN}${home}`, { waitUntil: 'networkidle2', timeout: 45000 });
   // as entradas CSS do topo (sem JS elas ainda rodam) terminam em ~2,2 s
   await new Promise((r) => setTimeout(r, 3000));
   const invisible = await page.evaluate(IN_PAGE.invisibleContent);
@@ -866,10 +912,10 @@ for (const vp of VIEWPORTS) {
   const ok = invisible.length === 0 && overflow.docOverflowPx <= 1;
   if (!ok) failures++;
   console.log(
-    `${ok ? 'OK' : 'X'}  ${vp.name.padEnd(7)} sem JS: invisiveis:${invisible.length} overflow:${overflow.docOverflowPx}px`
+    `${ok ? 'OK' : 'X'}  ${vp.name.padEnd(7)} ${home.padEnd(5)} sem JS: invisiveis:${invisible.length} overflow:${overflow.docOverflowPx}px`
   );
-  await page.screenshot({ path: path.join(SHOTS, `nojs-${vp.name}.png`) });
-  report.push({ route: '/', viewport: `${vp.name}-nojs`, invisible, overflow, consoleErrors: [], stuck: [], coverage: null });
+  await page.screenshot({ path: path.join(SHOTS, `nojs-${vp.name}${home.replace(/\//g, '_')}.png`) });
+  report.push({ route: home, viewport: `${vp.name}-nojs`, invisible, overflow, consoleErrors: [], stuck: [], coverage: null });
   await page.close();
 }
 
@@ -883,6 +929,9 @@ for (const r of report) {
   const issues = [];
   if (r.consoleErrors?.length) issues.push(['console', r.consoleErrors]);
   if (r.waFold === false) issues.push(['CTA de WhatsApp fora da primeira dobra', ['a[href*=wa.me] nao cabe inteiro na viewport inicial']]);
+  if (r.wrongLang?.length) issues.push(['idioma errado', r.wrongLang]);
+  if (r.brokenLinks?.length) issues.push(['link interno quebrado', r.brokenLinks]);
+  if (r.usTerms?.length) issues.push(['termo dos EUA em pagina em portugues', r.usTerms]);
   if (r.banned?.length) issues.push(['vocabulario proibido', r.banned]);
   if (r.covers?.length) issues.push(['cortina sobrando', r.covers]);
   if (r.stuck?.length) issues.push(['revelacoes presas', r.stuck]);

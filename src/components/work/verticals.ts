@@ -16,8 +16,16 @@ export const TODO_SITE_VERTICAL_LABELS: Record<string, string> = {
   'home-services': 'Home services',
 };
 
-export function verticalLabel(slug: string): string {
-  const known = TODO_SITE_VERTICAL_LABELS[slug];
+const VERTICAL_LABELS_PT: Record<string, string> = {
+  hvac: 'Climatização',
+  roofing: 'Telhados',
+  dental: 'Odontologia',
+  legal: 'Advocacia',
+  'home-services': 'Serviços residenciais',
+};
+
+export function verticalLabel(slug: string, locale: 'pt' | 'en' = 'pt'): string {
+  const known = (locale === 'pt' ? VERTICAL_LABELS_PT : TODO_SITE_VERTICAL_LABELS)[slug];
   if (known) return known;
   const words = slug.replace(/[-_]+/g, ' ').trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
@@ -28,7 +36,7 @@ export function verticalLabel(slug: string): string {
  * buy traffic" (the retired paid-traffic positioning), so it is rewritten
  * here in the current voice. Move into site.ts with the list above.
  */
-export const TODO_SITE_INDUSTRY = {
+const INDUSTRY_EN = {
   seoTitle: (label: string) => `${label} websites · Vesta`,
   seoDescription: (label: string) =>
     `High-end websites for ${label.toLowerCase()} businesses, built by Vesta at fixed prices from $500. Measured case studies from the same industry.`,
@@ -40,7 +48,7 @@ export const TODO_SITE_INDUSTRY = {
 };
 
 /** TODO_SITE: /work/ and case-page strings not in site.ts. */
-export const TODO_SITE_CASES = {
+const CASES_EN = {
   /** /work/ section title above confirmed cases (renders only when one exists). */
   listTitle: 'Client work',
   /** Case page field labels. */
@@ -53,4 +61,35 @@ export const TODO_SITE_CASES = {
   after: 'After',
   tool: 'Tool and date',
   back: 'All work',
+  coverAlt: (client: string) => `${client}: the page Vesta built`,
 };
+
+/* Portuguese: no price in the description (the English one quotes an old
+   "from $500"). Case texts themselves come from src/content/cases. */
+const INDUSTRY_PT: typeof INDUSTRY_EN = {
+  seoTitle: (label) => `Sites para ${label.toLowerCase()} · Vesta`,
+  seoDescription: (label) =>
+    `Sites para empresas de ${label.toLowerCase()}, feitos pela Vesta. Cases medidos do mesmo ramo.`,
+  h1: (label) => `Sites para empresas de ${label.toLowerCase()}.`,
+  lead: 'Os mesmos pacotes. Os cases abaixo foram medidos, e cada número traz a ferramenta e a data.',
+  casesTitle: 'Cases',
+  pricesTitle: 'Preços',
+  pricesLink: { label: 'Ver todos os pacotes', href: '/websites/#pricing' },
+};
+
+const CASES_PT: typeof CASES_EN = {
+  listTitle: 'Trabalhos para clientes',
+  measured: 'Medido',
+  problem: 'Problema',
+  built: 'O que foi feito',
+  liveSite: 'Site no ar ↗',
+  launched: 'Lançado em',
+  before: 'Antes',
+  after: 'Depois',
+  tool: 'Ferramenta e data',
+  back: 'Todos os projetos',
+  coverAlt: (client) => `${client}: a página feita pela Vesta`,
+};
+
+export const industryCopy = (locale: 'pt' | 'en') => (locale === 'pt' ? INDUSTRY_PT : INDUSTRY_EN);
+export const casesCopy = (locale: 'pt' | 'en') => (locale === 'pt' ? CASES_PT : CASES_EN);

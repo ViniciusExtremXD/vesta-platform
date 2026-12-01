@@ -13,17 +13,19 @@
  * their anchors: src/data/concepts/restaurant.ts. Contract: ../README.md.
  * Sizes in --u (one reference px of the 760 × 475 drawing).
  */
-import { restaurant, ombra } from '../../../data/concepts/restaurant';
+import { useI18n } from '../../../i18n';
 
 export interface Props {
   class?: string;
 }
 const { class: cls = '' } = Astro.props;
 
+const { art, pick } = useI18n(Astro.url);
+const { restaurant, ombra } = art;
 const B = restaurant.before;
 
 /* drawing-only strings (period copy, fictional business) */
-const T = {
+const T = pick({
   music: 'Music: On | Off',
   specialsHead: 'Daily Specials',
   specials: [
@@ -44,7 +46,28 @@ const T = {
   pdfSize: '(PDF, 2.4 MB)',
   soon: ['Image', 'coming soon'],
   rights: '© 2016 Trattoria Ombra. All Rights Reserved. · Site Map',
-};
+}, {
+  music: 'Música: Lig | Desl',
+  specialsHead: 'Pratos do dia',
+  specials: [
+    ['Terça', 'Noite da lasanha'],
+    ['Quarta', 'Vinho pela metade'],
+    ['Quinta', 'Ossobuco'],
+    ['Domingo', 'Jantar em família'],
+  ],
+  listHead: 'Entre na lista!',
+  listLabel: 'E-mail:',
+  submit: 'Enviar',
+  burst: ['Vale-presente', 'disponível!'],
+  hiringHead: 'Contratando!',
+  hiring: 'Garçons, cumins e cozinheiro. Venha pessoalmente!',
+  photoCap: 'Foto 1 de 5 — Salão principal',
+  intro:
+    'Massas caseiras, bons vinhos e clima de família. Perfeito para encontros, aniversários e ocasiões especiais!',
+  pdfSize: '(PDF, 2,4 MB)',
+  soon: ['Imagem', 'em breve'],
+  rights: '© 2016 Trattoria Ombra. Todos os direitos reservados. · Mapa do site',
+});
 
 /* the slideshow "photo": a 70 × 20 thumbnail of the dining room blown up
    to 500 px, drawn as run-length pixel rows and softened in CSS */

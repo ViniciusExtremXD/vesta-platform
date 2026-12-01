@@ -24,6 +24,7 @@ AnnotatedPlate, ExplodedPlate, /work/concept-01/) draws Concept 01 unchanged.
 | `src/data/concepts/types.ts` | architect | `Concept` interface, palette types, coordinate system, `defaultAnchors`, `place()` |
 | `src/data/concepts/<id>.ts` | niche designer | copy, palette, before-site strings, study copy, annotations |
 | `src/data/concepts/index.ts` | architect | `concepts` (ordered 01–05), `getConcept(id)`, `isConceptId()` |
+| `src/data/concepts/pt.ts` | niche designer | the same words in Portuguese (default pages). Drawing-only strings live in each drawing as `pick(english, portuguese)` |
 | `src/components/concepts/<id>/Before.astro` | niche designer | the dated 2016 site |
 | `src/components/concepts/<id>/Layers.astro` | niche designer | the rebuild, as six layers |
 | `src/components/concepts/registry.ts` | architect | id → `{ Before, Layers }`; do not edit to redraw a niche |

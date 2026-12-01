@@ -4,9 +4,9 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import StickyBar from '../components/StickyBar.astro';
-import { brand, contact, founder, tracking } from '../data/site';
 import type { Link, PageCta } from '../data/site';
 import { url, absolute } from '../lib/url';
+import { useI18n, neutralPath, localizePath, isTranslated, localeIds, locales } from '../i18n';
 
 export interface Props {
   /** Becomes the <title>. Required, unique per page. */
@@ -24,7 +24,7 @@ export interface Props {
   /** Lab pages: render the slot without nav, footer and sticky bar. */
   bare?: boolean;
   /** Page-level action for the nav button, mobile menu and sticky bar.
-      Defaults to the Azure practice; /websites/ passes the studio's. */
+      Defaults to the one for both fronts; cloud and website pages pass theirs. */
   cta?: Link & PageCta;
   /** Element id the first render waits for (rel=expect), so a page
       transition finds it parsed: the home page's doors, an inner page's
@@ -34,10 +34,24 @@ export interface Props {
 
 const { title, description, canonical, ogImage, ogType = 'website', noindex = false, jsonLd, bodyClass = '', bare = false, cta, expect } = Astro.props;
 
+/* The language comes from the URL (/en/… is English). `canonical` is passed without it. */
+const { locale, info, t, ui } = useI18n(Astro.url);
+const { brand, contact, founder, navUi, tracking } = t;
+
 const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
-const path = canonical ?? (Astro.url.pathname.replace(basePrefix, '') || '/');
+const path = canonical ? localizePath(canonical, locale) : Astro.url.pathname.replace(basePrefix, '') || '/';
 const canonicalUrl = absolute(path, Astro.site);
-const ogImageUrl = absolute(ogImage ?? '/og/default.png', Astro.site);
+const ogImageUrl = absolute(ogImage ?? info.ogImage, Astro.site);
+
+/* Reciprocal hreflang, only for pages that exist in both languages. */
+const neutral = canonical ?? neutralPath(Astro.url);
+const alternates =
+  !noindex && isTranslated(neutral)
+    ? [
+        ...localeIds.map((id) => ({ hreflang: locales[id].lang, href: absolute(localizePath(neutral, id), Astro.site) })),
+        { hreflang: 'x-default', href: absolute(neutral, Astro.site) },
+      ]
+    : [];
 const siteUrl = Astro.site ? Astro.site.origin + (basePrefix || '') : 'https://vesta-consult.com.br';
 
 const sameAs = [contact.linkedin.confirmed ? contact.linkedin.url : null].filter(Boolean);
@@ -52,7 +66,7 @@ const organization = {
   logo: absolute('/og/logo.png', Astro.site),
   description: brand.description,
   address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
-  areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Place', name: 'Worldwide' }],
+  areaServed: [{ '@type': 'Country', name: ui.ld.areaServed[0] }, { '@type': 'Place', name: ui.ld.areaServed[1] }],
   founder: { '@id': `${siteUrl}/#founder` },
   sameAs,
   knowsAbout: founder.knowsAbout,
@@ -66,7 +80,7 @@ const person = {
   name: founder.name,
   jobTitle: `${founder.role}, ${founder.title}`,
   knowsAbout: founder.knowsAbout,
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Mackenzie Presbyterian University' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: ui.ld.university },
   worksFor: { '@id': `${siteUrl}/#organization` },
   sameAs,
 };
@@ -74,10 +88,10 @@ const person = {
 const website = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  '@id': `${siteUrl}/#website`,
-  url: siteUrl,
+  '@id': `${siteUrl}${info.prefix}/#website`,
+  url: info.prefix ? `${siteUrl}${info.prefix}/` : siteUrl,
   name: brand.name,
-  inLanguage: 'en-US',
+  inLanguage: locale === 'en' ? 'en-US' : info.lang,
   publisher: { '@id': `${siteUrl}/#organization` },
 };
 
@@ -85,7 +99,7 @@ const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={info.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -197,11 +211,13 @@ const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {expect && <link rel="expect" href={`#${expect}`} {...{ blocking: 'render' }} />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={brand.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={info.ogLocale} />
+    {alternates.length > 0 && localeIds.filter((id) => id !== locale).map((id) => <meta property="og:locale:alternate" content={locales[id].ogLocale} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -256,7 +272,7 @@ const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {
       !bare && (
         <Fragment>
-          <a class="skip-link" href="#content">Skip to content</a>
+          <a class="skip-link" href="#content">{navUi.skipToContent}</a>
           <div class="progress" data-progress aria-hidden="true">
             <div class="progress-bar" />
           </div>
