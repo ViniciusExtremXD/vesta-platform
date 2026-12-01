@@ -20,8 +20,10 @@
  * states only under html.js). Text outside l2 sits on opaque chips/cards, so
  * it reads on porcelain and on --void when the layers lift.
  */
-import { dental, dentalArt } from '../../../data/concepts/dental';
+import { useI18n } from '../../../i18n';
 
+const { art } = useI18n(Astro.url);
+const { dental, dentalArt } = art;
 const A = dental.after;
 const X = dentalArt;
 

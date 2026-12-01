@@ -1,0 +1,8 @@
+---
+/* /en/work/concept-NN/ in English: the same page and the same routes as /work/concept-NN/. */
+import Page, { getStaticPaths as paths } from '../../work/concept-[n].astro';
+
+export const getStaticPaths = paths;
+---
+
+<Page {...Astro.props} />

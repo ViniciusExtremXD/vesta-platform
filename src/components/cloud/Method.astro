@@ -7,7 +7,9 @@
  */
 import SectionLabel from '../ui/SectionLabel.astro';
 import SplitText from '../ui/SplitText.astro';
-import { method } from '../../data/site';
+import { useI18n } from '../../i18n';
+
+const { method } = useI18n(Astro.url).t;
 ---
 
 <section id={method.id} class="s-paper section me" data-nav-theme="light" aria-labelledby="method-title">

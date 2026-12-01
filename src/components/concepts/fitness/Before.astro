@@ -15,17 +15,19 @@
  * Rendered by ConceptPlate.astro through the registry; sizes use --u (one
  * reference px of the 760-wide drawing). Renders twice in hero mode: no ids.
  */
-import { fitness, fitnessPlate as P } from '../../../data/concepts/fitness';
+import { useI18n } from '../../../i18n';
 
 export interface Props {
   class?: string;
 }
 const { class: cls = '' } = Astro.props;
 
+const { art, pick } = useI18n(Astro.url);
+const { fitness, fitnessPlate: P } = art;
 const B = fitness.before;
 
 /* drawing-only strings (the dated site's own clutter) */
-const F = {
+const F = pick({
   follow: 'Follow Ironbark:',
   viewed: 'Best viewed at 1024 x 768',
   navExtra: ['Gallery', 'Links'],
@@ -42,7 +44,24 @@ const F = {
   updated: 'Last updated: 06/12/2016',
   rights: '© 2016',
   rightsTail: 'All Rights Reserved · Site Map',
-};
+}, {
+  follow: 'Siga a Ironbark:',
+  viewed: 'Melhor em 1024 x 768',
+  navExtra: ['Galeria', 'Links'],
+  slogan: 'Sem dor, sem ganho!!!',
+  welcome: 'Bem-vindo à Ironbark Strength Club!!!',
+  burst: 'Abre 7 dias!',
+  gallery: 'Galeria de fotos',
+  galleryLink: 'Ver todas »',
+  skip: 'Pular intro »',
+  visitor: 'Você é o visitante nº',
+  counter: '018473',
+  construction: 'Matrícula online em breve!',
+  guestbook: 'Assine o mural!',
+  updated: 'Atualizado em: 12/06/2016',
+  rights: '© 2016',
+  rightsTail: 'Todos os direitos reservados · Mapa do site',
+});
 
 /* the screenshot of a spreadsheet timetable: 7 columns × 6 rows of cells,
    a few of them coloured the way a gym owner colours a class */

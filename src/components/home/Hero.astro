@@ -31,6 +31,11 @@
  *   700   rebuild blade 0 → 1 (1300ms)   1100+ ghost cards deal in behind
  *   2000+ compare.ts eases to .56, arms, the niche clock starts (7s)
  *
+ * Home page (`fronts`): no showcase; the two business fronts as two equal
+ * cards under the lead (each a door, so it morphs into the page it opens),
+ * a smaller H1 so everything sits on the first screen, and the founder's
+ * portrait as the stage.
+ *
  * The dive (scroll): motion.ts writes --hx (0 → 1) on [data-hero-exit];
  * compare.ts drives the galaxy's --dive with the same progress. The H1,
  * the copy and the deck come toward the camera at different depths while
@@ -44,29 +49,34 @@ import Arrow from '../ui/Arrow.astro';
 import Cosmos from '../Cosmos.astro';
 import ConceptPlate from '../ConceptPlate.astro';
 import SpecBand from './SpecBand.astro';
-import { concepts } from '../../data/concepts';
 import { Picture } from 'astro:assets';
-import { hero as studio, specBand as studioSpec, wa, mail } from '../../data/site';
-import { url } from '../../lib/url';
+import type * as Site from '../../data/site';
+import { useI18n } from '../../i18n';
 import portrait from '../../assets/vinicius-magno.jpg';
 
-/* The copy is a prop so both practices share one hero: the website studio
-   (default, with the five-niche showcase) and the Azure practice, which
-   passes its own copy, its own spec band and its own stage (slot "stage"). */
-type HeroCopy = Pick<typeof studio, 'id' | 'meta' | 'h1' | 'lead' | 'primary' | 'secondary' | 'email' | 'micro'> & {
+/* The copy is a prop so two pages share one hero: the website studio
+   (default, with the five-niche showcase) and the home page, which passes its
+   own copy, the two fronts and its own stage (slot "stage"). */
+type Studio = typeof Site.hero;
+type HeroCopy = Pick<Studio, 'id' | 'meta' | 'h1' | 'lead' | 'primary' | 'email' | 'micro'> & {
+  secondary?: Studio['secondary'];
   /** The founder up front: below 1100px a chip above the H1 (the stage with
       the full portrait sits under the CTAs there). */
   person?: { name: string; role: string; alt: string };
 };
 export interface Props {
   data?: HeroCopy;
-  /** The spec band under the hero; false leaves it out (the Azure home). */
-  spec?: typeof studioSpec | false;
+  /** The home page's two business fronts, as two cards under the lead. */
+  fronts?: typeof Site.fronts;
+  /** The spec band under the hero; false leaves it out (the home page). */
+  spec?: typeof Site.specBand | false;
   /** Name the H1 as this page's head for page transitions (inner pages only:
       the home page names its doors instead, and names must be unique). */
   vtHead?: boolean;
 }
-const { data, spec, vtHead = false } = Astro.props;
+const { data, fronts, spec, vtHead = false } = Astro.props;
+const { t, href, concepts } = useI18n(Astro.url);
+const { hero: studio, wa, mail } = t;
 const hero: HeroCopy = data ?? studio;
 const customStage = Astro.slots.has('stage');
 
@@ -81,7 +91,7 @@ const tabName = (id: string) => (studio.showcase.tabs as Record<string, string>)
 const total = String(concepts.length).padStart(2, '0');
 ---
 
-<section id={hero.id} class="s-void hero" data-nav-theme="dark" data-hero-exit>
+<section id={hero.id} class:list={['s-void hero', fronts && 'hero--fronts']} data-nav-theme="dark" data-hero-exit>
   <Cosmos variant="galaxy" />
 
   <div class="hero__main">
@@ -118,6 +128,25 @@ const total = String(concepts.length).padStart(2, '0');
 
         <div class="hero__copy">
           <p class="lead hero__lead" data-load style="--d:520ms">{hero.lead}</p>
+          {
+            fronts && (
+              <ul class="hero__fronts" role="list" aria-label={fronts.heroAria}>
+                {fronts.items.map((front, k) => (
+                  <li data-load style={`--d:${580 + k * 80}ms`}>
+                    <a class="hf" href={href(front.href)} data-door>
+                      <span class="label hf-idx">{front.index}</span>
+                      <span class="hf-title">{front.title}</span>
+                      <span class="hf-sum">{front.summary}</span>
+                      <span class="hf-go">
+                        <span>{front.cta}</span>
+                        <Arrow size={14} />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
           <div class="hero__ctas">
             <span class="hero__ctaw hero__ctaw--wa" data-load style="--d:620ms">
               <a class="btn hero__cta" href={wa(hero.primary.text)} data-sticky-anchor data-wa-intent="hero" data-magnetic=".22">
@@ -133,12 +162,16 @@ const total = String(concepts.length).padStart(2, '0');
                 <span>{hero.email.label}</span>
               </a>
             </span>
-            <span class="hero__ctaw hero__ctaw--sec" data-load style="--d:780ms">
-              <a class="tlink hero__sec" href={url(hero.secondary.href)}>
-                <span>{hero.secondary.label}</span>
-                <Arrow />
-              </a>
-            </span>
+            {
+              hero.secondary && (
+                <span class="hero__ctaw hero__ctaw--sec" data-load style="--d:780ms">
+                  <a class="tlink hero__sec" href={href(hero.secondary.href)}>
+                    <span>{hero.secondary.label}</span>
+                    <Arrow />
+                  </a>
+                </span>
+              )
+            }
           </div>
           <p class="small hero__micro" data-load style="--d:1000ms">{hero.micro}</p>
         </div>
@@ -1258,7 +1291,7 @@ const total = String(concepts.length).padStart(2, '0');
     }
   }
 
-  /* ---------- a custom stage (the Azure home: the founder's portrait) ----- */
+  /* ---------- a custom stage (the home page: the founder's portrait) ------ */
   @media (min-width: 768px) {
     .hero__stage--custom {
       grid-column: 1 / -1;
@@ -1279,6 +1312,204 @@ const total = String(concepts.length).padStart(2, '0');
       align-self: start;
       margin-top: 40px;
       margin-right: 0;
+    }
+  }
+
+  /* ---------- the home page: two fronts of equal weight ------------------- */
+  .hero--fronts .hero__grid :global(.hero__h1) {
+    max-width: 18ch;
+    font-size: clamp(2.125rem, 1.15rem + 3.9vw, 4.5rem);
+  }
+
+  .hero--fronts .hero__lead {
+    max-width: 56ch;
+  }
+
+  .hero__fronts {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .hero__fronts > li {
+    display: grid;
+    min-width: 0;
+  }
+
+  /* near-opaque void: the galaxy passes behind the cards on phones */
+  .hf {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--line-dark-strong);
+    background-color: rgb(8 7 13 / 0.88);
+    color: var(--starlight);
+    text-decoration: none;
+    transition:
+      border-color var(--t-micro) linear,
+      background-color var(--t-micro) linear;
+  }
+
+  .hf::before {
+    content: '';
+    position: absolute;
+    inset-inline: -1px;
+    top: -1px;
+    height: 2px;
+    background-color: var(--violet);
+  }
+
+  .hf-idx {
+    grid-row: 1 / span 2;
+    font-variant-numeric: tabular-nums;
+    color: var(--lilac);
+    align-self: start;
+    margin-top: 4px;
+  }
+
+  .hf-title {
+    font-stretch: var(--wd-display);
+    font-size: 1.125rem;
+    font-weight: 620;
+    line-height: 1.2;
+  }
+
+  .hf-sum {
+    grid-column: 2;
+    margin-top: 4px;
+    color: var(--haze);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .hf-go {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    display: inline-flex;
+    align-items: center;
+    color: var(--starlight);
+  }
+
+  /* phones: the card's name is the link text; the arrow says "open" */
+  .hf-go > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .hf:focus-visible {
+    border-color: var(--starlight);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hf:hover {
+      border-color: var(--lilac);
+      background-color: var(--night);
+    }
+  }
+
+  .hero--fronts .hero__ctas {
+    margin-top: 18px;
+  }
+
+  /* phones: no packages link beside Email, so it takes the full row */
+  @media (max-width: 767px) {
+    .hero--fronts .hero__ctaw--mail {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero--fronts .hero__who + :global(.hero__h1) {
+      margin-top: 24px;
+    }
+
+    .hero--fronts .hero__copy {
+      grid-column: 1 / -1;
+      margin-top: 24px;
+    }
+
+    .hero__fronts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .hf {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr auto;
+      align-content: start;
+      padding: 20px 20px 18px;
+    }
+
+    .hf-idx {
+      grid-row: auto;
+      margin: 0 0 10px;
+    }
+
+    .hf-title {
+      font-size: 1.375rem;
+    }
+
+    .hf-sum {
+      grid-column: 1;
+      margin-top: 8px;
+      font-size: 0.9375rem;
+    }
+
+    .hf-go {
+      grid-column: 1;
+      grid-row: auto;
+      gap: 10px;
+      margin-top: 16px;
+      font-stretch: var(--wd-display);
+      font-size: 0.8125rem;
+      font-weight: 620;
+      letter-spacing: 0.04em;
+    }
+
+    .hf-go > span:first-child {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+    }
+
+    .hero--fronts .hero__micro {
+      margin-top: 18px;
+      max-width: 62ch;
+    }
+  }
+
+  /* the website hero's deck rises beside the headline from line two, so the
+     Portuguese headline (longer words) also sets in three short lines */
+  @media (min-width: 1100px) {
+    .hero:global(:lang(pt-BR)):not(.hero--fronts) .hero__grid :global(.hero__h1) {
+      max-width: 9ch;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    /* the portrait spans both rows: give its extra height to the copy, so
+       the lead stays right under the headline */
+    .hero--fronts .hero__grid {
+      grid-template-rows: auto 1fr;
+    }
+
+    .hero--fronts .hero__grid :global(.hero__h1) {
+      margin-top: 36px;
+    }
+
+    .hero--fronts .hero__copy {
+      grid-column: 1 / 9;
+      margin-top: 24px;
     }
   }
 </style>

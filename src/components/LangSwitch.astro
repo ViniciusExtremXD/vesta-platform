@@ -1,0 +1,78 @@
+---
+/**
+ * EN | PT: the current language is marked, the other links to the same page
+ * in that language (or the closest page that exists in it).
+ */
+import { useI18n, neutralPath, switchPath, localeIds, locales } from '../i18n';
+import { url } from '../lib/url';
+
+export interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+const { locale, ui } = useI18n(Astro.url);
+const path = neutralPath(Astro.url);
+---
+
+<ul class:list={['lang', cls]} aria-label={ui.language}>
+  {
+    localeIds.map((id) => {
+      const l = locales[id];
+      /* visible "PT", spoken "PT · Português": the name contains the label */
+      return (
+        <li lang={l.lang}>
+          {id === locale ? (
+            <span class="lang-i label" aria-current="true">
+              {l.short}
+              <span class="visually-hidden"> · {l.name}</span>
+            </span>
+          ) : (
+            <a class="lang-i label" href={url(switchPath(path, id))} hreflang={l.lang}>
+              {l.short}
+              <span class="visually-hidden"> · {l.name}</span>
+            </a>
+          )}
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .lang {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+
+  .lang li + li {
+    border-left: 1px solid var(--line-dark-strong);
+  }
+
+  .lang-i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 40px;
+    padding-inline: 8px 6px;
+    color: var(--haze);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    transition: color var(--t-micro) linear;
+  }
+
+  .lang-i[aria-current] {
+    color: var(--starlight);
+    text-decoration: underline;
+    text-decoration-color: var(--lilac);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a.lang-i:hover {
+      color: var(--starlight);
+    }
+  }
+</style>

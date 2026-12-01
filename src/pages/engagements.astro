@@ -4,7 +4,10 @@ import PageHead from '../components/work/PageHead.astro';
 import Engagements from '../components/cloud/Engagements.astro';
 import Faq from '../components/home/Faq.astro';
 import Finale from '../components/home/Finale.astro';
-import { brand, engagementsPage, engagements, cloudFaq, cloudFaqSection, cloudFinale, confirmedOnly } from '../data/site';
+import { useI18n } from '../i18n';
+
+const { locale, t, ui } = useI18n(Astro.url);
+const { brand, engagementsPage, engagements, cloudFaq, cloudFaqSection, cloudFinale, confirmedOnly, primaryCta } = t;
 
 /* /engagements/ — how to start: the three engagements and the questions
    people ask before granting access. */
@@ -13,6 +16,7 @@ import { brand, engagementsPage, engagements, cloudFaq, cloudFaqSection, cloudFi
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  ...(locale === 'pt' ? { inLanguage: 'pt-BR' } : {}),
   mainEntity: confirmedOnly(cloudFaq).map((f) => ({
     '@type': 'Question',
     name: f.q,
@@ -25,7 +29,7 @@ const faqLd = {
 const servicesLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: `${brand.name} Azure engagements`,
+  name: ui.ld.engagements(brand.name),
   itemListElement: engagements.models.map((m, i) => ({
     '@type': 'ListItem',
     position: i + 1,
@@ -33,15 +37,15 @@ const servicesLd = {
       '@type': 'Service',
       name: m.name,
       description: m.tagline,
-      serviceType: 'Microsoft Azure administration and cost optimization',
+      serviceType: ui.ld.serviceType,
       provider: { '@type': 'ProfessionalService', name: brand.name },
-      ...(m.price === 'Free' ? { offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } } : {}),
+      ...(m.id === 'review' ? { offers: { '@type': 'Offer', price: 0, priceCurrency: ui.ld.currency } } : {}),
     },
   })),
 };
 ---
 
-<Base title={engagementsPage.seo.title} description={engagementsPage.seo.description} canonical="/engagements/" jsonLd={[faqLd, servicesLd]} expect="page-head">
+<Base title={engagementsPage.seo.title} description={engagementsPage.seo.description} canonical="/engagements/" jsonLd={[faqLd, servicesLd]} cta={primaryCta} expect="page-head">
   <PageHead label={engagementsPage.label} h1={engagementsPage.h1} lead={engagementsPage.lead} layout="split" />
   <Engagements bare />
   <Faq section={cloudFaqSection} faq={cloudFaq} />

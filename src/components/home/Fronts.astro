@@ -1,0 +1,196 @@
+---
+/**
+ * #services (paper) on the home page: the two fronts side by side, equal in
+ * weight (`fronts` in site.ts). Each column: number, name, one line, six rows
+ * that link to the matching part of its page, then the page itself.
+ *
+ * Phones: stacked. From 768px: two columns split by a hairline.
+ */
+import SectionLabel from '../ui/SectionLabel.astro';
+import SplitText from '../ui/SplitText.astro';
+import Arrow from '../ui/Arrow.astro';
+import { useI18n } from '../../i18n';
+
+const { t, href } = useI18n(Astro.url);
+const { fronts } = t;
+---
+
+<section id={fronts.id} class="s-paper section fr" data-nav-theme="light" aria-labelledby="fronts-title">
+  <div class="wrap" data-scene="soft">
+    <header class="fr-head">
+      <SectionLabel n={fronts.label.index ?? undefined} name={fronts.label.name} />
+      <SplitText as="h2" id="fronts-title" class="d2 fr-h2" text={fronts.h2} />
+    </header>
+
+    <div class="fr-cols">
+      {
+        fronts.items.map((f, k) => (
+          <article class="fr-col" data-reveal style={`--i:${k}`} aria-labelledby={`front-${f.id}`}>
+            <span class="fr-edge" data-reveal="draw" style={`--i:${k}`} aria-hidden="true" />
+            <p class="label fr-idx">{f.index}</p>
+            <h3 class="fr-title" id={`front-${f.id}`}>
+              {f.title}
+            </h3>
+            <p class="fr-intro">{f.intro}</p>
+            <ul class="fr-list" role="list">
+              {f.list.map((item) => (
+                <li>
+                  <a class="fr-row" href={href(item.href)}>
+                    <span class="fr-name">{item.title}</span>
+                    <span class="fr-text">{item.text}</span>
+                    <span class="fr-go" aria-hidden="true">
+                      <Arrow size={12} />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class="fr-links">
+              <a class="btn btn-line fr-main" href={href(f.href)}>
+                <span>{f.cta}</span>
+                <Arrow />
+              </a>
+              <a class="tlink" href={href(f.more.href)}>
+                <span>{f.more.label}</span>
+                <Arrow />
+              </a>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* the scene tilts in as it arrives: never widen the viewport */
+  .fr {
+    overflow-x: clip;
+  }
+
+  .fr-head {
+    display: grid;
+    gap: var(--s-16);
+    margin-block-end: var(--s-48);
+  }
+
+  .fr-h2 {
+    max-width: 16ch;
+  }
+
+  .fr-cols {
+    display: grid;
+    gap: var(--s-64);
+  }
+
+  .fr-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-block-start: var(--s-24);
+  }
+
+  .fr-edge {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    background-color: var(--violet);
+  }
+
+  .fr-idx {
+    color: var(--fg-3);
+  }
+
+  .fr-title {
+    margin-block-start: var(--s-12);
+  }
+
+  .fr-intro {
+    margin-block-start: var(--s-12);
+    max-width: 44ch;
+    color: var(--fg-2);
+  }
+
+  .fr-list {
+    margin-block-start: var(--s-24);
+    border-top: 1px solid var(--line);
+  }
+
+  .fr-list li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fr-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s-16);
+    row-gap: 4px;
+    align-items: center;
+    min-height: 64px;
+    padding-block: 12px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .fr-name {
+    font-stretch: var(--wd-display);
+    font-size: 1.0625rem;
+    font-weight: 620;
+    line-height: 1.25;
+  }
+
+  .fr-text {
+    grid-column: 1;
+    color: var(--fg-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .fr-go {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--fg-3);
+    transition: transform var(--t-ui) var(--ease-expo);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .fr-row:hover .fr-go {
+      transform: translateX(4px);
+    }
+
+    .fr-row:hover .fr-name {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .fr-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-12) var(--s-24);
+    margin-block-start: var(--s-32);
+  }
+
+  @media (min-width: 768px) {
+    .fr-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--s-48);
+      align-items: stretch;
+    }
+
+    /* both columns end on the same line, whatever the text length */
+    .fr-links {
+      margin-block-start: auto;
+      padding-block-start: var(--s-32);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .fr-cols {
+      column-gap: var(--s-96);
+    }
+  }
+</style>

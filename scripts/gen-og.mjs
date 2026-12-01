@@ -1,8 +1,10 @@
 /**
- * Renders the Open Graph image (1200×630) and the square logo with the
- * installed Chrome, so the real webfont is used. Output goes to public/og/.
+ * Renders the Open Graph images (1200×630, Portuguese default.png and English
+ * default-en.png) and the square logo with the installed Chrome, so the real
+ * webfont is used. Output goes to public/og/.
  *
- *   npm run og
+ *   npm run og                              all of them
+ *   node scripts/gen-og.mjs default.png     only the ones named
  */
 import { mkdir } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
@@ -43,24 +45,30 @@ const stars = Array.from({ length: 140 }, (_, i) => {
   return `<i style="left:${x}px;top:${y}px;width:${r * 2}px;height:${r * 2}px;opacity:${o}"></i>`;
 }).join('');
 
-const card = `<!doctype html><html><head>${fonts}<style>
+const card = ({ headline, left, right }) => `<!doctype html><html><head>${fonts}<style>
   html,body{margin:0}
   body{width:1200px;height:630px;background:#08070d;color:#f3f0fa;font-family:'Mona Sans',Arial,sans-serif;position:relative;overflow:hidden}
   .sky i{position:absolute;border-radius:50%;background:#f3f0fa}
   .neb{position:absolute;inset:0;background:radial-gradient(42% 60% at 78% 38%, rgba(98,54,232,.28), transparent 70%),radial-gradient(30% 40% at 18% 90%, rgba(185,162,255,.08), transparent 70%)}
   .logo{position:absolute;left:80px;top:78px;width:430px}
-  h1{position:absolute;left:80px;top:276px;margin:0;font-stretch:115%;font-size:68px;line-height:.98;letter-spacing:-.03em;font-weight:640;max-width:14ch}
+  h1{position:absolute;left:80px;top:276px;margin:0;font-stretch:115%;font-size:68px;line-height:.98;letter-spacing:-.03em;font-weight:640;max-width:18ch}
   .foot{position:absolute;left:80px;right:80px;bottom:64px;display:flex;justify-content:space-between;font-stretch:115%;font-size:17px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#b4abc8}
   .rule{position:absolute;left:80px;right:80px;bottom:110px;height:1px;background:rgba(243,240,250,.14)}
   .bar{position:absolute;left:0;bottom:0;width:38%;height:8px;background:#6236e8}
 </style></head><body>
 <div class="neb"></div><div class="sky">${stars}</div>
 <img class="logo" src="${logoUri}">
-<h1>Azure that costs less and runs better.</h1>
+<h1>${headline}</h1>
 <div class="rule"></div>
-<div class="foot"><span>Azure administration · Cost optimization</span><span>Free cost review</span></div>
+<div class="foot"><span>${left}</span><span>${right}</span></div>
 <div class="bar"></div>
 </body></html>`;
+
+const cards = {
+  'default.png': { headline: 'Criação de sites e sustentação em nuvem.', left: 'Sites · Operação no Azure', right: 'Análise inicial grátis' },
+  'default-en.png': { headline: 'Website creation and cloud operations.', left: 'Websites · Azure operations', right: 'Free first analysis' },
+};
+const only = process.argv.slice(2);
 
 const logo = `<!doctype html><html><head><style>
   html,body{margin:0}body{width:512px;height:512px;background:#08070d;display:grid;place-items:center}
@@ -77,9 +85,9 @@ const browser = await puppeteer.launch({
 });
 try {
   for (const [name, html, w, h] of [
-    ['default.png', card, 1200, 630],
+    ...Object.entries(cards).map(([name, copy]) => [name, card(copy), 1200, 630]),
     ['logo.png', logo, 512, 512],
-  ]) {
+  ].filter(([name]) => !only.length || only.includes(name))) {
     const page = await browser.newPage();
     await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: 'networkidle0' });

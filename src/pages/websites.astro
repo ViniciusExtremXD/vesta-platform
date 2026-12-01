@@ -12,7 +12,10 @@ import Configurator from '../components/home/Configurator.astro';
 import Process from '../components/home/Process.astro';
 import Faq from '../components/home/Faq.astro';
 import Finale from '../components/home/Finale.astro';
-import { brand, faq, packages, confirmedOnly, websitesPage, webCta } from '../data/site';
+import { useI18n } from '../i18n';
+
+const { locale, t, ui } = useI18n(Astro.url);
+const { brand, faq, packages, confirmedOnly, websitesPage, webCta } = t;
 
 /* The website studio: the sections that were the home page before the Azure
    practice moved there, unchanged (ids, anchors, the configurator). The
@@ -22,6 +25,7 @@ import { brand, faq, packages, confirmedOnly, websitesPage, webCta } from '../da
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  ...(locale === 'pt' ? { inLanguage: 'pt-BR' } : {}),
   mainEntity: confirmedOnly(faq).map((f) => ({
     '@type': 'Question',
     name: f.q,
@@ -32,7 +36,7 @@ const faqLd = {
 const offersLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: `${brand.name} website packages`,
+  name: ui.ld.packages(brand.name),
   itemListElement: packages.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
@@ -43,10 +47,12 @@ const offersLd = {
       provider: { '@type': 'ProfessionalService', name: brand.name },
       offers: {
         '@type': 'Offer',
-        priceCurrency: 'USD',
+        priceCurrency: p.price.currency,
         ...(p.price.max && p.price.max !== p.price.min
-          ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price.min, maxPrice: p.price.max, priceCurrency: 'USD' } }
-          : { price: p.price.min }),
+          ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price.min, maxPrice: p.price.max, priceCurrency: p.price.currency } }
+          : p.price.from
+            ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price.min, priceCurrency: p.price.currency } }
+            : { price: p.price.min }),
       },
     },
   })),

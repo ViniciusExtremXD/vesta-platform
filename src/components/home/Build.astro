@@ -45,28 +45,24 @@ import SplitText from '../ui/SplitText.astro';
 import Arrow from '../ui/Arrow.astro';
 import ConceptPlate from '../ConceptPlate.astro';
 import Cosmos from '../Cosmos.astro';
-import { build, hero } from '../../data/site';
-import { concepts } from '../../data/concepts';
+import { useI18n } from '../../i18n';
+
+const { t, ui, concepts } = useI18n(Astro.url);
+const { build, hero } = t;
 
 /* the arrow is drawn as a hairline SVG; the text keeps its words */
 const skipText = build.skip.label.replace(/\s*↓\s*$/, '');
 const layers = build.layers;
 
-/* TODO_SITE (round 4): strings for the niche switcher and the layer
-   buttons, not in site.ts yet. */
+/* The niche switcher and layer buttons (strings in src/i18n/ui.ts). */
 const TODO_SITE = {
-  pick: {
-    label: 'Take apart another business',
-    prev: 'Previous business',
-    next: 'Next business',
-  },
-  hint: 'Scroll, or pick a layer',
-  stepsLabel: 'Go to a layer',
+  pick: ui.build.pick,
+  hint: ui.build.hint,
+  stepsLabel: ui.build.steps,
 };
 const nicheName = (id: string) => (hero.showcase.tabs as Record<string, string>)[id] ?? id;
 /* Concept 01 keeps the site.ts caption; the others follow its pattern */
-const capFor = (c: (typeof concepts)[number]) =>
-  c.id === 'halden' ? build.caption : `Concept ${c.number} is a study by Vesta for a fictional ${c.niche.toLowerCase()}. It is not client work.`;
+const capFor = (c: (typeof concepts)[number]) => (c.id === 'halden' ? build.caption : ui.build.caption(c));
 const first = concepts[0];
 
 /* The faint sky behind the stack: a seeded scatter (same every build), in a

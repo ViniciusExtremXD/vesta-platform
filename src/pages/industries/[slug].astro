@@ -17,9 +17,8 @@ import PageHead from '../../components/work/PageHead.astro';
 import CaseRow from '../../components/work/CaseRow.astro';
 import SplitText from '../../components/ui/SplitText.astro';
 import Arrow from '../../components/ui/Arrow.astro';
-import { verticalLabel, TODO_SITE_INDUSTRY as T } from '../../components/work/verticals';
-import { packages } from '../../data/site';
-import { url } from '../../lib/url';
+import { verticalLabel, industryCopy } from '../../components/work/verticals';
+import { useI18n } from '../../i18n';
 
 export async function getStaticPaths() {
   const cases = (await getCollection('cases')).filter((c) => c.data.confirmed);
@@ -36,7 +35,10 @@ export async function getStaticPaths() {
 }
 
 const { slug, cases } = Astro.props;
-const label = verticalLabel(slug);
+const { locale, t, href } = useI18n(Astro.url);
+const { packages } = t;
+const T = industryCopy(locale);
+const label = verticalLabel(slug, locale);
 ---
 
 <Base title={T.seoTitle(label)} description={T.seoDescription(label)} canonical={`/industries/${slug}/`}>
@@ -66,7 +68,7 @@ const label = verticalLabel(slug);
         }
       </ul>
       <p class="ind-pk-go" data-reveal style="--i:3">
-        <a class="tlink" href={url(T.pricesLink.href)}>
+        <a class="tlink" href={href(T.pricesLink.href)}>
           <span>{T.pricesLink.label}</span>
           <Arrow />
         </a>

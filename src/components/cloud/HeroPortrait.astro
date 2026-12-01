@@ -1,6 +1,6 @@
 ---
 /**
- * The Azure home's hero stage: the founder, face first (cloudHero.person).
+ * The home page's hero stage: the founder, face first (homeHero.person).
  * A 4:5 colour portrait in a hairline frame, the site's orbit crossing it,
  * three focus chips on the photo, and the caption: name, role, and the line
  * that says the person in the photo does the work.
@@ -11,9 +11,10 @@
  */
 import { Picture } from 'astro:assets';
 import portrait from '../../assets/vinicius-magno.jpg';
-import { cloudHero } from '../../data/site';
+import { useI18n } from '../../i18n';
 
-const p = cloudHero.person;
+const { t, ui } = useI18n(Astro.url);
+const p = t.homeHero.person;
 ---
 
 <figure class="hp" data-tilt="3">
@@ -30,7 +31,7 @@ const p = cloudHero.person;
         decoding="async"
         fetchpriority="high"
       />
-      <ul class="hp-focus" role="list" aria-label="Focus">
+      <ul class="hp-focus" role="list" aria-label={ui.focusList}>
         {
           p.focus.map((f, k) => (
             <li class="label hp-chip" style={`--k:${k}`}>

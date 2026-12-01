@@ -1,0 +1,8 @@
+---
+/* /en/industries/<slug>/ in English: the same page and the same routes as /industries/<slug>/. */
+import Page, { getStaticPaths as paths } from '../../industries/[slug].astro';
+
+export const getStaticPaths = paths;
+---
+
+<Page {...Astro.props} />

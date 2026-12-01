@@ -30,7 +30,10 @@ import Expand from '../ui/Expand.astro';
 import DimensionLine from '../DimensionLine.astro';
 import Cosmos from '../Cosmos.astro';
 import MailGlyph from '../ui/MailGlyph.astro';
-import {
+import { useI18n } from '../../i18n';
+
+const { t, ui } = useI18n(Astro.url);
+const {
   packages,
   pricing,
   compare,
@@ -43,7 +46,7 @@ import {
   wa,
   mail,
   confirmedOnly,
-} from '../../data/site';
+} = t;
 
 /* CTA labels carry a trailing "→" in site.ts; the arrow is drawn as a hairline SVG so it can nudge on hover. */
 const bare = (s: string) => s.replace(/\s*→\s*$/, '');
@@ -72,10 +75,14 @@ const foundingKeys = [`${openSlots} ${founding.statusLabels.open.toLowerCase()}`
 
 /* ------------------------------------------------------------------ dial */
 /* An arc scale from $500 to $1,250 across ±52°, the package range drawn on
-   it. Centre below the viewBox, so only the limb of the dial shows. */
+   it. Centre below the viewBox, so only the limb of the dial shows.
+   A "from" price (the Portuguese pages: every package starts at the same
+   figure and has no ceiling) shows that one number at the middle of the
+   scale, the range running on to the end; no other value is marked. */
 const lo = Math.min(...packages.map((p) => p.price.min));
 const hi = Math.max(...packages.map((p) => p.price.max ?? p.price.min));
-const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const isFrom = packages.every((p) => p.price.from && p.price.max === null);
+const money = ui.money;
 
 const DW = 640;
 const DH = 300;
@@ -83,8 +90,8 @@ const CX = 320;
 const CY = 392;
 const R = 300;
 const A = 52;
-const V0 = 500;
-const V1 = 1250;
+const V0 = isFrom ? lo - 375 : 500;
+const V1 = isFrom ? lo + 375 : 1250;
 const STEP = 25;
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const ang = (v: number) => -A + ((v - V0) / (V1 - V0)) * (2 * A);
@@ -99,14 +106,14 @@ const arcLen = (d0: number, d1: number, r: number) => Math.ceil(r * rad(d1 - d0)
 
 const ticks: { x1: string; y1: string; x2: string; y2: string; k: number; cls: string }[] = [];
 for (let v = V0, k = 0; v <= V1; v += STEP, k++) {
-  if (v === lo || v === hi) continue; /* the range ends get their own markers */
-  const major = v % 250 === 0;
-  const mid = !major && v % 125 === 0;
+  if (v === lo || (!isFrom && v === hi)) continue; /* the range ends get their own markers */
+  const major = k % 10 === 0;
+  const mid = !major && k % 5 === 0;
   const len = major ? 24 : mid ? 15 : 8;
   const a = ang(v);
   const [x1, y1] = pt(a, R - len);
   const [x2, y2] = pt(a, R);
-  const inRange = v > lo && v < hi;
+  const inRange = v > lo && (isFrom || v < hi);
   ticks.push({
     x1: f(x1),
     y1: f(y1),
@@ -118,20 +125,20 @@ for (let v = V0, k = 0; v <= V1; v += STEP, k++) {
 }
 
 const aLo = ang(lo);
-const aHi = ang(hi);
-const marks = [aLo, aHi].map((a) => {
+const aHi = isFrom ? A : ang(hi);
+const ends = isFrom ? [{ v: lo, a: aLo }] : [{ v: lo, a: aLo }, { v: hi, a: aHi }];
+const marks = ends.map(({ a }) => {
   const [x1, y1] = pt(a, R - 30);
   const [x2, y2] = pt(a, R + 24);
   return { x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2) };
 });
 /* HTML labels over the SVG (they keep their size when the dial scales down) */
-const labels = [
-  { text: usd(lo), a: aLo },
-  { text: usd(hi), a: aHi },
-].map(({ text, a }) => {
-  const [x, y] = pt(a, R + 44);
-  return { text, left: ((x / DW) * 100).toFixed(3), top: ((y / DH) * 100).toFixed(3) };
-});
+const labels = ends
+  .map(({ v, a }) => ({ text: money(v), a }))
+  .map(({ text, a }) => {
+    const [x, y] = pt(a, R + 44);
+    return { text, left: ((x / DW) * 100).toFixed(3), top: ((y / DH) * 100).toFixed(3) };
+  });
 
 const ring = { d: arc(-A, A, R), len: arcLen(-A, A, R) };
 const track = arc(-A, A, R + 12);
@@ -283,11 +290,17 @@ const ptr = { x: CX, y1: CY - (R - 64), y2: CY - (R + 26) };
               </span>
             ))
           }
-          <p class="dial-fig" data-split data-split-done style="--d:760ms">
-            <span class="wm"><span class="w" style="--i:0">{usd(lo)}</span></span><span class="wm"
-              ><span class="w" style="--i:1">–</span></span
-            ><span class="wm"><span class="w" style="--i:2">{usd(hi)}</span></span>
-          </p>
+          {isFrom ? (
+            <p class="dial-fig" data-split data-split-done style="--d:760ms">
+              <span class="wm"><span class="w" style="--i:0"><span class="dial-from">{ui.from}</span> {money(lo)}</span></span>
+            </p>
+          ) : (
+            <p class="dial-fig" data-split data-split-done style="--d:760ms">
+              <span class="wm"><span class="w" style="--i:0">{money(lo)}</span></span><span class="wm"
+                ><span class="w" style="--i:1">–</span></span
+              ><span class="wm"><span class="w" style="--i:2">{money(hi)}</span></span>
+            </p>
+          )}
         </div>
       </div>
 
@@ -1394,6 +1407,14 @@ const ptr = { x: CX, y1: CY - (R - 64), y2: CY - (R + 26) };
   .dial-fig :global(.wm:nth-child(2)) {
     color: var(--lilac);
     padding-inline: 0.04em;
+  }
+
+  /* "a partir de" before a "from" figure */
+  .dial-from {
+    color: var(--fg-2);
+    font-size: 0.36em;
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
   :global(html.js:not(.motion-reduced):not(.motion-failed)) .dial:not(.is-in) .d-ring {

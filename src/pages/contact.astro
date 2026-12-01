@@ -28,8 +28,12 @@ import Expand from '../components/ui/Expand.astro';
 import Arrow from '../components/ui/Arrow.astro';
 import WaGlyph from '../components/ui/WaGlyph.astro';
 import MailGlyph from '../components/ui/MailGlyph.astro';
-import { brand, contact, contactPage, finale, mail, wa, type HelperNeed } from '../data/site';
-import { url, absolute } from '../lib/url';
+import type { HelperNeed } from '../data/site';
+import { absolute } from '../lib/url';
+import { useI18n, localizePath } from '../i18n';
+
+const { locale, t, href } = useI18n(Astro.url);
+const { brand, contact, contactPage, finale, mail, wa } = t;
 
 /* ---- typesetting helpers (the words are unchanged) --------------------- */
 const WJ = String.fromCharCode(0x2060);
@@ -80,7 +84,8 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
   name: contactPage.seo.title,
-  url: absolute('/contact/', Astro.site),
+  url: absolute(localizePath('/contact/', locale), Astro.site),
+  ...(locale === 'pt' ? { inLanguage: 'pt-BR' } : {}),
   description: contactPage.seo.description,
   about: { '@id': `${absolute('/', Astro.site).replace(/\/$/, '')}/#organization` },
 };
@@ -352,7 +357,7 @@ const jsonLd = {
       </div>
 
       <p class="configure" data-reveal>
-        <a class="conf-link" href={url(contactPage.configureLink.href)}>
+        <a class="conf-link" href={href(contactPage.configureLink.href)}>
           <span class="conf-text">{contactPage.configureLink.label.replace(/\s*→\s*$/, '')}</span>
           <span class="conf-arrow" data-magnetic=".35"><Arrow size={22} /></span>
         </a>

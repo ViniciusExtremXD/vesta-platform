@@ -19,8 +19,10 @@
  *
  * Draws in --u (one reference px of the 760 × 475 screen).
  */
-import { fitness, fitnessPlate as P } from '../../../data/concepts/fitness';
+import { useI18n } from '../../../i18n';
 
+const { art } = useI18n(Astro.url);
+const { fitness, fitnessPlate: P } = art;
 const A = fitness.after;
 const [h1a, h1b] = A.headline.split(/(?<=\.)\s+/);
 

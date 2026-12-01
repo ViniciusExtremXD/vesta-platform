@@ -679,6 +679,16 @@ b {
   }
 }
 
+/* the narrowest phones: a long label wraps instead of being cut */
+@media (max-width: 359px) {
+  .btn {
+    padding-block: 12px;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
 /* text link with a hairline underline that retracts right, redraws left */
 .tlink {
   position: relative;

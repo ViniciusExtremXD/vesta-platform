@@ -16,8 +16,8 @@ import Arrow from '../ui/Arrow.astro';
 import WaGlyph from '../ui/WaGlyph.astro';
 import Gauge from '../Gauge.astro';
 import measurements from '../../data/measurements.json';
-import { testDrive, wa, type Measurements } from '../../data/site';
-import { formatDate } from '../../lib/url';
+import type { Measurements } from '../../data/site';
+import { useI18n } from '../../i18n';
 
 export interface Props {
   /** Render even when a score is under the threshold (lab only). */
@@ -25,6 +25,8 @@ export interface Props {
 }
 
 const { force = false } = Astro.props;
+const { t, ui, date } = useI18n(Astro.url);
+const { testDrive, wa } = t;
 const m = measurements as Measurements;
 const passes = testDrive.renders(m);
 const show = force || passes;
@@ -65,7 +67,7 @@ const capBTail = capBSplit > 0 ? capB.slice(capBSplit) : '';
 const check = testDrive.check;
 /* The hairline <Arrow> replaces the typed arrow in the label. */
 const followLabel = check.follow.label.replace(/\s*→\s*$/, '');
-const footnote = testDrive.footnote(formatDate(m.date), m.tool);
+const footnote = testDrive.footnote(date(m.date), m.tool);
 ---
 
 {
@@ -127,10 +129,10 @@ const footnote = testDrive.footnote(formatDate(m.date), m.tool);
                       data-count-decimals={row.decimals ? String(row.decimals) : undefined}
                       data-count-delay={String(row.r * 70 + 220)}
                       data-count-dur="1200">
-                      {row.num}
+                      {ui.decimal(row.num)}
                     </span>
                   ) : (
-                    <span class="row-n">{row.num}</span>
+                    <span class="row-n">{ui.decimal(row.num)}</span>
                   )}
                   <span class="row-u">{row.unit}</span>
                 </dd>

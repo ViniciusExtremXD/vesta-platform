@@ -15,14 +15,15 @@
  */
 import ConceptPlate from '../ConceptPlate.astro';
 import Expand from '../ui/Expand.astro';
-import { build, conceptPage } from '../../data/site';
 import type { ConceptId } from '../../data/concepts';
+import { useI18n } from '../../i18n';
 
 export interface Props {
   concept?: ConceptId;
 }
 
 const { concept = 'halden' } = Astro.props;
+const { build, conceptPage } = useI18n(Astro.url).t;
 const S = conceptPage.study.layers;
 ---
 

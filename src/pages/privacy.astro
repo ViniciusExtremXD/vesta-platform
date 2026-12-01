@@ -12,8 +12,11 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/work/PageHead.astro';
 import Arrow from '../components/ui/Arrow.astro';
-import { privacy } from '../data/site';
-import { formatDate, isExternal, url } from '../lib/url';
+import { isExternal } from '../lib/url';
+import { useI18n } from '../i18n';
+
+const { t, date, href } = useI18n(Astro.url);
+const { privacy } = t;
 
 const clauses = privacy.clauses.map((c, i) => ({ ...c, n: String(i + 1).padStart(2, '0') }));
 /* external link labels carry "↗" in site.ts; the hairline arrow replaces it */
@@ -21,7 +24,7 @@ const bare = (s: string) => s.replace(/\s*↗\s*$/, '');
 ---
 
 <Base title={privacy.seo.title} description={privacy.seo.description} canonical="/privacy/">
-  <PageHead label={`${privacy.updatedLabel} ${formatDate(privacy.updated)}`} h1={privacy.h1} lead={privacy.seo.description} layout="split" />
+  <PageHead label={`${privacy.updatedLabel} ${date(privacy.updated)}`} h1={privacy.h1} lead={privacy.seo.description} layout="split" />
 
   <section class="s-paper pv" data-nav-theme="light" aria-label={privacy.h1}>
     <div class="wrap">
@@ -68,7 +71,7 @@ const bare = (s: string) => s.replace(/\s*↗\s*$/, '');
                               <Arrow dir="up-right" size={12} />
                             </a>
                           ) : (
-                            <a class="tlink" href={url(l.href)}>
+                            <a class="tlink" href={href(l.href)}>
                               <span>{l.label}</span>
                               <Arrow size={12} />
                             </a>

@@ -17,9 +17,9 @@ import type { ImageMetadata } from 'astro';
 import PageHead from './PageHead.astro';
 import Arrow from '../ui/Arrow.astro';
 import SplitText from '../ui/SplitText.astro';
-import { verticalLabel, TODO_SITE_CASES as T } from './verticals';
-import { work } from '../../data/site';
-import { url, formatDate, isoDate } from '../../lib/url';
+import { verticalLabel, casesCopy } from './verticals';
+import { isoDate } from '../../lib/url';
+import { useI18n } from '../../i18n';
 
 export interface Props {
   data: {
@@ -38,7 +38,10 @@ export interface Props {
 }
 
 const { data: d } = Astro.props;
-const label = `${work.label.name} · ${verticalLabel(d.vertical)}`;
+const { locale, t, href, date } = useI18n(Astro.url);
+const { work } = t;
+const T = casesCopy(locale);
+const label = `${work.label.name} · ${verticalLabel(d.vertical, locale)}`;
 const bare = (s: string) => s.replace(/\s*↗\s*$/, '');
 ---
 
@@ -51,7 +54,7 @@ const bare = (s: string) => s.replace(/\s*↗\s*$/, '');
       </div>
       <div class="cs-fact">
         <dt class="small">{T.launched}</dt>
-        <dd class="small"><time datetime={isoDate(d.launched)}>{formatDate(d.launched)}</time></dd>
+        <dd class="small"><time datetime={isoDate(d.launched)}>{date(d.launched)}</time></dd>
       </div>
     </dl>
     {
@@ -73,7 +76,7 @@ const bare = (s: string) => s.replace(/\s*↗\s*$/, '');
           <div class="cs-cover-in" data-reveal="wipe">
             <Picture
               src={d.cover}
-              alt={`${d.client}: the page Vesta built`}
+              alt={T.coverAlt(d.client)}
               widths={[640, 960, 1400]}
               sizes="(min-width: 1440px) 1344px, 92vw"
               formats={['avif', 'webp']}
@@ -113,7 +116,7 @@ const bare = (s: string) => s.replace(/\s*↗\s*$/, '');
                     {m.after}
                   </td>
                   <td class="small cs-m-src">
-                    {m.tool} · <time datetime={isoDate(m.measured)}>{formatDate(m.measured)}</time>
+                    {m.tool} · <time datetime={isoDate(m.measured)}>{date(m.measured)}</time>
                   </td>
                 </tr>
               ))}
@@ -138,7 +141,7 @@ const bare = (s: string) => s.replace(/\s*↗\s*$/, '');
         <slot />
       </div>
       <p class="cs-back" data-reveal style="--i:3">
-        <a class="tlink" href={url('/work/')}>
+        <a class="tlink" href={href('/work/')}>
           <span>{T.back}</span>
           <Arrow />
         </a>

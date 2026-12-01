@@ -1,19 +1,22 @@
 # Vesta — site
 
-> Documentação operacional em português, para uso interno. O site em si é 100% em
-> inglês; nada deste arquivo é renderizado para o visitante.
+> Documentação operacional em português, para uso interno. O site é publicado em
+> português do Brasil (raiz) e em inglês (`/en/`); nada deste arquivo é
+> renderizado para o visitante.
 
-Site da Vesta, com duas frentes sob a mesma marca:
+Site da Vesta, com **duas frentes de peso igual** sob a mesma marca: criação de sites
+e sustentação em nuvem (Azure). Voz executiva: frases curtas e factuais, sem trocadilho
+e sem exagero (dono, dez/2026).
 
-- **Prática Azure (frente principal, apresentação do Vinícius):** administração de
-  ambientes Microsoft Azure, redução de custos (FinOps), otimização de ambientes e
-  excelência operacional. Toda contratação começa por uma revisão de custos gratuita e
+- **Home (`/`)**: hero com o título das duas frentes, um cartão por frente (cada um é uma
+  porta), o rosto do Vinícius (retrato no desktop, chip com foto acima do título no
+  celular); as duas frentes lado a lado (`#services`); três portas (contratação em nuvem,
+  estudos de sites, o engenheiro) e o fecho com as duas frentes (`homeFinale`).
+- **Sustentação em nuvem:** administração de ambientes Microsoft Azure, redução de
+  custos (FinOps), otimização de ambientes e excelência operacional. Toda contratação começa por uma revisão de custos gratuita e
   somente leitura (Reader + Cost Management Reader), lida contra os cinco pilares do Azure
   Well-Architected Framework. Nenhuma economia é prometida: é estimada na revisão e medida
   na própria fatura do cliente depois.
-  - **Home (`/`)** é um hub curto: hero com o rosto do Vinícius (retrato no desktop, chip
-    com foto acima do título no celular), os seis serviços principais (cada um leva ao seu
-    trecho em `/azure/`), três portas (uma por página) e o fecho.
   - **`/azure/`**: painel ilustrativo de custos no topo, problema, posicionamento, os seis
     serviços com âncora (`#aks`, `#cost`, `#cleanup`, `#sustaining`, `#pipelines`,
     `#support`), a revisão (pilares) e o método.
@@ -22,15 +25,36 @@ Site da Vesta, com duas frentes sob a mesma marca:
     prazos de resposta **escritos em contrato**: defina-os antes de assinar.
   - **`/engagements/`**: as três formas de contratar, FAQ e fecho.
   - **`/about/`**: o Vinícius, e o currículo (seção "Track record", quando confirmado).
-- **`/websites/` — estúdio de sites:** design e construção de sites e landing pages de alto
-  padrão (o conteúdo que era a home até out/2026, intacto: pacotes, configurador, estudos).
-  A Vesta **não** é gestora de tráfego pago.
+- **Criação de sites (`/websites/`):** design e construção de sites e landing pages
+  (pacotes, configurador, estudos). A Vesta **não** é gestora de tráfego pago.
 
-Público: EUA e internacional, site 100% em inglês.
+Chamada principal por página: cartões e WhatsApp neutro (`generalCta`) na home, sobre,
+contato e privacidade; revisão de custos (`primaryCta`) em `/azure/` e `/engagements/`;
+preço de site (`webCta`) em `/websites/`, `/work/` e nos estudos.
+
+## Idiomas
+
+- **Português é o padrão, na raiz** (`<html lang="pt-BR">`). **Inglês em `/en/`**, com a
+  mesma estrutura. `x-default` e `pt-BR` apontam para a raiz.
+- Texto em inglês: `src/data/site.ts`. Texto em português: `src/data/site.pt.ts` (espelho,
+  tipado contra o inglês: `npm run check` acusa chave faltando). Fatos (telefone, e-mail,
+  números, links) vêm do `site.ts`, nunca redigitados. Desenhos dos conceitos:
+  `src/data/concepts/pt.ts`. Frases soltas de componentes: `src/i18n/ui.ts`.
+- **Condições do Brasil (só no `site.pt.ts`, dono, dez/2026):** sites a partir de R$ 497,
+  com domínio e hospedagem no primeiro ano, valor final combinado antes de começar; Pix,
+  50% para começar e 50% na entrega (na nuvem, Pix ou transferência); contrato em
+  português. Nenhum outro preço em reais, e nada de USD, Stripe, Wise ou W-8BEN nas
+  páginas em português (o `verify` reprova). O inglês continua com as condições em dólar.
+- Componentes pegam o texto com `useI18n(Astro.url)` (`src/i18n/index.ts`): o idioma sai
+  da URL. Links internos são escritos sem prefixo; `href()` põe o `/en`.
+- Página nova: crie em `src/pages/` e o invólucro de três linhas em `src/pages/en/`.
+- Voz em português: quem fala é "a Vesta" ou "o Vinícius"; nunca "nós"/"nosso"
+  (o `verify` reprova).
 
 Direção de arte (definida pelo dono em 2026-09-22): **roxo, branco e preto; tema espaço /
 astronomia** (galáxias, estrelas, órbitas — o nome vem do asteroide 4 Vesta). Nada de astrologia.
-Visual executivo e refinado; o roxo é sólido, nunca gradiente/brilho em UI. A galáxia do hero é
+Visual executivo e refinado; o roxo é sólido, nunca gradiente/brilho em UI. Sem botões
+que perseguem o cursor e com inclinação 3D contida (metade do ângulo marcado). A galáxia do hero é
 WebGL próprio (`src/scripts/cosmos.ts`): só anima depois da primeira interação do visitante e
 cai para um céu em CSS em renderização por software (Lighthouse/PageSpeed, VMs sem GPU).
 
@@ -64,7 +88,8 @@ DevCache e recrie a junction (`cmd /c mklink /J node_modules <destino>`).
 ```bash
 npm run build
 npm run verify                        # todas as rotas, 1440 e 390, reduced-motion emulado
-node scripts/verify.mjs --routes=/    # só a home
+node scripts/verify.mjs --routes=/,/en/   # só as duas homes
+# No Git Bash, use MSYS_NO_PATHCONV=1 antes: senão "/" vira um caminho do Windows.
 node scripts/verify.mjs --keep        # deixa o Chrome aberto
 ```
 
@@ -72,7 +97,9 @@ Falha se qualquer um for falso: zero elemento preso invisível; zero erro de con
 zero requisição quebrada; zero overflow horizontal; toda revelação disparou;
 **cobertura de animação 100%** (elemento a elemento); **contraste AA** de todo texto,
 resolvendo o fundo real; curva de entrada gradual medida quadro a quadro; **com
-JavaScript desligado nada fica invisível**. Screenshots e `report.json` em `.verify/`.
+JavaScript desligado nada fica invisível**; `lang` certo em cada idioma; todo link
+interno leva a uma página que existe; nenhuma página em português com termo dos EUA.
+Screenshots e `report.json` em `.verify/`.
 
 Medir a própria velocidade (o hero exibe a nota, datada):
 
@@ -84,7 +111,8 @@ npm run build && npm run measure && npm run build
 mediana de 3 execuções) e grava `src/data/measurements.json`. Com `performance: null`
 o widget do hero não renderiza.
 
-Imagens de Open Graph (`public/og/`): `npm run og`.
+Imagens de Open Graph (`public/og/`, português `default.png` e inglês `default-en.png`):
+`npm run og`.
 
 ---
 
@@ -92,7 +120,9 @@ Imagens de Open Graph (`public/og/`): `npm run og`.
 
 ```
 src/
-  data/site.ts           fonte única de todo texto e número. `confirmed: false` não renderiza
+  data/site.ts           texto em inglês e fonte de todo número. `confirmed: false` não renderiza
+  data/site.pt.ts        o mesmo em português (padrão do site)
+  i18n/                  idiomas: rotas (config.ts), useI18n (index.ts), frases (ui.ts)
   data/measurements.json nota Lighthouse deste site, escrita por scripts/measure.mjs
   content/cases/         casos (Content Collection). Arquivo com "_" é rascunho e não builda
   layouts/Base.astro     <head>, SEO, JSON-LD, guarda de falha do motion
@@ -102,22 +132,24 @@ src/
   components/            Nav, Footer, StickyBar, Logo, Cosmos, ConceptPlate (+Before/Layers), Gauge, Odometer
   components/home/       uma seção por arquivo (Hero … Finale). Hero, SpecBand, Problem, Services,
                          Faq e Finale recebem os dados por props: padrão = estúdio de sites;
-                         a home passa os dados `cloud*` de site.ts
-  components/cloud/      seções só da prática Azure: CostPlate (topo de /azure/, ilustração),
-                         HeroPortrait (palco do hero), Catalog (tiles na home / completo
-                         em /azure/), Doors (as portas da home; uma porta só = "próxima página"),
+                         a home passa `homeHero`/`fronts`/`homeFinale`; /azure/ passa `cloud*`.
+                         Fronts: as duas frentes lado a lado na home
+  components/cloud/      seções da nuvem: CostPlate (topo de /azure/, ilustração),
+                         HeroPortrait (palco do hero da home), Catalog (completo em /azure/;
+                         a variante "tiles" não é usada hoje), Doors (as portas da home; uma porta só = "próxima página"),
                          Pillars (#review), Method, Engagements (`bare` sem cabeçalho),
                          Record (currículo, em /about/)
   components/work/       trabalho, estudo de conceito e template de caso
   components/ui/         SplitText, SectionLabel, Arrow, WaGlyph
   pages/                 index (hub), azure, engagements, websites (estúdio), about, contact,
                          work/, work/concept-NN, work/[slug], industries/[slug], privacy, 404
+  pages/en/              os mesmos endereços em inglês (invólucros)
 scripts/
   verify.mjs             gate de qualidade (1440/390/360/320, sem JS, contraste, vocabulário de IA)
   snap.mjs               captura de qualquer URL (seção, rolagem, quadros de animação)
   shoot.mjs              captura de página inteira
   measure.mjs            Lighthouse local → measurements.json
-  gen-og.mjs             imagens OG · gen-portrait.mjs: retrato em P&B
+  gen-og.mjs             imagens OG (pt e en) · gen-portrait.mjs: retrato em P&B
 ```
 
 ## Regras de desempenho (não regredir)
@@ -192,6 +224,9 @@ mostra histórico vazio ou inventado.
    / Credly). Adicione outras no mesmo formato.
 
 ## Publicar um caso
+
+Os textos do caso saem como estão no `.md`, nos dois idiomas (a moldura é traduzida);
+escreva em português.
 
 1. Copie `src/content/cases/_example.md` para `<slug>.md`.
 2. Preencha problema, solução, e cada métrica com ferramenta e data de medição.

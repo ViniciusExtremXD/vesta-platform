@@ -30,8 +30,7 @@
  *
  * data-sticky-hide: the mobile sticky bar never covers the footer.
  */
-import { footer, wa, mail, contact as contactInfo } from '../data/site';
-import { url } from '../lib/url';
+import { useI18n } from '../i18n';
 import Logo from './Logo.astro';
 import Cosmos from './Cosmos.astro';
 import Asteroid from './Asteroid.astro';
@@ -39,6 +38,9 @@ import Arrow from './ui/Arrow.astro';
 import WaGlyph from './ui/WaGlyph.astro';
 import MailGlyph from './ui/MailGlyph.astro';
 import LogoMark from './ui/LogoMark.astro';
+
+const { t, ui, href } = useI18n(Astro.url);
+const { footer, wa, mail, contact: contactInfo, navUi } = t;
 
 /* ------------------------------------------------------ the orbit diagram */
 
@@ -160,7 +162,7 @@ const orbitData = JSON.stringify({
   bodies: bodies.map((b) => ({ a: b.a, e: b.e, peri: b.peri, m0: b.m0, period: b.period })),
 });
 
-const fmtAu = (a: number) => `${a.toFixed(2)} AU`;
+const fmtAu = (a: number) => `${ui.decimal(a.toFixed(2))} ${ui.au}`;
 const tr = (x: number, y: number) => `translate(${(sunX + x).toFixed(2)}px, ${(sunY + y).toFixed(2)}px)`;
 
 /* ------------------------------------------------------ the closing name */
@@ -174,7 +176,7 @@ const GHOST_H = 208;
 
 /* ------------------------------------------------------------- columns */
 
-const { pricing, studio, contact } = footer.columns;
+const { websites, cloud, studio, contact } = footer.columns;
 const backToTop = footer.backToTop.replace(/\s*↑\s*$/, '');
 ---
 
@@ -182,40 +184,39 @@ const backToTop = footer.backToTop.replace(/\s*↑\s*$/, '');
   <div class="wrap foot-in" data-scene>
     <div class="foot-cols g">
       <div class="foot-id" data-reveal>
-        <a class="foot-home" href={url('/')} aria-label="Vesta, home"><Logo mark alt="" height={64} /></a>
+        <a class="foot-home" href={href('/')} aria-label={navUi.homeAria}><Logo mark alt="" height={64} /></a>
         <p class="foot-blurb">{footer.brand.blurb}</p>
         <p class="foot-tagline">{footer.brand.tagline}</p>
       </div>
 
-      <nav class="foot-col foot-pricing" aria-labelledby="foot-h-pricing" data-reveal style="--i:1">
-        <h2 class="foot-h label" id="foot-h-pricing">{pricing.title}</h2>
-        <ul class="foot-rows">
-          {
-            pricing.links.map((l, r) => {
-              const accent = /price analysis/i.test(l.label);
-              return (
-                <li style={`--r:${r}`}>
-                  <a class:list={['frow', { 'is-accent': accent }]} href={url(l.href)}>
-                    <span class="frow-name">
-                      {accent && <span class="stripe frow-mark" aria-hidden="true" />}
-                      {l.label}
-                    </span>
-                    <Arrow size={12} />
-                  </a>
-                </li>
-              );
-            })
-          }
-        </ul>
-      </nav>
+      <!-- the two fronts: websites (with the company links under it), cloud -->
+      <div class="foot-col foot-web" data-reveal style="--i:1">
+        {
+          [websites, studio].map((col, c) => (
+            <nav class:list={['foot-group', c > 0 && 'foot-group--next']} aria-labelledby={`foot-h-g${c}`}>
+              <h2 class="foot-h label" id={`foot-h-g${c}`}>{col.title}</h2>
+              <ul class="foot-rows">
+                {col.links.map((l, r) => (
+                  <li style={`--r:${r}`}>
+                    <a class="frow" href={href(l.href)}>
+                      <span class="frow-name">{l.label}</span>
+                      <Arrow size={12} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))
+        }
+      </div>
 
-      <nav class="foot-col foot-studio" aria-labelledby="foot-h-studio" data-reveal style="--i:2">
-        <h2 class="foot-h label" id="foot-h-studio">{studio.title}</h2>
+      <nav class="foot-col foot-cloud" aria-labelledby="foot-h-cloud" data-reveal style="--i:2">
+        <h2 class="foot-h label" id="foot-h-cloud">{cloud.title}</h2>
         <ul class="foot-rows">
           {
-            studio.links.map((l, r) => (
+            cloud.links.map((l, r) => (
               <li style={`--r:${r}`}>
-                <a class="frow" href={url(l.href)}>
+                <a class="frow" href={href(l.href)}>
                   <span class="frow-name">{l.label}</span>
                   <Arrow size={12} />
                 </a>
@@ -278,7 +279,7 @@ const backToTop = footer.backToTop.replace(/\s*↑\s*$/, '');
             bodies.map((b) => (
               <li class:list={['orb-row', { 'is-vesta': b.vesta }]}>
                 <span class="orb-swatch" aria-hidden="true" />
-                <span class="orb-name">{b.name}</span>
+                <span class="orb-name">{ui.bodies[b.name] ?? b.name}</span>
                 <span class="orb-au num">{fmtAu(b.a)}</span>
               </li>
             ))
@@ -361,7 +362,7 @@ const backToTop = footer.backToTop.replace(/\s*↑\s*$/, '');
 
       <div class="foot-brand" data-reveal data-wordmark>
         <div class="foot-lift">
-          <a class="foot-lockup" href={url('/')} aria-label="Vesta, home">
+          <a class="foot-lockup" href={href('/')} aria-label={navUi.homeAria}>
             <LogoMark class="foot-logo" />
           </a>
         </div>
@@ -406,6 +407,10 @@ const backToTop = footer.backToTop.replace(/\s*↑\s*$/, '');
     font-size: 0.9375rem;
     line-height: 1.55;
     text-wrap: pretty;
+  }
+
+  .foot-group--next {
+    margin-block-start: var(--s-32);
   }
 
   .foot-tagline {
@@ -883,7 +888,7 @@ const backToTop = footer.backToTop.replace(/\s*↑\s*$/, '');
       row-gap: var(--s-48);
     }
 
-    .foot-studio .foot-rows {
+    .foot-web .foot-rows {
       display: grid;
       grid-template-columns: 1fr 1fr;
       column-gap: var(--gap);
@@ -912,12 +917,12 @@ const backToTop = footer.backToTop.replace(/\s*↑\s*$/, '');
       grid-column: 5 / span 4;
     }
 
-    .foot-pricing {
+    .foot-web {
       grid-column: 1 / span 4;
       grid-row: 2;
     }
 
-    .foot-studio {
+    .foot-cloud {
       grid-column: 5 / span 4;
       grid-row: 2;
     }
@@ -943,13 +948,13 @@ const backToTop = footer.backToTop.replace(/\s*↑\s*$/, '');
       grid-column: 1 / span 4;
     }
 
-    .foot-pricing {
-      grid-column: 5 / span 3;
+    .foot-web {
+      grid-column: 5 / span 2;
       grid-row: 1;
     }
 
-    .foot-studio {
-      grid-column: 8 / span 2;
+    .foot-cloud {
+      grid-column: 7 / span 3;
       grid-row: 1;
     }
 

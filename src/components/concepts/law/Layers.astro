@@ -19,8 +19,10 @@
  * ampersand drifts slowly, a hairline ring breathes around the primary
  * button, and a brass marker walks the four practice areas.
  */
-import { law, lawDrawing } from '../../../data/concepts/law';
+import { useI18n } from '../../../i18n';
 
+const { art } = useI18n(Astro.url);
+const { law, lawDrawing } = art;
 const A = law.after;
 const X = lawDrawing.after;
 ---

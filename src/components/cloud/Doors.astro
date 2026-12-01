@@ -17,9 +17,8 @@ import { Picture } from 'astro:assets';
 import SectionLabel from '../ui/SectionLabel.astro';
 import SplitText from '../ui/SplitText.astro';
 import Arrow from '../ui/Arrow.astro';
-import { doors as homeDoors } from '../../data/site';
 import type { Door, SectionLabel as Label } from '../../data/site';
-import { url } from '../../lib/url';
+import { useI18n } from '../../i18n';
 import portrait from '../../assets/vinicius-magno-mono.jpg';
 
 export interface Props {
@@ -33,6 +32,8 @@ export interface Props {
   surface?: 's-void' | 's-paper';
 }
 
+const { t, href } = useI18n(Astro.url);
+const { doors: homeDoors } = t;
 const {
   id = homeDoors.id,
   label = homeDoors.label,
@@ -60,7 +61,7 @@ const theme = surface === 's-void' ? 'dark' : 'light';
       {
         items.map((d, k) => (
           <li class="dr-cell" data-reveal style={`--i:${k}`}>
-            <a class="dr-door" href={url(d.href)} data-door data-tilt="2">
+            <a class="dr-door" href={href(d.href)} data-door data-tilt="2">
               <span class="dr-edge" aria-hidden="true" />
               <span class="dr-top">
                 <span class="label dr-idx">{d.index}</span>

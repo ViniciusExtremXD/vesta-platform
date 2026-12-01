@@ -13,7 +13,9 @@
 import SectionLabel from '../ui/SectionLabel.astro';
 import SplitText from '../ui/SplitText.astro';
 import Arrow from '../ui/Arrow.astro';
-import { pillars } from '../../data/site';
+import { useI18n } from '../../i18n';
+
+const { pillars } = useI18n(Astro.url).t;
 ---
 
 <section id={pillars.id} class="s-void section pl" data-nav-theme="dark" aria-labelledby="review-title">

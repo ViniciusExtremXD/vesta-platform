@@ -24,15 +24,17 @@ import Expand from '../../components/ui/Expand.astro';
 import Arrow from '../../components/ui/Arrow.astro';
 import WaGlyph from '../../components/ui/WaGlyph.astro';
 import MailGlyph from '../../components/ui/MailGlyph.astro';
-import { concepts, type Concept } from '../../data/concepts';
-import { conceptPage, getPackage, pricing, wa, mail, waMessages } from '../../data/site';
-import { url } from '../../lib/url';
+import { concepts as allConcepts, type Concept } from '../../data/concepts';
+import { useI18n } from '../../i18n';
 
 export function getStaticPaths() {
-  return concepts.map((c) => ({ params: { n: c.number }, props: { c } }));
+  return allConcepts.map((c) => ({ params: { n: c.number }, props: { c } }));
 }
 
-const { c } = Astro.props as { c: Concept };
+const { t, ui, concepts, getConcept, href } = useI18n(Astro.url);
+const { conceptPage, getPackage, pricing, wa, mail, waMessages, webCta } = t;
+/* the same study, with this language's words */
+const c = getConcept((Astro.props as { c: Concept }).c.id);
 const S = conceptPage.study;
 const idx = concepts.findIndex((k) => k.id === c.id);
 const next = concepts[(idx + 1) % concepts.length];
@@ -51,10 +53,10 @@ const facts = [
   { label: S.facts.phone, value: c.phone },
   { label: S.facts.status, value: S.status },
 ];
-const mailSubject = `Price analysis · ${c.niche}`;
+const mailSubject = ui.work.conceptMail(c.niche);
 ---
 
-<Base title={S.seoTitle(c.number)} description={S.seoDescription(c.niche, c.city)} canonical={c.href} noindex>
+<Base title={S.seoTitle(c.number)} description={S.seoDescription(c.niche, c.city)} canonical={c.href} cta={webCta} noindex>
   <div class="cbn s-night" role="note">
     <div class="wrap cbn-in" data-load>
       <span class="stripe cbn-mark" aria-hidden="true"></span>
@@ -189,20 +191,20 @@ const mailSubject = `Price analysis · ${c.niche}`;
         <SplitText as="h2" id="next-title" class="d2 st-next-title" text={next.name} />
         <p class="label st-next-niche" data-reveal style="--i:2">{next.niche} · {next.city}</p>
         <p class="st-next-go" data-reveal style="--i:3">
-          <a class="tlink st-next-link" href={url(next.href)}>
+          <a class="tlink st-next-link" href={href(next.href)}>
             <span>{conceptPage.study.next.label}</span>
             <Arrow />
           </a>
         </p>
         <nav class="st-index" aria-label={S.next.all} data-reveal style="--i:4">
-          <a class="label st-index-all" href={url('/work/')}>{S.next.all}</a>
+          <a class="label st-index-all" href={href('/work/')}>{S.next.all}</a>
           <ol class="st-index-list">
             {
               concepts.map((k) => (
                 <li>
                   <a
                     class:list={['st-dot', { 'is-here': k.id === c.id }]}
-                    href={url(k.href)}
+                    href={href(k.href)}
                     aria-current={k.id === c.id ? 'page' : undefined}
                     aria-label={`${k.label}: ${k.name}`}
                   >
@@ -215,7 +217,7 @@ const mailSubject = `Price analysis · ${c.niche}`;
         </nav>
       </div>
 
-      <a class="st-next-plate" href={url(next.href)} tabindex="-1" aria-hidden="true" data-reveal style="--d:140ms">
+      <a class="st-next-plate" href={href(next.href)} tabindex="-1" aria-hidden="true" data-reveal style="--d:140ms">
         <span class="st-next-3d" data-tilt="7">
           <ConceptPlate concept={next.id} mode="static" />
         </span>

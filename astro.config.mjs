@@ -20,6 +20,8 @@ export default defineConfig({
     sitemap({
       // noindex pages (404, fictional concept studies, labs) stay out of the sitemap
       filter: (page) => !/\/(404|lab\/|work\/concept-)/.test(page),
+      // Portuguese at the root, English under /en/ (src/i18n/config.ts)
+      i18n: { defaultLocale: 'pt', locales: { pt: 'pt-BR', en: 'en' } },
     }),
   ],
   image: {

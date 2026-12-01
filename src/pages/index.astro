@@ -1,24 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
+import Fronts from '../components/home/Fronts.astro';
 import Finale from '../components/home/Finale.astro';
 import HeroPortrait from '../components/cloud/HeroPortrait.astro';
-import Catalog from '../components/cloud/Catalog.astro';
 import Doors from '../components/cloud/Doors.astro';
-import { brand, cloudHero, cloudFinale } from '../data/site';
+import { useI18n } from '../i18n';
 
-/* The home page is a short hub for the Azure practice: the promise with the
-   founder's face, the six main services (each a link to its entry on
-   /azure/), one door per page, the close. `expect` holds the first render
-   until the doors are parsed, so a page transition back home can grow the
-   page head back into its door. */
+/* The home page: two business fronts of equal weight (website creation and
+   cloud operations) on the first screen with the founder's face, then the two
+   side by side, the next step per door, the close. `expect` holds the first
+   render until the doors are parsed, so a page transition back home can grow
+   the page head back into its door. */
+const { t } = useI18n(Astro.url);
+const { brand, homeHero, homeFinale, fronts } = t;
 ---
 
 <Base title={brand.seo.title} description={brand.seo.description} canonical="/" expect="start">
-  <Hero data={cloudHero} spec={false}>
+  <Hero data={homeHero} fronts={fronts} spec={false}>
     <HeroPortrait slot="stage" />
   </Hero>
-  <Catalog variant="tiles" />
+  <Fronts />
   <Doors />
-  <Finale data={cloudFinale} />
+  <Finale data={homeFinale} />
 </Base>

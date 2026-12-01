@@ -14,17 +14,19 @@
  * its own opaque fill. Sizes use --u (one reference px of the 760 × 475
  * drawing, resolved against the nearest size container).
  */
-import { halden } from '../../../data/concepts/halden';
+import { useI18n } from '../../../i18n';
 
 export interface Props {
   class?: string;
 }
 const { class: cls = '' } = Astro.props;
 
+const { art, pick } = useI18n(Astro.url);
+const { halden } = art;
 const B = halden.before;
 
 /* drawing-only strings (period copy, fictional business) */
-const X = {
+const X = pick({
   tagline: 'Roofing • Repairs • Gutters',
   burst: ['FREE', 'Estimates!'],
   ticker: '*** STORM SEASON IS HERE! Call today for a FREE roof inspection!! ***',
@@ -45,7 +47,28 @@ const X = {
   footLinks: 'Home | About | Services | Gallery | Contact',
   rights: 'All Rights Reserved.',
   bestViewed: 'Best viewed in Internet Explorer 8 at 1024 x 768',
-};
+}, {
+  tagline: 'Telhados • Reparos • Calhas',
+  burst: ['GRÁTIS', 'Orçamento!'],
+  ticker: '*** TEMPORADA DE TEMPORAIS! Ligue hoje para uma vistoria GRÁTIS do telhado!! ***',
+  sideHead: 'Serviços',
+  sideLinks: ['Reparos', 'Troca de telhado', 'Telha metálica', 'Calhas', 'Claraboias', 'Seguro'],
+  formHead: 'Orçamento grátis',
+  fields: ['Nome:', 'Fone:', 'E-mail:'],
+  button: 'Orçamento GRÁTIS!',
+  areasHead: 'Regiões',
+  areas: 'Austin, Round Rock, Cedar Park, Pflugerville, Georgetown, Leander, Kyle, Buda e arredores.',
+  counter: 'Você é o visitante nº',
+  digits: '004817',
+  updated: 'Atualizado em: 14/03/2016',
+  slideCount: '1 / 3',
+  intro:
+    'A Halden Roofing é uma empresa completa de telhados em Austin e região. De pequenos reparos à troca completa, nenhum serviço é grande ou pequeno demais! Residencial e comercial. Ligue hoje para o seu orçamento GRÁTIS!!',
+  broken: 'roof-repair2.jpg',
+  footLinks: 'Início | Sobre | Serviços | Galeria | Contato',
+  rights: 'Direitos reservados.',
+  bestViewed: 'Melhor no Internet Explorer 8 em 1024 x 768',
+});
 
 /* the slider "photo": a 70 × 20 thumbnail blown up to 490 px wide, drawn as
    run-length pixel rows and softened in CSS (an upscaled JPEG) */

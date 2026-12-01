@@ -50,15 +50,17 @@ import SplitText from '../ui/SplitText.astro';
 import Arrow from '../ui/Arrow.astro';
 import WaGlyph from '../ui/WaGlyph.astro';
 import MailGlyph from '../ui/MailGlyph.astro';
-import { finale as studioFinale, contact, wa, mail } from '../../data/site';
+import type * as Site from '../../data/site';
 import type { FinaleIntent } from '../../data/site';
+import { useI18n } from '../../i18n';
 
 export interface Props {
-  /** Defaults to the website studio's close; the Azure home passes its own. */
-  data?: Omit<typeof studioFinale, 'intents'> & { intents: FinaleIntent[] };
+  /** Defaults to the website studio's close; other pages pass their own. */
+  data?: Omit<typeof Site.finale, 'intents'> & { intents: FinaleIntent[] };
 }
-const { data: finale = studioFinale } = Astro.props;
-import { url } from '../../lib/url';
+const { t, href } = useI18n(Astro.url);
+const { contact, wa, mail } = t;
+const { data: finale = t.finale } = Astro.props;
 
 /* "Send your current website." / "Get a free price analysis." — one
    sentence per line block, each balanced on its own. */
@@ -82,7 +84,7 @@ const mailAria = `${finale.email.aria} ${finale.email.address}`;
    moves anything (the sizer is aria-hidden and visibility: hidden). */
 const longest = intents.reduce((a, b) => (b.cta.length > a.length ? b.cta : a), finale.button.label);
 
-const [linkedin, prices] = finale.secondary;
+const [linkedin, ...pages] = finale.secondary;
 /* the ↗ in the label is drawn by <Arrow dir="up-right"> as a hairline glyph */
 const linkedinText = linkedin.label.replace(/\s*↗\s*$/, '');
 /* E.164 with the plus: pastes cleanly into WhatsApp, a dialer or a contact */
@@ -197,12 +199,14 @@ const STAGE = { h2: 240, body: 520, legend: 560, chip: 620, chipStep: 90, button
             <Arrow dir="up-right" />
           </a>
         </li>
-        <li>
-          <a class="tlink" href={url(prices.href)}>
-            <span>{prices.label}</span>
-            <Arrow dir="up" />
-          </a>
-        </li>
+        {pages.map((page) => (
+          <li>
+            <a class="tlink" href={href(page.href)}>
+              <span>{page.label}</span>
+              <Arrow dir="up" />
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </div>
