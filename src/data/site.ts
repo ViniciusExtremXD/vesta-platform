@@ -2687,7 +2687,7 @@ export const work = {
   } satisfies Seo,
   label: { index: null, name: 'Work' } satisfies SectionLabel,
   h1: 'Client work, published with permission.',
-  lead: "Each case needs the client's permission and measured numbers. The first three client projects are being built now.",
+  lead: "Each case needs the client's permission and measured numbers. Three places are open for the first client projects.",
   /** Founding-clients list and CTA: reuse `founding.slots`, `founding.statusLabels`, `founding.cta`. */
   founding: {
     title: founding.title,
@@ -2774,11 +2774,11 @@ export interface PrivacyClause {
 export const privacy = {
   seo: {
     title: 'Privacy · Vesta',
-    description: 'What this website collects (anonymous visit statistics through Google Analytics) and how to ask Vesta about your data.',
+    description: 'What this website collects (visit statistics through Google Analytics, only with your permission) and how to ask Vesta about your data.',
   } satisfies Seo,
   h1: 'Privacy',
   /** ISO date; render as "Last updated {formatDate(updated)}". */
-  updated: '2026-10-01',
+  updated: '2026-12-01',
   updatedLabel: 'Last updated',
   /** Sticky clause index title. */
   indexTitle: 'On this page',
@@ -2794,7 +2794,8 @@ export const privacy = {
       id: 'collects',
       title: 'What this site collects',
       paragraphs: [
-        'This site uses Google Tag Manager and Google Analytics to count visits and to see which buttons lead to a conversation (for example, a click on WhatsApp or email). Google may set cookies for this. No advertising or remarketing tags are used, and nothing you type in the configurator is sent.',
+        'This site uses Google Tag Manager and Google Analytics to count visits and to see which buttons lead to a conversation (for example, a click on WhatsApp or email). Measurement cookies are set only if you accept them in the notice; without your permission Google receives only cookieless signals with technical data about the visit. No advertising or remarketing tags are used, and nothing you type in the configurator is sent.',
+        'Your choice is kept in this browser and can be changed at any time with the button below.',
         'Fonts are served from this site, not from a third party.',
       ],
       links: [{ label: 'How Google uses data ↗', href: 'https://policies.google.com/technologies/partner-sites' }],
