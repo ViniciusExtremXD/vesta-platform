@@ -41,8 +41,9 @@ preço de site (`webCta`) em `/websites/`, `/work/` e nos estudos.
   números, links) vêm do `site.ts`, nunca redigitados. Desenhos dos conceitos:
   `src/data/concepts/pt.ts`. Frases soltas de componentes: `src/i18n/ui.ts`.
 - **Condições do Brasil (só no `site.pt.ts`, dono, dez/2026):** sites a partir de R$ 497,
-  com domínio e hospedagem no primeiro ano, valor final combinado antes de começar; Pix,
-  50% para começar e 50% na entrega (na nuvem, Pix ou transferência); contrato em
+  com domínio e hospedagem no primeiro ano, valor final combinado antes de começar; 50%
+  para começar e 50% na entrega; pagamento por Pix em primeiro lugar e, a combinar, cartão
+  (por link de pagamento), boleto ou transferência (dono, 02/12/2026); contrato em
   português. Nenhum outro preço em reais, e nada de USD, Stripe, Wise ou W-8BEN nas
   páginas em português (o `verify` reprova). O inglês continua com as condições em dólar.
 - Componentes pegam o texto com `useI18n(Astro.url)` (`src/i18n/index.ts`): o idioma sai

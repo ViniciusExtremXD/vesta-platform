@@ -9,9 +9,10 @@
    come from site.ts. Only words are written here. The exception is the
    commercial terms for Brazil, which exist only in this file (owner,
    dez/2026): sites from R$ 497 with domain and hosting for the first year,
-   final value agreed before starting; Pix (or bank transfer for the cloud
-   work), 50% to start and 50% on delivery; contract in Portuguese. No other
-   price in reais may appear, and no US terms (USD, W-8BEN-E and the like).
+   final value agreed before starting; 50% to start and 50% on delivery, Pix
+   first and also card (payment link), boleto or bank transfer (owner,
+   2026-12-02); contract in Portuguese. No other price in reais may appear,
+   and no US terms (USD, W-8BEN-E and the like).
 
    Voice, as in English: the actor is "a Vesta" or "Vinícius". No first
    person plural ("nós", "nosso", "fazemos"), WhatsApp prefills included.
@@ -762,7 +763,7 @@ export const engagements: typeof en.engagements = {
     { value: 'Só leitura', caption: 'Acesso para a revisão' },
     { value: 'Restrito', caption: 'Acesso para as mudanças, removido no fim' },
     { value: 'PT', caption: 'Contrato formal em português' },
-    { value: 'Pix', caption: 'Ou transferência bancária' },
+    { value: 'Pix', caption: 'Ou transferência, boleto ou cartão' },
   ],
   emailLabel: 'Ou por e-mail',
 };
@@ -832,7 +833,7 @@ export const cloudFaq: typeof en.cloudFaq = [
   },
   {
     q: 'Como é o pagamento?',
-    a: 'Por Pix ou transferência bancária, com um contrato formal em português.',
+    a: 'O Pix é a forma preferida. Também dá para pagar por transferência bancária, boleto ou cartão (por link de pagamento). A forma escolhida fica escrita no contrato formal, em português.',
     confirmed: true,
   },
   {
@@ -1373,7 +1374,7 @@ export const pricing: typeof en.pricing = {
     compare: ['Páginas', 'Google', 'Redirecionamentos', 'Propriedade'],
     care: ['Hospedagem', 'Monitoramento', 'Atualizações', 'Relatório mensal'],
     founding: ['Preço reduzido', 'Case publicado'],
-    paperwork: ['50/50', 'Contrato em português', 'Pix'],
+    paperwork: ['50/50', 'Contrato em português', 'Pix, cartão, boleto'],
   },
 };
 
@@ -1427,7 +1428,7 @@ export const paperwork: typeof en.paperwork = {
     { value: '100%', caption: 'Código, design e conteúdo são seus' },
     { value: 'PT', caption: 'Contrato formal em português' },
     { value: '1º ano', caption: 'Domínio e hospedagem incluídos' },
-    { value: 'Pix', caption: 'Pagamento em reais' },
+    { value: 'Pix', caption: 'Ou cartão, boleto ou transferência' },
   ],
 };
 
@@ -1450,7 +1451,7 @@ function buildSheetRows(sel: ConfigSelection): SheetRow[] {
     { key: 'options', label: 'Opções', value: sel.care ? 'Plano Care' : 'Nenhuma', note: null },
     { key: 'price', label: 'Preço', value: 'Orçamento grátis', note: sel.care ? 'Care orçado com o projeto' : 'A partir de R$\u00a0497, com domínio e hospedagem no 1º ano; renovação a partir de R$\u00a0147/ano' },
     { key: 'delivery', label: 'Prazo', value: p.daysLabel, note: null },
-    { key: 'payment', label: 'Pagamento', value: 'Pix: 50% no início, 50% na entrega', note: null },
+    { key: 'payment', label: 'Pagamento', value: 'Pix (ou cartão, boleto): 50% no início, 50% na entrega', note: null },
   ];
 }
 
@@ -1550,7 +1551,7 @@ export const configure: typeof en.configure = {
 
 const step = {
   conversation: 'Uma conversa no WhatsApp ou uma ligação de 15 minutos sobre a empresa e o que o site precisa fazer. Você recebe um preço fixo por escrito.',
-  kickoff: 'Um contrato curto em português e a primeira metade, por Pix. Você envia logo, fotos, serviços e preços.',
+  kickoff: 'Um contrato curto em português e a primeira metade, de preferência por Pix. Você envia logo, fotos, serviços e preços.',
   design: 'O design de verdade, com o seu conteúdo real. Primeira rodada de revisão.',
   build: 'Código próprio, WhatsApp e formulários ligados, analytics instalado. Segunda rodada de revisão.',
   google: 'Search Console, sitemap, dados estruturados, Perfil da Empresa.',
@@ -1671,7 +1672,7 @@ export const faq: typeof en.faq = [
   },
   {
     q: 'Como é o pagamento?',
-    a: 'Por Pix: 50% para começar e 50% na entrega.',
+    a: 'O Pix é a forma preferida: 50% para começar e 50% na entrega. Também dá para pagar por cartão (por link de pagamento), boleto ou transferência bancária. A forma escolhida fica escrita no contrato.',
     confirmed: true,
   },
   {
@@ -1843,7 +1844,7 @@ export const about: typeof en.about = {
       { label: 'CNPJ', value: brand.cnpj },
       { label: 'Sede', value: 'São Paulo, Brasil' },
       { label: 'Contratos', value: 'Contrato formal em português' },
-      { label: 'Pagamento', value: 'Pix ou transferência bancária' },
+      { label: 'Pagamento', value: 'Pix (preferido), transferência, boleto ou cartão' },
     ],
   },
   theName: {
@@ -1860,7 +1861,7 @@ export const about: typeof en.about = {
     builder: { title: 'Um engenheiro só', keywords: ['Mudanças documentadas', 'Sem repasse'] },
     background: { title: 'Formação', keywords: ['Ciência da Computação', 'Mackenzie', 'Microsoft Azure'] },
     entity: { title: 'Pessoa jurídica', keywords: ['Vesta Consultoria', 'CNPJ'] },
-    paperwork: { title: 'Contratos e pagamento', keywords: ['Em português', 'Pix', 'Transferência'] },
+    paperwork: { title: 'Contratos e pagamento', keywords: ['Em português', 'Pix', 'Cartão e boleto'] },
     overlap: { keywords: ['Horário de Brasília'] },
     story: { title: 'A história', keywords: ['Descoberto em 1807', 'Órbita de 3,63 anos', 'Deusa do lar'] },
     orbit: { title: 'A órbita, em escala', keywords: ['2,36 UA', '3,63 anos', 'De Marte a Júpiter'] },
