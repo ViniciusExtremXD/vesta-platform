@@ -239,8 +239,10 @@ const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
     {tracking.searchConsoleToken && <meta name="google-site-verification" content={tracking.searchConsoleToken} />}
     {
-      /* Consent Mode v2 (LGPD): everything denied until the visitor accepts in
-         CookieNotice. Must run before Tag Manager. */
+      /* Consent Mode v2 (LGPD/GDPR): everything denied until the visitor accepts in
+         CookieNotice. Accepting grants measurement (Analytics) and ad conversion
+         measurement (Google Ads); ad_personalization stays denied: no remarketing.
+         Must run before Tag Manager. */
       tracking.gtmId && (
         <script is:inline>
           window.dataLayer = window.dataLayer || [];
@@ -249,7 +251,7 @@ const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           }
           gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
           try {
-            if (localStorage.getItem('vesta-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+            if (localStorage.getItem('vesta-consent-v2') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' });
           } catch (e) {}
         </script>
       )

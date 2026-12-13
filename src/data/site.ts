@@ -2794,7 +2794,7 @@ export const privacy = {
       id: 'collects',
       title: 'What this site collects',
       paragraphs: [
-        'This site uses Google Tag Manager and Google Analytics to count visits and to see which buttons lead to a conversation (for example, a click on WhatsApp or email). Measurement cookies are set only if you accept them in the notice; without your permission Google receives only cookieless signals with technical data about the visit. No advertising or remarketing tags are used, and nothing you type in the configurator is sent.',
+        'This site uses Google Tag Manager and Google Analytics to count visits and to see which buttons lead to a conversation (for example, a click on WhatsApp or email). Measurement cookies are set only if you accept them in the notice; without your permission Google receives only cookieless signals with technical data about the visit. When Vesta runs Google Ads, the Google Ads conversion tag counts which ad clicks led to a conversation, only with your permission; no remarketing or ad personalization is used, and nothing you type in the configurator is sent.',
         'Your choice is kept in this browser and can be changed at any time with the button below.',
         'Fonts are served from this site, not from a third party.',
       ],

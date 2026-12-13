@@ -2047,7 +2047,7 @@ export const privacy: typeof en.privacy = {
       id: 'collects',
       title: 'O que este site coleta',
       paragraphs: [
-        'Este site usa o Google Tag Manager e o Google Analytics para contar visitas e ver quais botões levam a uma conversa (por exemplo, um clique no WhatsApp ou no e-mail). Cookies de medição só são gravados se você aceitar no aviso; sem a sua permissão, o Google recebe apenas sinais sem cookies, com dados técnicos da visita. Não há tags de publicidade nem de remarketing, e nada do que você digita no configurador é enviado.',
+        'Este site usa o Google Tag Manager e o Google Analytics para contar visitas e ver quais botões levam a uma conversa (por exemplo, um clique no WhatsApp ou no e-mail). Cookies de medição só são gravados se você aceitar no aviso; sem a sua permissão, o Google recebe apenas sinais sem cookies, com dados técnicos da visita. Quando a Vesta anuncia no Google Ads, a tag de conversão do Google Ads conta quais cliques em anúncio levaram a uma conversa, só com a sua permissão; não há remarketing nem personalização de anúncios, e nada do que você digita no configurador é enviado.',
         'A sua escolha fica guardada neste navegador e pode ser mudada a qualquer momento pelo botão abaixo.',
         'As fontes são servidas pelo próprio site, não por terceiros.',
       ],

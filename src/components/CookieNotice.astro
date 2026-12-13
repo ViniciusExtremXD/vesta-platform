@@ -20,7 +20,7 @@ const c = ui.cookie;
 </aside>
 
 <script>
-  const KEY = 'vesta-consent';
+  const KEY = 'vesta-consent-v2';
   const bar = document.querySelector<HTMLElement>('[data-cookie-bar]');
   const w = window as unknown as { gtag?: (...args: unknown[]) => void };
 
@@ -44,7 +44,7 @@ const c = ui.cookie;
     } catch {
       /* private mode: just close */
     }
-    w.gtag?.('consent', 'update', { analytics_storage: value });
+    w.gtag?.('consent', 'update', { analytics_storage: value, ad_storage: value, ad_user_data: value });
     if (!bar) return;
     bar.classList.remove('is-in');
     bar.hidden = true;
