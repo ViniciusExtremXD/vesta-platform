@@ -45,7 +45,7 @@ const en = {
   /** LGPD notice (CookieNotice.astro) and the button on the privacy page. */
   cookie: {
     label: 'Cookie notice',
-    text: 'Visits are measured with Google Analytics only if you allow it.',
+    text: 'Visits and ad results are measured with Google Analytics and Google Ads only if you allow it. No remarketing.',
     more: 'Learn more',
     reject: 'Decline',
     accept: 'Accept',
@@ -102,7 +102,7 @@ const pt: typeof en = {
   work: { clientWork: 'Trabalhos para clientes', conceptMail: (niche) => `Orçamento · ${niche}` },
   cookie: {
     label: 'Aviso de cookies',
-    text: 'As visitas só são medidas pelo Google Analytics se você permitir.',
+    text: 'As visitas e os resultados dos anúncios só são medidos pelo Google Analytics e pelo Google Ads se você permitir. Sem remarketing.',
     more: 'Saiba mais',
     reject: 'Recusar',
     accept: 'Aceitar',
