@@ -26,7 +26,9 @@ e sem exagero (dono, dez/2026).
   - **`/engagements/`**: as três formas de contratar, FAQ e fecho.
   - **`/about/`**: o Vinícius, e o currículo (seção "Track record", quando confirmado).
 - **Criação de sites (`/websites/`):** design e construção de sites e landing pages
-  (pacotes, configurador, estudos). A Vesta **não** é gestora de tráfego pago.
+  (pacotes, configurador, estudos). A Vesta **não** é gestora de tráfego pago: no inglês,
+  Growth e Pro incluem a configuração de uma campanha de pesquisa no Google Ads (a verba é
+  do cliente; gestão mês a mês só se ele pedir).
 
 Chamada principal por página: cartões e WhatsApp neutro (`generalCta`) na home, sobre,
 contato e privacidade; revisão de custos (`primaryCta`) em `/azure/` e `/engagements/`;
@@ -46,6 +48,15 @@ preço de site (`webCta`) em `/websites/`, `/work/` e nos estudos.
   (por link de pagamento), boleto ou transferência (dono, 02/12/2026); contrato em
   português. Nenhum outro preço em reais, e nada de USD, Stripe, Wise ou W-8BEN nas
   páginas em português (o `verify` reprova). O inglês continua com as condições em dólar.
+- **Oferta em inglês (só no `site.ts`, dono, dez/2026):** Launch US$ 1.200, Growth US$ 2.200
+  (recomendado) e Pro US$ 3.400, preço fixo, os três em 3 dias úteis contados a partir do
+  recebimento do conteúdo e dos logins (dito uma vez só, na nota do processo). Euros só no
+  bloco de condições. O `site.pt.ts` define preço, prazo (`dayRange`, `dayScaleMax`) e a linha
+  do tempo do processo por conta própria: nada da oferta em inglês vaza para o português.
+- **Sites de clientes no ar (`liveSites` no `site.ts`, só inglês):** entram pelos slots
+  `after-head` de `/work/` e `after-hero` de `/websites/`, passados pelos invólucros em
+  `src/pages/en/`; no português o valor é `null` e as páginas não mudam. Antes de listar um
+  site, confira com `curl` que ele responde 200.
 - Componentes pegam o texto com `useI18n(Astro.url)` (`src/i18n/index.ts`): o idioma sai
   da URL. Links internos são escritos sem prefixo; `href()` põe o `/en`.
 - Página nova: crie em `src/pages/` e o invólucro de três linhas em `src/pages/en/`.

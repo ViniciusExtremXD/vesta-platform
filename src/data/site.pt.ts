@@ -45,7 +45,8 @@ export const brand: typeof en.brand = {
     headline: 'Criação de sites e sustentação em nuvem.',
     sub: 'Sites · Operação no Azure · Um engenheiro',
   },
-  schema: { ...en.brand.schema, areaServed: 'Brasil e outros países' },
+  /* No priceRange here: the English one is the USD website packages. */
+  schema: { ...en.brand.schema, priceRange: '', areaServed: 'Brasil e outros países' },
 };
 
 /* ---------------------------------------------------------------- founder */
@@ -1261,8 +1262,10 @@ export const testDrive: typeof en.testDrive = {
 const priceOnAnalysis = 'Sob orçamento';
 const [landingEn, googleEn, completeEn] = en.packages;
 /* Brazil: one starting price for every package, no ceiling. The dial and the
-   JSON-LD are drawn from these numbers. */
-const priceBr = { min: 497, max: null, from: true, currency: 'BRL' } as const;
+   JSON-LD are drawn from these numbers. Price, lead time (`dayRange`) and the
+   recommended flag are set here in full: the English packages (fixed USD
+   prices, three business days) must not leak into the Portuguese pages. */
+const priceBr = { min: 497, max: null, from: true, currency: 'BRL', sub: null, note: null } as const;
 
 export const packages: Package[] = [
   {
@@ -1270,9 +1273,11 @@ export const packages: Package[] = [
     name: 'Landing page',
     shortName: 'Landing page',
     tagline: 'Uma página, uma oferta, feita para transformar visitas em conversas.',
-    price: { ...landingEn.price, ...priceBr, display: priceOnAnalysis },
+    recommended: null,
+    price: { ...priceBr, display: priceOnAnalysis },
     daysLabel: '5–7 dias úteis',
     daysShort: '5–7 dias',
+    dayRange: [5, 7],
     bestFor: 'Um lançamento, um serviço específico ou uma empresa que precisa de uma boa página agora.',
     includes: [
       { text: 'Design próprio e estrutura do texto', confirmed: true },
@@ -1293,9 +1298,10 @@ export const packages: Package[] = [
     shortName: '+ Google',
     tagline: 'A landing page mais a configuração técnica e local do Google para ela ser encontrada.',
     recommended: { text: 'Recomendado para negócios locais', confirmed: true },
-    price: { ...googleEn.price, ...priceBr, display: priceOnAnalysis },
+    price: { ...priceBr, display: priceOnAnalysis },
     daysLabel: '7–10 dias úteis',
     daysShort: '7–10 dias',
+    dayRange: [7, 10],
     bestFor: 'Negócios locais que querem receber visitas do Google, e não só de links e anúncios.',
     includes: [
       { text: 'Tudo da landing page', confirmed: true },
@@ -1315,14 +1321,15 @@ export const packages: Package[] = [
     name: 'Site completo',
     shortName: 'Completo',
     tagline: 'Um site de várias páginas, novo ou refeito a partir do que você já tem.',
+    recommended: null,
     price: {
-      ...completeEn.price,
       ...priceBr,
       display: priceOnAnalysis,
       sub: 'O escopo define o preço, fechado por escrito antes de o trabalho começar.',
     },
     daysLabel: '2–3 semanas',
     daysShort: '2–3 semanas',
+    dayRange: [10, 15],
     bestFor: 'Empresas com vários serviços, unidades ou públicos, e qualquer empresa cujo site já não combina com ela.',
     includes: [
       { text: 'Início, Serviços, Sobre, Contato e as páginas que a sua empresa precisar', confirmed: true },
@@ -1366,7 +1373,8 @@ export const pricing: typeof en.pricing = {
     currency: 'BRL',
     includes: 'O que inclui',
   },
-  dayScaleMax: en.pricing.dayScaleMax,
+  /* Business days that fill a full column on the dimension line (2–3 semanas). */
+  dayScaleMax: 15,
   keys: {
     landing: ['Uma página', 'Código próprio', 'Métricas'],
     google: ['Perfil da Empresa', 'Schema', 'Indexação'],
@@ -1559,16 +1567,31 @@ const step = {
   care: 'Hospedagem, monitoramento, ajustes e um relatório mensal.',
 };
 
-/** Times and text only; spans and rail lengths are the English plans'. */
+/**
+ * The Brazilian timeline: rail lengths and day spans (business days from the
+ * first message) for each plan, in milestone order. Kept here because the
+ * English plans moved to three business days. Process.astro still keys each
+ * milestone by the English title at the same position, so the roles below
+ * follow the English order (conversation, kickoff, design, build, …).
+ */
+type Span = [number, number] | null;
+const timeline: Record<PackageId, { railDays: number; spans: Span[] }> = {
+  landing: { railDays: 7, spans: [[0, 0], [1, 1], [1, 3], [3, 6], [6, 7]] },
+  google: { railDays: 10, spans: [[0, 0], [1, 1], [1, 4], [4, 8], [7, 9], [9, 10], null] },
+  complete: { railDays: 15, spans: [[0, 2], [1, 5], [6, 10], [6, 15], [15, 15]] },
+};
+
+/** Times and text from the caller; spans and rail lengths from `timeline`. */
 function plan(id: PackageId, milestones: { time: string; title: string; body: string }[]): typeof en.process.plans.landing {
-  const base = en.process.plans[id];
-  if (base.milestones.length !== milestones.length) throw new Error(`site.pt: plan "${id}" needs ${base.milestones.length} milestones`);
+  const { railDays, spans } = timeline[id];
+  if (spans.length !== milestones.length) throw new Error(`site.pt: plan "${id}" needs ${spans.length} milestones`);
   const p = getPackage(id);
-  const merged = base.milestones.map((m, i) => ({ ...m, ...milestones[i] }));
+  const merged = milestones.map((m, i) => ({ ...m, span: spans[i] }));
   return {
-    ...base,
+    id,
     tab: p.name,
     total: p.daysLabel,
+    railDays,
     milestones: merged,
     summary: `${p.name}: ${merged.map((m) => `${m.time} ${m.title}`).join(' · ')}`,
   };
@@ -1975,6 +1998,12 @@ export const work: typeof en.work = {
     foundingMore: { title: 'Como funciona a vaga de fundador', keys: ['Preço reduzido', 'Case publicado'] },
   },
 };
+
+/* ------------------------------------------------------ live client sites */
+
+/* English only for now (owner, dez/2026): the /work/ and /websites/ pages in
+   Portuguese stay as they are. */
+export const liveSites: typeof en.liveSites = null;
 
 /* ------------------------------------------------------ /work/concept-01/ */
 

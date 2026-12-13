@@ -19,7 +19,9 @@ const { brand, faq, packages, confirmedOnly, websitesPage, webCta } = t;
 
 /* The website studio: the sections that were the home page before the Azure
    practice moved there, unchanged (ids, anchors, the configurator). The
-   founder section lives on the home page and /about/. */
+   founder section lives on the home page and /about/. A language can add a
+   section under the hero through the "after-hero" slot: /en/websites/ passes
+   the live client sites there (src/components/work/LiveSites.astro). */
 
 /* FAQPage from the same rendered, confirmed answers. */
 const faqLd = {
@@ -61,6 +63,7 @@ const offersLd = {
 
 <Base title={websitesPage.seo.title} description={websitesPage.seo.description} canonical="/websites/" jsonLd={[faqLd, offersLd]} cta={webCta} expect="page-head">
   <Hero vtHead />
+  <slot name="after-hero" />
   <Problem />
   <Services />
   <Shutter />

@@ -1,7 +1,9 @@
 ---
 /**
  * /work/ — SPEC §7. No published cases yet, so the page says so plainly:
- *   head (void)        WORK · "No borrowed logos." · lead
+ *   head (void)        WORK · h1 · lead
+ *   "after-head" slot  /en/work/ passes the live client sites here
+ *                      (src/components/work/LiveSites.astro)
  *   founding (paper)   three founding-client places, open, + WhatsApp CTA
  *   cases (void)       only when a collection entry is confirmed: rows
  *   studies (void)     the five concept studies as a 3D gallery — each card
@@ -43,6 +45,8 @@ const slots = founding.slots.map((s) => ({
 
 <Base title={work.seo.title} description={work.seo.description} canonical="/work/" cta={webCta}>
   <PageHead label={work.label.name} h1={work.h1} lead={work.lead} layout="split" />
+
+  <slot name="after-head" />
 
   {/* ------------------------------------------------ founding clients */}
   {/* Portuguese is taller: the scene entrance's tilt can then poke a pixel past
