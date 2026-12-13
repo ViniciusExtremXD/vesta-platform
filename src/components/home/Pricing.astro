@@ -4,13 +4,14 @@
  *
  * Three packages that differ in surface — plain · a 2px violet bar · a
  * faceted --void plate cut out of the night sky — condensed to what sells:
- * name, tagline, "Price on analysis", the lead time as a dimension line,
+ * name, tagline, its price (`price.display`: a fixed figure in English, the
+ * quote line in Portuguese), the lead time as a dimension line,
  * three keywords and the analysis CTA. The full list of inclusions lives in
  * an Expand box per package (on desktop the three open together, so the
  * rows stay aligned through subgrid).
  *
  * Then the owner's observation, once: a full-width void band with an
- * observatory-style dial — the $750–$1,000 range drawn on a scale, a pointer
+ * observatory-style dial — the package range drawn on a scale, a pointer
  * that swings in and settles — next to the analysis CTA and the email
  * alternative. Compare, Care, Founding clients and Paperwork follow as
  * Expand boxes with their keywords visible.
@@ -74,11 +75,14 @@ const openSlots = slots.filter((s) => s.status === 'open').length;
 const foundingKeys = [`${openSlots} ${founding.statusLabels.open.toLowerCase()}`, ...pricing.keys.founding];
 
 /* ------------------------------------------------------------------ dial */
-/* An arc scale from $500 to $1,250 across ±52°, the package range drawn on
-   it. Centre below the viewBox, so only the limb of the dial shows.
+/* An arc scale of 30 steps across ±52°, the package range drawn on it and
+   centred. Centre below the viewBox, so only the limb of the dial shows.
+   The step is the smallest round one that fits the range in 24 steps
+   ($1,200–$3,400 in English: steps of $100, $800 to $3,800).
    A "from" price (the Portuguese pages: every package starts at the same
    figure and has no ceiling) shows that one number at the middle of the
-   scale, the range running on to the end; no other value is marked. */
+   scale, ±375 in steps of 25, the range running on to the end; no other
+   value is marked. */
 const lo = Math.min(...packages.map((p) => p.price.min));
 const hi = Math.max(...packages.map((p) => p.price.max ?? p.price.min));
 const isFrom = packages.every((p) => p.price.from && p.price.max === null);
@@ -90,9 +94,10 @@ const CX = 320;
 const CY = 392;
 const R = 300;
 const A = 52;
-const V0 = isFrom ? lo - 375 : 500;
-const V1 = isFrom ? lo + 375 : 1250;
-const STEP = 25;
+const STEP = isFrom ? 25 : ([25, 50, 100, 250, 500, 1000].find((s) => (hi - lo) / s <= 24) ?? 1000);
+const MID = isFrom ? lo : (lo + hi) / 2;
+const V0 = MID - 15 * STEP;
+const V1 = MID + 15 * STEP;
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const ang = (v: number) => -A + ((v - V0) / (V1 - V0)) * (2 * A);
 const pt = (deg: number, r: number) => [CX + r * Math.sin(rad(deg)), CY - r * Math.cos(rad(deg))];
@@ -211,7 +216,7 @@ const ptr = { x: CX, y1: CY - (R - 64), y2: CY - (R + 26) };
               </p>
               <p class="m-price" data-reveal style={`--d:${m.t + 340}ms`}>
                 <span class="node is-on" aria-hidden="true" />
-                <span>{pricing.priceLabel}</span>
+                <span>{m.price.display}</span>
               </p>
               <div class="m-dim">
                 <DimensionLine label={m.daysLabel} ratio={m.ratio} delay={m.t + 420} />

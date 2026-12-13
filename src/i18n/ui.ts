@@ -41,7 +41,7 @@ const en = {
     caption: (c: { id: string; number: string; niche: string }) =>
       `Concept ${c.number} is a study by Vesta for a fictional ${c.niche.toLowerCase()}. It is not client work.`,
   },
-  work: { clientWork: 'Client work', conceptMail: (niche: string) => `Price analysis · ${niche}` },
+  work: { clientWork: 'Client work', conceptMail: (niche: string) => `Website analysis · ${niche}` },
   /** LGPD notice (CookieNotice.astro) and the button on the privacy page. */
   cookie: {
     label: 'Cookie notice',

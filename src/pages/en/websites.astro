@@ -1,7 +1,9 @@
 ---
 /* /en/websites/ in English: the same page as /websites/, with the copy picked from the URL
-   (src/i18n). */
+   (src/i18n). The live client sites (English only) go in under the hero, through the page's
+   slot, so the Portuguese page is not touched. */
 import Page from '../websites.astro';
+import LiveSites from '../../components/work/LiveSites.astro';
 ---
 
-<Page />
+<Page><LiveSites variant="teaser" slot="after-hero" /></Page>

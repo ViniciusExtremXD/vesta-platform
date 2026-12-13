@@ -144,8 +144,9 @@ export const brand: Brand = {
     sub: 'Websites · Azure operations · One engineer',
   },
   schema: {
-    /** Empty: the Azure work is scoped after the free review, so no range is published. */
-    priceRange: '',
+    /** The website packages, Launch to Pro (fixed prices). The Azure work is
+        scoped after the free review, so it adds no range of its own. */
+    priceRange: '$1,200–$3,400',
     areaServed: 'US, worldwide',
   },
 };
@@ -352,9 +353,9 @@ export const waMessages: WaMessages = {
   hero: "Hi Vinícius, I found Vesta and I'd like a price for a website for my business.",
   visibility: "Hi Vinícius, I'd like help getting my business found on Google. My website is: ",
   pricing: {
-    landing: "Hi Vinícius, I'd like a free price analysis for a Landing Page.",
-    google: "Hi Vinícius, I'd like a free price analysis for a Landing Page + Google.",
-    complete: "Hi Vinícius, I'd like a free price analysis for a Complete Website.",
+    landing: "Hi Vinícius, I'd like to start with the free analysis for the Launch package ($1,200).",
+    google: "Hi Vinícius, I'd like to start with the free analysis for the Growth package ($2,200).",
+    complete: "Hi Vinícius, I'd like to start with the free analysis for the Pro package ($3,400).",
   },
   care: "Hi Vinícius, I'd like to ask about the Care plan.",
   founding: "Hi Vinícius, I'd like to ask about a founding-client place.",
@@ -477,10 +478,10 @@ export const primaryCta: Link & PageCta = {
 
 /** /websites/ swaps the page-level action for the studio's own. */
 export const webCta: Link & PageCta = {
-  label: 'Get a price on WhatsApp',
+  label: 'Free analysis on WhatsApp',
   text: waMessages.hero,
   href: wa(waMessages.hero),
-  price: 'Free price analysis',
+  price: 'Fixed from $1,200',
 };
 
 /** The default page-level action: both fronts. */
@@ -618,7 +619,7 @@ export const homeHero = {
   lead: 'Vesta builds websites for businesses and runs Microsoft Azure environments. One engineer answers for the work.',
   primary: { label: 'Talk to Vinícius on WhatsApp', text: waMessages.general } satisfies WaCta,
   email: { label: 'Email Vinícius', subject: 'Website or cloud operations' },
-  micro: 'Both start with a free analysis: a price for the website, or a read-only review of the Azure bill.',
+  micro: 'Both start with a free analysis: the right website package, or a read-only review of the Azure bill.',
   /** The face up front: the hero stage on desktop, a chip above the H1 on phones. */
   person: {
     name: founder.name,
@@ -781,10 +782,10 @@ export const fronts = {
         { title: 'Complete websites', text: 'Several pages, new or rebuilt.', href: '/websites/#pricing' },
         { title: 'Rebuilds', text: 'Same domain, old links redirected.', href: '/websites/#faq' },
         { title: 'Google setup', text: 'Search Console, sitemap and structured data.', href: '/websites/#visibility' },
-        { title: 'Tracking', text: 'Analytics and conversion events.', href: '/websites/#visibility' },
+        { title: 'Ads and tracking', text: 'Google Ads campaigns, Analytics and conversion events.', href: '/websites/#pricing' },
         { title: 'Care after launch', text: 'Hosting, updates and a monthly report.', href: '/websites/#pricing' },
       ],
-      more: { label: 'Website studies', href: '/work/' },
+      more: { label: 'Sites built by Vesta', href: '/work/' },
     },
     {
       id: 'cloud',
@@ -830,11 +831,11 @@ export const doors = {
     },
     {
       index: '02',
-      title: 'Website studies',
-      text: 'Five fictional businesses: the old site and the rebuild. Not client work.',
-      keys: ['Five niches', 'Before and after', 'Fictional'],
+      title: 'Website work',
+      text: 'Live sites built by Vesta, and five studies of fictional businesses, labeled as such.',
+      keys: ['Live sites', 'Concept studies', 'Before and after'],
       href: '/work/',
-      cta: 'See the studies',
+      cta: 'See the work',
       glyph: 'browser',
     },
     {
@@ -1275,7 +1276,7 @@ export const cloudFaq: FaqItem[] = [
   },
   {
     q: 'Does Vesta also build websites?',
-    a: 'Yes. Website creation is one of Vesta\'s two fronts: websites for businesses, new or rebuilt, set up to be found on Google. It has its own page, with packages and five example studies.',
+    a: 'Yes. Website creation is one of Vesta\'s two fronts: websites for businesses, new or rebuilt, set up to be found on Google. It has its own page, with packages, live client sites and five example studies.',
     confirmed: true,
   },
   {
@@ -1357,7 +1358,7 @@ export const websitesPage = {
   seo: {
     title: 'Website creation · Vesta',
     description:
-      'Vesta designs and builds high-end websites for businesses, new or rebuilt, and sets them up to be found on Google. Every price starts with a free analysis.',
+      'Vesta designs and builds websites for businesses, sets them up for Google Search, Analytics and Ads, and launches them in three business days. Fixed prices from $1,200.',
   } satisfies Seo,
 };
 
@@ -1379,13 +1380,13 @@ export const hero = {
     mobile: 'Website creation',
   },
   h1: 'Websites that match the business.',
-  lead: 'Vesta designs and builds websites for businesses, new or rebuilt, and sets them up to be found on Google.',
-  primary: { label: 'Get a price on WhatsApp', text: waMessages.hero } satisfies WaCta,
+  lead: 'Vesta designs and builds websites for businesses, new or rebuilt, sets them up to be found on Google, and launches them in three business days.',
+  primary: { label: 'Free analysis on WhatsApp', text: waMessages.hero } satisfies WaCta,
   secondary: { label: 'See packages', href: '#pricing' } satisfies Link,
   /** Beside WhatsApp: the professional email. */
-  email: { label: 'Email Vinícius', subject: 'Website price analysis' },
+  email: { label: 'Email Vinícius', subject: 'Website analysis' },
   /** Ash, under the CTAs. */
-  micro: 'Every project starts with a free price analysis. You talk to the founder, who builds every site.',
+  micro: 'Every project starts with a free analysis. Fixed prices from $1,200, and you talk to the founder, who builds every site.',
   /** Smoke, static. Replaces the live clock line. */
   status: 'Replies Mon–Fri, 9:00–18:00 São Paulo time (UTC−3).',
   plate: {
@@ -1428,14 +1429,14 @@ export const specBand: { cells: SpecCell[]; footnote: string } = {
     {
       value: 'Free',
       unit: 'Analysis',
-      caption: 'Every price starts with a look at your business and your current site.',
+      caption: 'Every project starts with a look at your business and your current site.',
       count: null,
     },
     {
-      value: '5–7',
-      unit: 'Days',
-      caption: 'Business days to launch a landing page.',
-      count: null,
+      value: '20+',
+      unit: 'Sites',
+      caption: 'Built by Vesta for businesses in Brazil.',
+      count: { to: 20, prefix: '', suffix: '+' },
     },
     {
       value: '100%',
@@ -1444,13 +1445,13 @@ export const specBand: { cells: SpecCell[]; footnote: string } = {
       count: { to: 100, prefix: '', suffix: '%' },
     },
     {
-      value: 'Websites, not ads',
+      value: '3 business days',
       unit: null,
-      caption: "Vesta builds what Google and your ads send people to. It doesn't run the ads.",
+      caption: 'From kickoff to launch, in every package.',
       count: null,
     },
   ],
-  footnote: 'Complete websites in 2–3 weeks.',
+  footnote: 'Launch $1,200 · Growth $2,200 · Pro $3,400. Fixed prices in US dollars.',
 };
 
 /* --------------------------------------------------------- 5.2 #problem */
@@ -1497,23 +1498,24 @@ export const services = {
     mobile: ['Ads are', 'rented.', 'A website', 'is yours.'],
   },
   /** Round 2: the one visible line after the stage (bodyA/bodyB/follow move into `detail`). */
-  lead: 'Vesta builds the website people judge your business by, and sets it up so Google can find it.',
+  lead: 'Vesta builds the website people judge your business by, sets it up so Google can find it, and sets up the ads that send people to it.',
   /** Round 2: the Expand box under the lead (holds bodyB + notOurWork.follow). */
   detail: {
     title: 'With ads or without',
-    keywords: ['Landing pages', 'Google and Maps', 'Tracking'],
+    keywords: ['Google Ads setup', 'Google and Maps', 'Tracking'],
   },
   /** Lead, bone. */
   bodyA:
-    "Vesta doesn't manage ad budgets. Vesta builds the website people judge your business by, and sets it up so Google can find it.",
+    'Vesta builds the website people judge your business by, sets it up so Google can find it, and in Growth and Pro sets up the Google Ads campaign that sends people to it.',
   /** Ash. */
   bodyB:
     "If you run ads, they finally land somewhere worth the click. If you don't, the website keeps working every day: on Google, on Maps, and every time someone looks you up before they call.",
   notOurWork: {
     label: "Not Vesta's work",
     /** Rendered struck through. */
-    items: ['Paid ads management', 'Social media management', 'Content calendars'],
-    follow: 'If someone runs your ads, Vesta builds the page they land on and installs the tracking they need.',
+    items: ['Monthly ad budget management', 'Social media management', 'Content calendars'],
+    follow:
+      'In Growth and Pro, Vesta sets up a Google Ads search campaign with conversion tracking. The ad spend is yours, paid to Google, and managing it month to month stays with you or your ads manager unless you ask Vesta to.',
   },
   /** B. Stations (paper). */
   stations: [
@@ -1532,8 +1534,8 @@ export const services = {
     {
       index: '03',
       title: 'Get found',
-      body: 'A beautiful site nobody finds is a brochure in a drawer. Search Console, sitemap, structured data and metadata are set up before launch, by package.',
-      deliverables: ['Technical SEO', 'Local SEO', 'Care after launch'],
+      body: 'A beautiful site nobody finds is a brochure in a drawer. Search Console, Business Profile, structured data and, in Growth and Pro, a Google Ads campaign are set up before launch.',
+      deliverables: ['Local SEO', 'Google Ads setup', 'Care after launch'],
     },
   ],
   modernize: 'Already have a website? Most projects are rebuilds: same domain, same business, a site that finally matches it.',
@@ -1640,15 +1642,15 @@ export const visibility = {
     {
       title: 'Structured data',
       text: 'Hours, services, location and FAQs in the schema.org format Google reads.',
-      tag: 'Landing Page + Google · Complete Website',
+      tag: 'Growth · Pro',
       packages: googlePackages,
       confirmed: true,
     },
     {
-      title: 'Google Business Profile completed',
+      title: 'Google Business Profile tuned up',
       text: 'Categories, hours, photos and your website link, so the business can appear in map results.',
-      tag: 'Landing Page + Google · Complete Website',
-      packages: googlePackages,
+      tag: 'All packages',
+      packages: allPackages,
       confirmed: true,
     },
     {
@@ -1774,7 +1776,7 @@ export interface Price {
   from: boolean;
   /** USD on the English pages, BRL on the Portuguese ones (site.pt.ts). */
   currency: 'USD' | 'BRL';
-  /** Exactly as rendered: '$500–$700', '$750', 'from $750'. */
+  /** Exactly as rendered on the package: '$1,200', '$500–$700', 'from $750'. */
   display: string;
   /** Sub-line under the price, or null. */
   sub: string | null;
@@ -1791,9 +1793,9 @@ export interface Package {
   /** Rosso flag above the column. Render only when confirmed. */
   recommended: Flagged | null;
   price: Price;
-  /** Lead time on the dimension line (CSS uppercase): '5–7 business days'. */
+  /** Lead time on the dimension line (CSS uppercase): '3 business days'. */
   daysLabel: string;
-  /** Compact lead time for the sticky summary: '5–7 days'. */
+  /** Compact lead time for the sticky summary: '3 days'. */
   daysShort: string;
   /** Lead time in business days [min, max]. Dimension line width = max / pricing.dayScaleMax. */
   dayRange: [number, number];
@@ -1812,90 +1814,90 @@ export interface Package {
   optionLabel: string;
 }
 
+/*
+ * The English offer (owner, dez/2026): three fixed prices, every package live
+ * in three business days. The clock starts when content and logins arrive;
+ * that is said once, in the process note. Ids stay 'landing' | 'google' |
+ * 'complete' (anchors, configurator, analytics); only the words changed.
+ * site.pt.ts keeps its own Brazilian prices and lead times.
+ */
+const THREE_DAYS = '3 business days';
+
 export const packages: Package[] = [
   {
     id: 'landing',
-    name: 'Landing Page',
-    shortName: 'Landing Page',
-    tagline: 'One page, one offer, built to turn visitors into conversations.',
+    name: 'Launch',
+    shortName: 'Launch',
+    tagline: 'A one-page site, designed and coded for your business, with every call and form tracked.',
     recommended: null,
-    price: { min: 750, max: 1000, from: false, currency: 'USD', display: 'Price on analysis', sub: null, note: null },
-    daysLabel: '5–7 business days',
-    daysShort: '5–7 days',
-    dayRange: [5, 7],
-    bestFor: 'A launch, a single service, or a business that needs one sharp page now.',
+    price: { min: 1200, max: 1200, from: false, currency: 'USD', display: '$1,200', sub: null, note: null },
+    daysLabel: THREE_DAYS,
+    daysShort: '3 days',
+    dayRange: [3, 3],
+    bestFor: 'A new business, a single service, or a business that needs one sharp page live this week.',
     includes: [
-      { text: 'Custom design and copy structure', confirmed: true },
-      { text: 'Custom code, fast on phones', confirmed: true },
-      { text: 'WhatsApp, call and form buttons wired to your inbox', confirmed: true },
-      { text: 'Analytics and conversion tracking', confirmed: true },
-      { text: 'Page titles, descriptions and Search Console setup', confirmed: true },
+      { text: 'One page, custom design and code, mobile-first', confirmed: true },
+      { text: 'Click-to-call, WhatsApp and form wired to your inbox', confirmed: true },
+      { text: 'Google Analytics 4 and conversion tracking', confirmed: true },
+      { text: 'Search Console set up', confirmed: true },
+      { text: 'Google Business Profile tune-up', confirmed: true },
       { text: 'Code and accounts delivered to you', confirmed: true },
     ],
     googleIncluded: false,
-    cta: 'Request a price analysis →',
+    cta: 'Start with a free analysis →',
     waText: waMessages.pricing.landing,
     configure: { label: 'Configure', href: '#configure?model=landing' },
-    optionLabel: 'Landing Page',
+    optionLabel: 'Launch · $1,200',
   },
   {
     id: 'google',
-    name: 'Landing Page + Google',
-    shortName: '+ Google',
-    tagline: 'The Landing Page, plus the technical and local Google setup that gets it found.',
-    recommended: { text: 'Recommended for local businesses', confirmed: true },
-    price: { min: 750, max: 1000, from: false, currency: 'USD', display: 'Price on analysis', sub: null, note: null },
-    daysLabel: '7–10 business days',
-    daysShort: '7–10 days',
-    dayRange: [7, 10],
-    bestFor: 'Local businesses that want the page to earn visits from Google, not only from links and ads.',
+    name: 'Growth',
+    shortName: 'Growth',
+    tagline: 'Everything in Launch, a page for each main service, local SEO and a Google Ads campaign ready to run.',
+    recommended: { text: 'Recommended', confirmed: true },
+    price: { min: 2200, max: 2200, from: false, currency: 'USD', display: '$2,200', sub: null, note: null },
+    daysLabel: THREE_DAYS,
+    daysShort: '3 days',
+    dayRange: [3, 3],
+    bestFor: 'Local businesses that want to be found on Google and to start ads on a site built to convert.',
     includes: [
-      { text: 'Everything in Landing Page', confirmed: true },
-      { text: 'Sitemap submitted and indexing requested', confirmed: true },
-      { text: 'Structured data (schema.org)', confirmed: true },
-      { text: 'On-page SEO for your main services', confirmed: true },
-      { text: 'Google Business Profile setup', confirmed: true },
-      { text: 'Lighthouse report at launch', confirmed: true },
+      { text: 'Everything in Launch', confirmed: true },
+      { text: 'Up to 6 pages, one per main service', confirmed: true },
+      { text: 'Local SEO and structured data (schema.org)', confirmed: true },
+      { text: 'Redirects from your old site', confirmed: true },
+      { text: 'A Google Ads search campaign, set up with conversion tracking', confirmed: true },
+      { text: 'Ad spend paid by you, straight to Google', confirmed: true },
     ],
     googleIncluded: true,
-    cta: 'Request a price analysis →',
+    cta: 'Start with a free analysis →',
     waText: waMessages.pricing.google,
     configure: { label: 'Configure', href: '#configure?model=google' },
-    optionLabel: 'Landing Page + Google',
+    optionLabel: 'Growth · $2,200',
   },
   {
     id: 'complete',
-    name: 'Complete Website',
-    shortName: 'Complete',
-    tagline: 'A multi-page website, new or rebuilt from the site you have.',
+    name: 'Pro',
+    shortName: 'Pro',
+    tagline: 'Everything in Growth, more pages, the copy written for you, and 30 days of care after launch.',
     recommended: null,
-    price: {
-      min: 750,
-      max: 1000,
-      from: false,
-      currency: 'USD',
-      display: 'Price on analysis',
-      sub: 'The scope sets the price. It is fixed in writing before work starts.',
-      note: null,
-    },
-    daysLabel: '2–3 weeks',
-    daysShort: '2–3 weeks',
-    dayRange: [10, 15],
-    bestFor:
-      'Businesses with several services, locations or audiences, and any business whose website no longer matches it.',
+    price: { min: 3400, max: 3400, from: false, currency: 'USD', display: '$3,400', sub: null, note: null },
+    daysLabel: THREE_DAYS,
+    daysShort: '3 days',
+    dayRange: [3, 3],
+    bestFor: 'Businesses with several services, locations or audiences, and anyone who wants the words written too.',
     includes: [
-      { text: 'Home, Services, About, Contact and the pages your business needs', confirmed: true },
-      { text: 'Local and technical SEO on every page', confirmed: true },
-      { text: 'Content moved from your old site', confirmed: true },
-      { text: 'Redirects so old links keep working', confirmed: true },
-      { text: 'Google Business Profile setup', confirmed: true },
-      { text: 'A direct line to the founder throughout', confirmed: true },
+      { text: 'Everything in Growth', confirmed: true },
+      { text: 'Up to 12 pages', confirmed: true },
+      { text: 'Copywriting for every page', confirmed: true },
+      { text: '2 extra landing pages for your ads', confirmed: true },
+      { text: '30 days of care after launch', confirmed: true },
+      { text: 'A launch report', confirmed: true },
     ],
     googleIncluded: true,
-    cta: 'Request a price analysis →',
+    cta: 'Start with a free analysis →',
     waText: waMessages.pricing.complete,
     configure: { label: 'Configure', href: '#configure?model=complete' },
-    optionLabel: 'Complete Website',
+    optionLabel: 'Pro · $3,400',
   },
 ];
 
@@ -1911,20 +1913,20 @@ export function getPackage(id: PackageId): Package {
 export const pricing = {
   id: 'pricing',
   label: { index: '06', name: 'Pricing' } satisfies SectionLabel,
-  h2: 'Three packages. One free price analysis.',
-  lead: 'Tell Vesta what the business needs. The price comes from a free analysis and is fixed in writing before work starts.',
-  /** The owner's observation (2026-09-23). Rendered once, near the packages. */
+  h2: 'Three packages. Three business days.',
+  lead: 'Every project starts with a free analysis of the business and the site you have. The package and its fixed price are then written into the agreement before work starts.',
+  /** The prices, once, near the packages: the dial draws Launch to Pro. */
   rangeNote: {
-    title: 'What a project usually costs',
-    text: 'Depending on the system, a project runs $750–$1,000. The analysis often brings that number down.',
-    range: '$750–$1,000',
+    title: 'What a project costs',
+    text: 'Launch is $1,200, Growth $2,200 and Pro $3,400, fixed, in US dollars. Google Ads spend is separate and paid by you, straight to Google.',
+    range: '$1,200–$3,400',
   },
-  analysisCta: 'Request a price analysis',
-  /** Replaces the odometer price in each package. */
-  priceLabel: 'Price on analysis',
+  analysisCta: 'Request a free analysis',
+  /** Not rendered in English (each package shows its own price). */
+  priceLabel: 'Fixed price',
   /** Ink-2, under the lead. */
   differentiator:
-    'A landing page is one page for one offer. A complete website has a page for every service and location, quoted before any work starts.',
+    'Launch is one page. Growth adds a page per main service, local SEO and a Google Ads campaign. Pro adds the copy, landing pages for ads and 30 days of care.',
   labels: {
     bestFor: 'Best for',
     /** 11px label next to the price. */
@@ -1932,14 +1934,14 @@ export const pricing = {
     /** Expandable box toggle under each package. */
     includes: "What's included",
   },
-  /** Business days that fill a full column on the dimension line (2–3 weeks). */
-  dayScaleMax: 15,
+  /** Business days that fill a full column on the dimension line (one working week). */
+  dayScaleMax: 5,
   /** Round 2: keyword chips on each package and the visible keywords of the detail boxes (CSS uppercases). */
   keys: {
-    landing: ['One page', 'Custom code', 'Tracking'],
-    google: ['Google Business Profile', 'Schema', 'Indexing'],
-    complete: ['Multi-page', 'Redirects', 'Local SEO'],
-    compare: ['Pages', 'Google setup', 'Redirects', 'Ownership'],
+    landing: ['One page', 'GA4', 'Business Profile'],
+    google: ['Up to 6 pages', 'Local SEO', 'Google Ads'],
+    complete: ['Up to 12 pages', 'Copywriting', '30 days of care'],
+    compare: ['Pages', 'Google Ads', 'Copywriting', 'Ownership'],
     care: ['Hosting', 'Monitoring', 'Updates', 'Monthly report'],
     founding: ['Reduced price', 'Published case study'],
     paperwork: ['50/50', 'Contract in English', 'W-8BEN-E', 'USD'],
@@ -1950,7 +1952,7 @@ export type CompareCell = boolean | string;
 
 export interface CompareRow {
   label: string;
-  /** [Landing Page, + Google, Complete Website]. true = ■, false = —. */
+  /** [Launch, Growth, Pro]. true = ■, false = —. */
   values: [CompareCell, CompareCell, CompareCell];
   confirmed: boolean;
 }
@@ -1960,31 +1962,36 @@ export const compare = {
   caption: 'What each package includes',
   /** First header cell (can be visually hidden). */
   rowHeader: 'Included',
-  columns: ['Landing Page', '+ Google', 'Complete Website'] as [string, string, string],
+  columns: ['Launch', 'Growth', 'Pro'] as [string, string, string],
   /** Mobile <details> summary. */
   summary: 'Compare all three',
   included: { glyph: '■', label: 'Included' },
   notIncluded: { glyph: '—', label: 'Not included' },
   rows: [
-    { label: 'Pages', values: ['One', 'One', 'Multi-page'], confirmed: true },
-    { label: 'Design and build by the founder', values: [true, true, true], confirmed: true },
-    { label: 'WhatsApp, call and form wiring', values: [true, true, true], confirmed: true },
-    { label: 'Analytics and conversion tracking', values: [true, true, true], confirmed: true },
-    { label: 'Titles, descriptions, Search Console', values: [true, true, true], confirmed: true },
-    { label: 'Sitemap and indexing request', values: [false, true, true], confirmed: true },
-    { label: 'Structured data', values: [false, true, true], confirmed: true },
-    { label: 'Google Business Profile', values: [false, true, true], confirmed: true },
-    { label: 'Redirects from an old site', values: [false, false, true], confirmed: true },
-    { label: 'Lighthouse report at launch', values: [true, true, true], confirmed: true },
+    { label: 'Price', values: ['$1,200', '$2,200', '$3,400'], confirmed: true },
+    { label: 'Business days to launch', values: ['3', '3', '3'], confirmed: true },
+    { label: 'Pages', values: ['One', 'Up to 6', 'Up to 12'], confirmed: true },
+    { label: 'Custom design and code, mobile-first', values: [true, true, true], confirmed: true },
+    { label: 'Click-to-call, WhatsApp and form wiring', values: [true, true, true], confirmed: true },
+    { label: 'Google Analytics 4 and conversion tracking', values: [true, true, true], confirmed: true },
+    { label: 'Search Console', values: [true, true, true], confirmed: true },
+    { label: 'Google Business Profile tune-up', values: [true, true, true], confirmed: true },
+    { label: 'Local SEO and structured data', values: [false, true, true], confirmed: true },
+    { label: 'Redirects from an old site', values: [false, true, true], confirmed: true },
+    { label: 'Google Ads search campaign, set up', values: [false, true, true], confirmed: true },
+    { label: 'Copywriting', values: [false, false, true], confirmed: true },
+    { label: 'Extra landing pages for ads', values: [false, false, '2'], confirmed: true },
+    { label: 'Care after launch', values: [false, false, '30 days'], confirmed: true },
+    { label: 'Launch report', values: [false, false, true], confirmed: true },
     { label: 'Revision rounds', values: ['2', '2', '2'], confirmed: true },
-    { label: 'You own the code', values: ['100%', '100%', '100%'], confirmed: true },
+    { label: 'You own the code and accounts', values: ['100%', '100%', '100%'], confirmed: true },
   ] satisfies CompareRow[],
 };
 
 /** Care plan band (pricing) and every "Care" mention. */
 export const care = {
   title: 'Care, after launch.',
-  body: 'Hosting, monitoring, updates and a short monthly report. Priced with your project.',
+  body: 'Hosting, monitoring, updates and a short monthly report. Pro includes the first 30 days. After that, or with Launch and Growth, Care is priced with your project.',
   /** Care has no public price; it is always "priced with your project". */
   priced: 'with your project',
   cta: { label: 'Ask about Care →', text: waMessages.care } satisfies WaCta,
@@ -2001,7 +2008,7 @@ export interface FoundingSlot {
 export const founding = {
   confirmed: true,
   title: 'Founding clients: three places.',
-  body: 'Vesta is new. The first three client projects are built at a reduced price, in exchange for permission to publish the work and its measured before-and-after.',
+  body: 'Vesta has built more than 20 sites in Brazil and is opening its first three international places. Those three projects are built at a reduced price, in exchange for permission to publish the work and its measured before-and-after.',
   /** Rendered as "01 Open · 02 Open · 03 Open". */
   slots: [
     { n: 1, status: 'open' },
@@ -2015,16 +2022,17 @@ export const founding = {
 /** Alias with the name used in spec §8.1. */
 export const launchEdition = { slots: founding.slots };
 
-/** "The fine print, printed large." Six cells, value / caption. */
+/** "The fine print, printed large." Six cells, value / caption. The euro
+    equivalents are stated here and nowhere else. */
 export const paperwork = {
   title: 'Terms, stated up front.',
   cells: [
     { value: '50/50', caption: 'Half to start, half at launch' },
     { value: '2', caption: 'Revision rounds included' },
-    { value: '100%', caption: 'Your code, design and content' },
+    { value: '100%', caption: 'Your code, design, content and accounts' },
     { value: 'EN', caption: 'Formal contract in English' },
     { value: 'W-8BEN-E', caption: 'On request, for your accountant' },
-    { value: 'USD', caption: 'Stripe, Wise or international wire' },
+    { value: 'USD', caption: 'Stripe, Wise or international wire. In euros: €1,100 / €2,000 / €3,100' },
   ],
 };
 
@@ -2055,7 +2063,12 @@ function buildSheetRows(sel: ConfigSelection): SheetRow[] {
     { key: 'package', label: 'Package', value: p.name, note: null },
     { key: 'start', label: 'Starting point', value: start, note: null },
     { key: 'options', label: 'Options', value: sel.care ? 'Care plan' : 'None', note: null },
-    { key: 'price', label: 'Price', value: 'Free price analysis', note: sel.care ? 'Care priced with your project' : 'Typical range $750–$1,000, often less' },
+    {
+      key: 'price',
+      label: 'Price',
+      value: 'Fixed price',
+      note: sel.care ? 'Care priced with your project' : packages.map((k) => `${k.name} ${k.price.display}`).join(' · '),
+    },
     { key: 'delivery', label: 'Delivery', value: p.daysLabel, note: null },
     { key: 'payment', label: 'Payment', value: '50% to start, 50% at launch', note: null },
   ];
@@ -2084,7 +2097,7 @@ export const configure = {
   label: { index: '07', name: 'Configure' } satisfies SectionLabel,
   h2: 'Configure your website.',
   lead: 'Pick, name it, send. The build sheet arrives filled in.',
-  /** No-JS state: Landing Page + Google preselected. */
+  /** No-JS state: Growth preselected. */
   defaults: configDefaults,
   steps: {
     /** Round 2: optional first step. Options = the five concept niches + other. */
@@ -2114,7 +2127,7 @@ export const configure = {
       legend: 'Options',
       care: 'Care plan after launch · priced with your project',
       /** Fixed row for packages with `googleIncluded`. */
-      googleIncluded: 'Google setup · included',
+      googleIncluded: 'Local SEO and Google Ads setup · included',
     },
     name: {
       index: '05',
@@ -2126,7 +2139,7 @@ export const configure = {
     siteLabel: 'Your site · Preview',
     listingLabel: 'How it could appear on Google · Illustration',
     aria: concept.aria.mini,
-    /** Complete fans the plate into these page plates. */
+    /** Pro fans the plate into these page plates. */
     fanPages: ['Home', 'Services', 'About', 'Contact', 'Locations'],
     /** Rebuild slides out a hairline ghost plate with this tag. */
     ghostLabel: 'Before',
@@ -2138,7 +2151,7 @@ export const configure = {
       prev: 'Previous example',
       next: 'Next example',
     },
-    /** Round 2: the clickable page deck (Complete Website). */
+    /** Round 2: the clickable page deck (Pro). */
     pages: {
       navLabel: 'Pages',
       navAria: 'Bring a page of the preview to the front',
@@ -2162,8 +2175,8 @@ export const configure = {
       return `${name.trim() || concept.name} · Official website`;
     },
     text: 'Vesta sets up everything Google needs to list your site. No one can honestly guarantee rankings.',
-    /** Shown (smoke) instead of `text` when Landing Page is selected. */
-    landingText: 'Choose Landing Page + Google or Complete Website to set this up properly.',
+    /** Shown (smoke) instead of `text` when Launch is selected. */
+    landingText: 'Growth and Pro add the local SEO and structured data behind a listing like this.',
   },
   sheet: {
     title: 'Your build',
@@ -2177,11 +2190,11 @@ export const configure = {
   message: configuratorMessage,
   /** Prefill for the no-JS CTA: the message for the default selection. */
   noJsText: configuratorMessage(configDefaults),
-  /** Mobile sticky bar inside #configure, e.g. "+ Google · $750 · 7–10 days". */
+  /** Mobile sticky bar inside #configure, e.g. "Growth · $2,200 · 3 days". */
   sticky: {
     summary(id: PackageId): string {
       const p = getPackage(id);
-      return `${p.shortName} · ${p.daysShort}`;
+      return `${p.shortName} · ${p.price.display} · ${p.daysShort}`;
     },
     send: 'Send',
   },
@@ -2212,12 +2225,12 @@ export interface ProcessPlan {
 }
 
 const step = {
-  conversation: 'A WhatsApp chat or a 15-minute call about the business and what the site has to do. You get a fixed price in writing.',
-  kickoff: 'A short agreement in English and the first half. You send your logo, photos, services and prices.',
+  conversation: 'A WhatsApp chat or a 15-minute call: the free analysis of the business and the site you have. You get the package and its fixed price in writing.',
+  kickoff: 'A short agreement in English and the first half. You send your logo, photos, services, prices and logins.',
   design: 'The real design with your real content. First revision round.',
-  build: 'Custom code, WhatsApp and forms wired, analytics installed. Second revision round.',
-  google: 'Search Console, sitemap, structured data, Business Profile.',
-  launch: 'Domain connected, Lighthouse report saved, repository and every login handed over. Second half due.',
+  build: 'Custom code, click-to-call, WhatsApp and forms wired, Google Analytics 4 and conversion tracking installed. Second revision round.',
+  google: 'Local SEO, structured data, redirects from the old site, and the Google Ads search campaign set up with conversion tracking.',
+  launch: 'Domain connected, Search Console and Business Profile set, repository and every login handed over. Second half due.',
   care: 'Hosting, monitoring, changes and a monthly report.',
 };
 
@@ -2236,7 +2249,15 @@ function plan(id: PackageId, railDays: number, milestones: Milestone[]): Process
 /**
  * Named `process` per the spec. Inside a component that imports it, the
  * Node global of the same name is shadowed; alias it if that matters.
- * Durations confirmed by the owner.
+ * Three business days for every package (owner, dez/2026). Day 0 is the day
+ * the content and logins arrive; spans place the milestones on the rail.
+ *
+ * Process.astro keys each milestone by the English title at the same
+ * position, for both languages, and site.pt.ts keeps the longer Brazilian
+ * timeline. So the first milestones keep their roles in this order:
+ * landing conversation, kickoff, design, build, launch; google conversation,
+ * kickoff, design, build, google, launch, care; complete conversation,
+ * design, build, content, launch (then care, English only).
  */
 export const process = {
   id: 'process',
@@ -2246,41 +2267,45 @@ export const process = {
   sub: 'One person, start to finish. No hand-offs.',
   defaultPlan: 'google' as PackageId,
   plans: {
-    /** Spec gives time and title only; bodies reuse the matching + Google steps. */
-    landing: plan('landing', 7, [
-      { time: 'Day 0', title: 'Conversation', body: step.conversation, span: [0, 0] },
-      { time: 'Day 1', title: 'Kickoff', body: step.kickoff, span: [1, 1] },
-      { time: 'Days 1–3', title: 'Design', body: step.design, span: [1, 3] },
-      { time: 'Days 3–6', title: 'Build', body: step.build, span: [3, 6] },
-      { time: 'Days 6–7', title: 'Launch', body: step.launch, span: [6, 7] },
+    landing: plan('landing', 3, [
+      { time: 'Before', title: 'Conversation', body: step.conversation, span: [0, 0] },
+      { time: 'Day 0', title: 'Kickoff', body: step.kickoff, span: [1, 1] },
+      { time: 'Day 1', title: 'Design', body: step.design, span: [1, 2] },
+      { time: 'Day 2', title: 'Build', body: step.build, span: [2, 3] },
+      { time: 'Day 3', title: 'Launch', body: step.launch, span: [3, 4] },
     ]),
-    /** Default tab. Copy verbatim from §5.9. */
-    google: plan('google', 10, [
-      { time: 'Day 0', title: 'Conversation', body: step.conversation, span: [0, 0] },
-      { time: 'Day 1', title: 'Agreement and kickoff', body: step.kickoff, span: [1, 1] },
-      { time: 'Days 1–4', title: 'Design', body: step.design, span: [1, 4] },
-      { time: 'Days 4–8', title: 'Build', body: step.build, span: [4, 8] },
-      { time: 'Days 7–9', title: 'Google setup', body: step.google, span: [7, 9] },
-      { time: 'Days 9–10', title: 'Launch and handover', body: step.launch, span: [9, 10] },
+    /** Default tab. */
+    google: plan('google', 3, [
+      { time: 'Before', title: 'Conversation', body: step.conversation, span: [0, 0] },
+      { time: 'Day 0', title: 'Agreement and kickoff', body: step.kickoff, span: [1, 1] },
+      { time: 'Day 1', title: 'Design', body: step.design, span: [1, 2] },
+      { time: 'Day 2', title: 'Build', body: step.build, span: [2, 3] },
+      { time: 'Days 2–3', title: 'Google setup and ads', body: step.google, span: [2.5, 3.5] },
+      { time: 'Day 3', title: 'Launch and handover', body: step.launch, span: [3.5, 4] },
       { time: 'After', title: 'Care, if you want it', body: step.care, span: null },
     ]),
-    /** Spec gives time and title only; bodies reuse or adapt the + Google steps. */
-    complete: plan('complete', 15, [
+    complete: plan('complete', 3, [
       {
-        time: 'Days 0–2',
+        time: 'Before',
         title: 'Conversation and brief',
-        body: 'A WhatsApp chat or a 15-minute call, then a short brief. You get a fixed quote in writing.',
-        span: [0, 2],
+        body: 'A WhatsApp chat or a 15-minute call, a short brief, the agreement and the first half. You send logins and material; Vesta writes the copy.',
+        span: [0, 1],
       },
-      { time: 'Week 1', title: 'Design', body: step.design, span: [1, 5] },
-      { time: 'Week 2', title: 'Build', body: step.build, span: [6, 10] },
+      { time: 'Day 1', title: 'Design', body: step.design, span: [1, 2] },
+      { time: 'Day 2', title: 'Build', body: step.build, span: [2, 3] },
       {
-        time: 'Weeks 2–3',
-        title: 'Content, redirects and Google setup',
-        body: 'Content moved from your old site and redirects set. Then Search Console, sitemap, structured data and Business Profile.',
-        span: [6, 15],
+        time: 'Days 2–3',
+        title: 'Content, redirects, Google and ads',
+        body: 'Copy on every page, redirects from your old site, local SEO, structured data, and the Google Ads campaign with its two landing pages.',
+        span: [2.5, 3.5],
       },
-      { time: 'End of week 3', title: 'Launch', body: step.launch, span: [15, 15] },
+      {
+        time: 'Day 3',
+        title: 'Launch',
+        body: 'Domain connected, launch report delivered, repository and every login handed over. Second half due.',
+        span: [3.5, 4],
+      },
+      { time: 'After', title: 'Care, 30 days included', body: 'Hosting, monitoring and changes for the first 30 days, then a short report.', span: null },
     ]),
   } satisfies Record<PackageId, ProcessPlan>,
   whatYouBring: {
@@ -2289,15 +2314,15 @@ export const process = {
       'Your logo and any brand material',
       'Your offer, prices and service area',
       'Photos of real work and real people, or a budget to shoot them',
-      'Access to your domain',
-      'Access to analytics and ad accounts, if you have them',
+      'Logins for your domain and Google Business Profile',
+      'Access to Google Analytics and Google Ads, if you have them',
     ],
     closing: 'Everything else is on Vesta.',
     /** Visible on the closed Expand box. */
-    keywords: ['Logo', 'Offer and prices', 'Photos', 'Domain access'],
+    keywords: ['Logo', 'Offer and prices', 'Photos', 'Logins'],
   },
-  /** SMALL, ink-3. */
-  note: 'The clock starts when the first payment and your materials arrive.',
+  /** SMALL, ink-3. The one place that says when the three days start. */
+  note: 'The clock starts when your content and logins arrive.',
 };
 
 /* ------------------------------------------------------------- 5.11 #faq */
@@ -2322,8 +2347,8 @@ export const faqSection = {
 /** Render `confirmedOnly(faq)`. FAQPage JSON-LD uses the same filtered list. */
 export const faq: FaqItem[] = [
   {
-    q: 'Do you run paid ads?',
-    a: 'No. Vesta designs and builds websites and sets them up for Google. If you run ads, the site is built for them, with fast pages and conversion tracking, and your ads manager keeps running the campaigns.',
+    q: 'Do you set up Google Ads?',
+    a: "Yes, in Growth and Pro: a Google Ads search campaign built around your main services and set up with conversion tracking, so every call and form is counted. The ad spend is yours, paid straight to Google. Vesta doesn't manage the budget month to month unless you ask.",
     confirmed: true,
   },
   {
@@ -2333,22 +2358,22 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'Will I be on the first page of Google?',
-    a: 'Nobody can honestly promise that. Vesta guarantees the technical work: a fast, indexable site with structured data, submitted to Search Console on launch day and, on Google packages, connected to your Business Profile. Where you rank then depends on your market and your content.',
+    a: 'Nobody can honestly promise that. Vesta guarantees the technical work: a fast, indexable site submitted to Search Console on launch day, your Business Profile tuned up and, in Growth and Pro, local SEO and structured data. Where you rank then depends on your market and your content.',
     confirmed: true,
   },
   {
     q: 'How much does it cost?',
-    a: 'Every project starts with a free price analysis. Depending on the system, projects run $750–$1,000, and the analysis often brings the price down. The price is fixed in writing before any work starts.',
+    a: 'Launch is $1,200, Growth $2,200 and Pro $3,400, in US dollars. The prices are fixed. Every project starts with a free analysis that confirms the right package, and the price is written into the agreement before work starts. Google Ads spend is separate and paid by you.',
     confirmed: true,
   },
   {
     q: 'How long does it take?',
-    a: 'Landing Page: 5–7 business days. Landing Page + Google: 7–10 business days. Complete Website: 2–3 weeks. The date is written into the scope.',
+    a: 'Three business days, for Launch, Growth and Pro alike. The launch date is written into the scope.',
     confirmed: true,
   },
   {
     q: 'Who owns the site?',
-    a: 'You do: 100% of the code, design and content, delivered to your own accounts with every login.',
+    a: 'You do: 100% of the code, design and content, and the Analytics and Ads accounts, all in your name with every login.',
     confirmed: true,
   },
   {
@@ -2373,7 +2398,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'Are the concept studies real clients?',
-    a: 'No. They are five studies by Vesta for fictional businesses in five different niches, labeled everywhere they appear. Client work will be published only with permission and measured results.',
+    a: "No. They are five studies by Vesta for fictional businesses in five different niches, labeled everywhere they appear. Real client sites are listed on the work page, each with a link to the live site. Measured before-and-after case studies are published only with the client's permission.",
     confirmed: true,
   },
   /* Hidden until the owner writes or approves the answers (§10 item 11). */
@@ -2404,7 +2429,7 @@ export interface FinaleIntent {
 
 export const finale = {
   id: 'finale',
-  h2: 'Send your current website. Get a free price analysis.',
+  h2: 'Send your current website. Get a free analysis.',
   body: 'Paste the link, or the business name if there is no site yet. The answer comes from the person who would build it.',
   /** Radio group label for the chips. */
   intentsLabel: 'What do you need?',
@@ -2423,7 +2448,7 @@ export const finale = {
   },
   /** Round 2: email next to WhatsApp. Subject = the chosen chip's label
       (before a choice: contact.email.subject); body = the same prefill. */
-  email: { label: 'Email', address: contact.email.address, aria: 'Email Vinícius at', subject: 'Website price analysis' },
+  email: { label: 'Email', address: contact.email.address, aria: 'Email Vinícius at', subject: 'Website analysis' },
   number: {
     display: contact.whatsapp.display,
     copy: 'Copy number',
@@ -2452,7 +2477,7 @@ export const footer = {
       links: [
         { label: 'Website creation', href: '/websites/' },
         { label: 'Packages', href: '/websites/#pricing' },
-        { label: 'Website studies', href: '/work/' },
+        { label: 'Sites and studies', href: '/work/' },
       ] satisfies Link[],
     },
     cloud: {
@@ -2683,11 +2708,11 @@ export const work = {
   seo: {
     title: 'Work · Vesta',
     description:
-      'Vesta publishes client work only with permission and measured numbers. Three founding-client places are open.',
+      'Live websites built by Vesta for businesses in Brazil, five concept studies, and three founding-client places for international projects.',
   } satisfies Seo,
   label: { index: null, name: 'Work' } satisfies SectionLabel,
-  h1: 'Client work, published with permission.',
-  lead: "Each case needs the client's permission and measured numbers. Three places are open for the first client projects.",
+  h1: 'Client sites, live today.',
+  lead: "Every site below is live and was built by Vesta. Measured before-and-after case studies still need the client's permission, and three international places are open for them.",
   /** Founding-clients list and CTA: reuse `founding.slots`, `founding.statusLabels`, `founding.cta`. */
   founding: {
     title: founding.title,
@@ -2709,6 +2734,61 @@ export const work = {
     before: 'Before',
     foundingMore: { title: 'How a founding place works', keys: ['Reduced price', 'Published case study'] },
   },
+};
+
+/* ------------------------------------------------------ live client sites */
+
+export interface LiveSite {
+  name: string;
+  sector: string;
+  /** City and country, as rendered. */
+  place: string;
+  /** The live site. The row shows its host without "www.". */
+  url: string;
+}
+
+export interface LiveSites {
+  /** Anchor of the full list on /work/. */
+  id: string;
+  /** /work/: the full list, under the page head. */
+  label: string;
+  h2: string;
+  lead: string;
+  /** Screen readers, after each outbound link. */
+  newTab: string;
+  /** /websites/: the short version, under the hero's concept studies. */
+  teaser: { label: string; h2: string; lead: string; more: Link };
+  items: LiveSite[];
+}
+
+/**
+ * Sites built by Vesta and live today. English pages only: site.pt.ts sets
+ * this to null, and the /en/ wrappers of /work/ and /websites/ pass the
+ * sections in, so the Portuguese pages do not change. Every URL answered
+ * 200 when it was listed (2026-12-13); drop any that stops answering. No
+ * numbers here: measured before-and-after case studies still need the
+ * client's permission (src/content/cases).
+ */
+export const liveSites: LiveSites | null = {
+  id: 'sites',
+  label: 'Client sites',
+  h2: 'Sites built by Vesta.',
+  lead: 'Live sites for businesses in Brazil. Each link opens the site itself, as it runs today.',
+  newTab: '(opens in a new tab)',
+  teaser: {
+    label: 'Client sites',
+    h2: 'Built by Vesta, live today.',
+    lead: 'The five studies above are fictional businesses. These are client sites in Brazil, built by Vesta and running now.',
+    more: { label: 'See all the work', href: '/work/#sites' },
+  },
+  items: [
+    { name: 'Stratux Consultoria', sector: 'Accounting and business consulting', place: 'São Paulo, Brazil', url: 'https://www.stratuxconsultoria.com.br/' },
+    { name: 'Hibero Extintores', sector: 'Fire safety', place: 'Carapicuíba, Brazil', url: 'https://hiberoextintores.com.br/' },
+    { name: 'Dutra 100 Extintores', sector: 'Fire safety', place: 'Arujá, Brazil', url: 'https://dutra100-extintores.com.br/' },
+    { name: 'AGN Extintores', sector: 'Fire safety', place: "Santa Bárbara d'Oeste, Brazil", url: 'https://agnextintores.com.br/' },
+    { name: 'Grupo Alvo', sector: 'Growth marketing agency', place: 'Brazil', url: 'https://alvomkt.com/' },
+    { name: 'Extintores Condor', sector: 'Fire safety', place: 'Campinas, Brazil', url: 'https://www.extintorescondor.com.br/' },
+  ] satisfies LiveSite[],
 };
 
 /* ------------------------------------------------------ /work/concept-01/ */
@@ -2735,7 +2815,7 @@ export const conceptPage = {
   layers: { title: 'The six layers' },
   pricing: {
     title: 'How it would be priced',
-    text: 'This scope would be a Complete Website, priced after a free analysis.',
+    text: 'This scope would be Pro: $3,400, fixed after a free analysis.',
     cta: { label: 'Ask for a quote on WhatsApp →', text: waMessages.pricing.complete } satisfies WaCta,
   },
   /** Round 2: the study template (/work/concept-NN/), shared by all five concepts. */
@@ -2753,9 +2833,9 @@ export const conceptPage = {
     pricing: {
       kicker: 'Price',
       title: 'How it would be priced',
-      line: 'Priced after a free analysis.',
-      text: 'This scope would be a Complete Website. The price comes from a free analysis, fixed in writing before work starts.',
-      cta: 'Request a price analysis',
+      line: '$3,400, fixed after a free analysis.',
+      text: 'This scope, a rebuild with new copy, a page per service and redirects from the old site, would be Pro. The price is fixed, and written into the agreement after a free analysis.',
+      cta: 'Request a free analysis',
       mail: 'Or write by email',
     },
     next: { label: 'Next study', all: 'All five studies' },
