@@ -184,10 +184,10 @@ export const founder = {
 
 export const contact = {
   whatsapp: {
-    display: '+55 11 91029-2004',
-    e164: '5511910292004',
+    display: '+55 11 94372-7310',
+    e164: '5511943727310',
     /** Generic link without a prefill (QR code on /contact/). */
-    url: 'https://wa.me/5511910292004',
+    url: 'https://wa.me/5511943727310',
     confirmed: true,
   },
   linkedin: {
