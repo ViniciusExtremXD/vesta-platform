@@ -1,0 +1,24 @@
+---
+/**
+ * Development only (never built): the five concept studies at full size, to be
+ * photographed by scripts/plate-shots.mjs. The films show these pictures on
+ * the slab; the drawings in src/components/concepts/ stay the source.
+ */
+import { Font } from 'astro:assets';
+import '../../styles/global.css';
+import ConceptPlate from '../../components/ConceptPlate.astro';
+import { concepts } from '../../data/concepts';
+
+export function getStaticPaths() {
+  return import.meta.env.PROD ? [] : concepts.map((c) => ({ params: { id: c.id }, props: { id: c.id } }));
+}
+const { id } = Astro.props;
+---
+
+<html lang="pt-BR" class="motion-reduced">
+  <head><meta charset="utf-8" /><title>{id}</title><Font cssVariable="--font-sans" preload /></head>
+  <body style="margin:0;background:transparent">
+    <div data-shot="before" style="width:1340px"><ConceptPlate concept={id} mode="static" state="before" bar={false} /></div>
+    <div data-shot="after" style="width:1340px"><ConceptPlate concept={id} mode="build" /></div>
+  </body>
+</html>

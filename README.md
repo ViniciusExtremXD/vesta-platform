@@ -13,20 +13,22 @@ e sem exagero (dono, dez/2026).
   uma página (criação de sites), volta a ser rocha e se abre (a deusa cujo fogo não se apaga,
   a nuvem), seis pedras entram em órbita (os seis serviços), a rocha desenha a própria órbita em
   quatro etapas, emoldura o Vinícius e termina como a estrela do logo. Depois do filme vem o
-  conteúdo corrido: por onde começar, perguntas e contato. Ver "O filme da home".
+  conteúdo corrido: por onde começar, perguntas e contato. Ver "Os filmes".
 - **Sustentação em nuvem:** administração de ambientes Microsoft Azure, redução de
   custos (FinOps), otimização de ambientes e excelência operacional. Toda contratação começa por uma revisão de custos gratuita e
   somente leitura (Reader + Cost Management Reader), lida contra os cinco pilares do Azure
   Well-Architected Framework. Nenhuma economia é prometida: é estimada na revisão e medida
   na própria fatura do cliente depois.
-  - **`/azure/`**: painel ilustrativo de custos no topo, problema, posicionamento, os seis
-    serviços com âncora (`#aks`, `#cost`, `#cleanup`, `#sustaining`, `#pipelines`,
-    `#support`), a revisão (pilares) e o método.
+  - **`/azure/`**: filme (pedras soltas e fatura em brasa, 24 horas, cinco órbitas em ordem); depois
+    os seis serviços com âncora (`#aks`, `#cost`, `#cleanup`, `#sustaining`, `#pipelines`,
+    `#support`), o que a revisão entrega, os achados ilustrativos, o método e contato.
   - Serviços: gestão de AKS, redução de custos, higienização de ambiente, sustentação,
     otimização de builds e pipelines, suporte 24/7 (`catalog` em `site.ts`). O 24/7 promete
     prazos de resposta **escritos em contrato**: defina-os antes de assinar.
-  - **`/engagements/`**: as três formas de contratar, FAQ e fecho.
-  - **`/about/`**: o Vinícius, e o currículo (seção "Track record", quando confirmado).
+  - **`/engagements/`**: filme das três formas de contratar (ler, abrir e limpar, manter em órbita);
+    depois o que cada uma inclui, condições, FAQ e contato.
+  - **`/about/`**: filme do retrato ao asteroide, à órbita e à deusa do fogo; depois como a Vesta
+    trabalha, o currículo (quando confirmado) e os dados da empresa.
 - **Criação de sites (`/websites/`):** design e construção de sites e landing pages
   (pacotes, configurador, estudos). A Vesta **não** é gestora de tráfego pago: no inglês,
   Growth e Pro incluem a configuração de uma campanha de pesquisa no Google Ads (a verba é
@@ -137,112 +139,98 @@ src/
   data/site.ts           texto em inglês e fonte de todo número. `confirmed: false` não renderiza
   data/site.pt.ts        o mesmo em português (padrão do site)
   i18n/                  idiomas: rotas (config.ts), useI18n (index.ts), frases (ui.ts)
-  data/measurements.json nota Lighthouse deste site, escrita por scripts/measure.mjs
   content/cases/         casos (Content Collection). Arquivo com "_" é rascunho e não builda
-  layouts/Base.astro     <head>, SEO, JSON-LD, guarda de falha do motion
-  styles/global.css      design system (void/night/starlight/violet/lilac) + contrato de movimento
-  scripts/motion.ts      motor: revelações, um único loop de scroll (addFrame), magnético
-  scripts/cosmos.ts      galáxia e céu estrelado (WebGL2, sem biblioteca)
-  components/            Nav, Footer, StickyBar, Logo, Cosmos, ConceptPlate (+Before/Layers), Gauge, Odometer
-  components/home/       uma seção por arquivo (Hero … Finale). Hero, SpecBand, Problem, Services,
-                         Faq e Finale recebem os dados por props: padrão = estúdio de sites;
-                         a home passa `homeHero`/`fronts`/`homeFinale`; /azure/ passa `cloud*`.
-                         Fronts: as duas frentes lado a lado na home
-  components/cloud/      seções da nuvem: CostPlate (topo de /azure/, ilustração),
-                         HeroPortrait (palco do hero da home), Catalog (completo em /azure/;
-                         a variante "tiles" não é usada hoje), Doors (as portas da home; uma porta só = "próxima página"),
-                         Pillars (#review), Method, Engagements (`bare` sem cabeçalho),
-                         Record (currículo, em /about/)
-  components/work/       trabalho, estudo de conceito e template de caso
-  components/ui/         SplitText, SectionLabel, Arrow, WaGlyph
-  pages/                 index (hub), azure, engagements, websites (estúdio), about, contact,
-                         work/, work/concept-NN, work/[slug], industries/[slug], privacy, 404
+  layouts/Base.astro     <head>, SEO, JSON-LD, medição e aviso de cookies
+  lib/plates.ts          fotos dos estudos e imagens paradas dos filmes
+  styles/global.css      base: reset, cores, tipografia, foco
+  styles/film.css        o visual de todas as páginas
+  scripts/film/          o palco (stage.ts), a cena (scene.ts, relief.ts), um roteiro por filme e os formulários
+  scripts/track.ts       eventos de conversão
+  components/film/       Shell (o que toda página tem), Film (home), Faq, Contact, Configure, LiveSites, CaseRows, Still
+  components/concepts/   os desenhos dos cinco estudos, com ConceptPlate (fonte das fotos)
+  pages/                 index, azure, engagements, websites, about, contact, work/, work/concept-NN,
+                         work/[slug], industries/[slug], privacy, 404 (e lab/, só em desenvolvimento)
   pages/en/              os mesmos endereços em inglês (invólucros)
 scripts/
-  verify.mjs             gate de qualidade (1440/390/360/320, sem JS, contraste, vocabulário de IA)
-  snap.mjs               captura de qualquer URL (seção, rolagem, quadros de animação)
-  shoot.mjs              captura de página inteira
+  verify.mjs             gate de qualidade (1440/390/360/320, sem JS, contraste, vocabulário de IA).
+                         --out=.verify/a roda partes ao mesmo tempo, cada uma com a sua pasta
+  film-stills.mjs        imagens paradas e capas de link · plate-shots.mjs: fotos dos estudos
+  snap.mjs, shoot.mjs    captura de qualquer URL
   measure.mjs            Lighthouse local → measurements.json
-  gen-og.mjs             imagens OG (pt e en) · gen-portrait.mjs: retrato em P&B
 ```
 
-## O filme da home
+## Os filmes
 
-- `src/components/film/Film.astro`: o HTML. É uma página comum, empilhada e legível, sem
-  JavaScript, sem WebGL2, sem placa de vídeo ou com o movimento desligado. Cada capítulo diz em
-  `data-in`/`data-out` em que trecho do filme aparece (`-m` vale para o celular).
-- `src/scripts/film/film.ts`: o roteiro (câmera, luz, objetos e texto no mesmo progresso).
-  `src/scripts/film/scene.ts`: a cena, WebGL2 puro em malhas; o relevo vem do mesmo cálculo do
-  `<Asteroid>` (`asteroid.ts`). `src/styles/film.css`: o visual. Textos: `film` em `site.ts` e
-  `site.pt.ts`.
+Desde dez/2026 todas as páginas seguem o formato da home: um filme curto conduzido pela rolagem e,
+depois, o conteúdo corrido no claro. A protagonista é sempre a rocha; cada página conta a sua parte.
+
+| Página | Roteiro (`src/scripts/film/`) | O que acontece |
+|---|---|---|
+| `/` | `home.ts` | rocha → site → fogo → seis órbitas → quatro etapas → retrato |
+| `/websites/` e `/work/concept-NN/` | `sites.ts` | o site antigo volta a ser pedra, é lapidado de novo e se abre em seis camadas |
+| `/azure/` | `azure.ts` | pedras soltas em brasa, 24 horas, cinco órbitas em ordem |
+| `/engagements/` | `engagements.ts` | a leitura de luz, a abertura, o ano em órbita |
+| `/about/` | `about.ts` | o retrato, 4 Vesta, a órbita em escala, o fogo |
+| `/contact/` | `contact.ts` | cada mensagem que chega alimenta o fogo |
+| `/work/` | `work.ts` | cinco telas giram em volta do fogo, do antigo ao novo |
+| `/privacy/`, 404, cases, ramos | `still.ts` | a rocha em repouso |
+
+- **`src/components/film/Shell.astro`**: o que é igual em todas (cena, barra do topo, menu, final com o
+  logo). Cada página em `src/pages/` põe os capítulos no slot `film` e o texto corrido no slot padrão.
+  É uma página comum, empilhada e legível, sem JavaScript, sem WebGL2, sem placa de vídeo ou com o
+  movimento desligado.
+- **`src/scripts/film/stage.ts`**: o palco. Lê a rolagem, mostra os capítulos, acende as listas
+  (`data-steps`), troca a página parada pelo filme e faz o fecho. Nas páginas internas o tempo é contado
+  em capítulos (1,5 = metade do segundo); `data-len` diz quantas telas de rolagem cada um dura
+  (`data-len-m` no celular). Na home cada capítulo diz em `data-in`/`data-out` em que trecho aparece.
+- **Página nova**: três linhas em `src/pages/en/`, um roteiro em `src/scripts/film/` (copie o mais
+  parecido) e, no fim, as imagens paradas e a capa (`scripts/film-stills.mjs`).
+- **Formulários** (`forms.ts`): o configurador e o montador de mensagem. O texto das mensagens fica no
+  `site.ts`; o navegador só junta as partes. Nada é salvo nem enviado pela página.
+- **Telas dos estudos**: fotos dos desenhos em `src/components/concepts/` (`npm run dev` e
+  `node scripts/plate-shots.mjs <endereço>`; a página `/lab/plate-<estudo>/` só existe nesse modo).
+- `src/scripts/film/scene.ts`: a cena, WebGL2 puro em malhas (rocha, telas, anéis, núcleo); o relevo vem
+  de `relief.ts`. `src/styles/film.css`: o visual. Textos: `film` (home) e `pages` (as outras) em
+  `site.ts` e `site.pt.ts`.
 - A página abre parada e o filme assume depois de carregar; a primeira tela é igual nas duas, e
   a foto da rocha segura o lugar. O movimento vale para todos (decisão do dono), com "Ver sem
   movimento" no rodapé, que fica lembrado.
-- **O celular tem corte próprio** (`PACE` em `film.ts`): texto no alto ou dentro da órbita, uma
+- **O celular tem corte próprio** (`PACE` em `home.ts`, `data-len-m` nas outras): texto no alto ou dentro da órbita, uma
   informação por vez, filme mais curto, malha e relevo menores.
-- `?filme` aceita desenho sem placa de vídeo e expõe `__film.seek(p)` / `__film.close(q)` para
-  testes. `node scripts/film-stills.mjs <endereço>` refaz as imagens paradas
-  (`src/assets/film/`) e as capas de link (`public/og/default*.png`).
-- A home anterior está na etiqueta `site-anterior-2026-12-18`.
+- `?filme` aceita desenho sem placa de vídeo e expõe `__film.seek(x)` / `__film.close(q)` para
+  testes. `node scripts/film-stills.mjs <endereço> [nomes]` refaz as imagens paradas
+  (`src/assets/film/`) e as capas de link (`public/og/`).
+- O site anterior inteiro está na etiqueta `site-anterior-2026-12-18`; as páginas internas, antes
+  dos filmes, no commit `aac8323`. Os componentes daquela fase (`components/home/`, `cloud/`, `work/`,
+  `ui/`, `Nav`, `Footer`, `Cosmos`… e `motion.ts`, `cosmos.ts`, `scrub.ts`, `compare.ts`) não são usados por
+  nenhuma página e o CSS de que dependiam saiu do `global.css`.
 
 ## Regras de desempenho (não regredir)
 
-Medido em nov/2026 (Chromium, antes → depois): parado, toda página gerava 60 quadros/s
-sozinha; agora fica em 0 depois das entradas. Na rolagem, o thread principal caiu de
-248–682 para 154–300 ms por segundo no desktop. Área de camadas de GPU em repouso caiu
-70–84%. JS total −11%.
-
-- **Rolagem é do navegador.** Nada de biblioteca de smooth scroll (o Lenis saiu): ela tira a
-  rolagem do compositor e força recálculo de estilo a cada quadro. Só âncoras usam
-  `travelTo()` (deslocamento suave próprio).
-- **Um loop só, e só quando algo se move** (`addFrame` em `motion.ts`). Nada de
-  `requestAnimationFrame` contínuo em componente.
-- **Escrita por quadro via `setVar()`**, que pula valor repetido. Toda escrita daquela
-  propriedade naquele elemento tem que passar por ele (nada de `style.setProperty` /
-  `removeProperty` direto na mesma propriedade).
-- **Variável escrita por quadro e lida só pelo próprio elemento = `@property` com
-  `inherits: false`** (`--scene`, `--py`, `--tilt-*` em `global.css`). Variável herdada
-  escrita num contêiner recalcula o estilo da subárvore inteira a cada quadro.
-- **Nada de transformação 3D/`will-change` permanente.** `[data-scene]` só tem transform com
-  `.is-scening`; `[data-tilt]` só com `.is-tilting`; `[data-magnetic]` só com `.is-pulling`.
-  Em repouso o elemento é plano, sem camada de GPU.
-- **Animação infinita fora da tela pausa sozinha** (`initOffscreenPause` em `motion.ts`,
-  por bloco de `main` e o rodapé). Animação em filho de SVG não é composta: evite infinitas
-  em SVG grande.
-- **Céu WebGL (`cosmos.ts`)**: no máximo 1,25× pixels do aparelho (1× em aparelho fraco),
-  30 fps no ambiente, 60 fps só na rolagem/meteoro, e um regulador que mede o ritmo real dos
-  quadros: se o navegador não segura 60, cai para 30; se nem 30, congela no quadro estático
-  (`data-cosmos-ms="… governed"`).
+- **A página abre parada** e o filme só entra depois do `load`, com o navegador livre. Sem placa de
+  vídeo (Lighthouse/PageSpeed, máquinas virtuais) ele não entra.
+- **Rolagem é do navegador.** Nada de biblioteca de smooth scroll.
+- **Um loop só** (`stage.ts`), que para com a aba escondida e não desenha enquanto o texto claro
+  cobre a tela. Se o aparelho não segura o ritmo, a resolução cai sozinha.
+- **A cena é feita de malhas**, não de raymarching: a placa só pinta os pixels do objeto. No celular, a
+  malha, o relevo e a quantidade de pedras são menores, e as telas vêm em 800 px.
+- **As fotos das telas carregam depois** da cena; a imagem parada segura o lugar até a primeira chegar.
 
 ## Regras que o código impõe
 
-- **Nada invisível sem JS.** Reveals vivem em atributos `data-*`; o CSS falha aberto
-  via `html.motion-failed`, `html.motion-reduced` e `<noscript>`.
+- **Nada invisível sem JS.** O estado escondido dos capítulos só existe com `html.is-live`, que o
+  palco põe quando o filme começa e tira se a placa de vídeo falhar.
 - **Nenhum número sem origem.** Métricas de caso exigem `tool` e `measured`. As
   estatísticas de pesquisa na home têm fonte, ano e link. A nota de velocidade do
   próprio site vem de medição datada.
 - **Nenhuma página de setor sem caso.** `getStaticPaths` filtra por casos confirmados.
-- **`prefers-reduced-motion` do sistema é ignorado de propósito.** O controle é o
-  botão no rodapé (`html.motion-reduced`, salvo em `localStorage` como `vesta-motion`).
+- **`prefers-reduced-motion` do sistema é ignorado de propósito** (decisão do dono). O controle é
+  "Ver sem movimento" no rodapé, salvo em `localStorage` como `vesta-calm` e válido em todas as páginas.
 
-## Transições entre páginas (ida e volta)
+## Transições entre páginas
 
-View Transitions entre documentos (`global.css` §11 + script inline no `<head>` do
-`Base.astro`). **Ida** (porta, link para página mais funda): a página nova entra como uma
-folha vinda da direita, com a borda lilás, e a anterior afunda no espaço. **Volta** (botão
-voltar, logo, página mais rasa): a folha sai pela direita e a de baixo sobe. A porta clicada
-e o cabeçalho da página de destino compartilham o nome `page-head`: o card cresce até virar
-o cabeçalho e encolhe de volta na volta. Nav e barra fixa do mobile ficam paradas.
-
-- Direção: `traverse` compara índices do histórico; o resto compara profundidade do caminho.
-  Fica em `html[data-vt]` durante a transição.
-- Todo cabeçalho de página tem `id="page-head"` + `data-vt-head`, e a página passa
-  `expect="page-head"` ao `Base` (a home passa `expect="start"`, as portas): o primeiro render
-  espera esse elemento, senão o morph não acha o par.
-- Nome de transição é único por página: o script tira o nome do cabeçalho quando nomeia uma
-  porta. Elemento que alarga a viewport no mobile (ex.: transform que vaza) **aborta** a
-  transição ("Viewport size changed"): conter com `overflow-x: clip` na seção.
-- Navegadores sem suporte simplesmente navegam. Motion desligado corta sem animação.
+View Transitions entre documentos (`global.css` §5): uma página se dissolve na outra sobre o mesmo
+escuro. Navegadores sem suporte simplesmente navegam.
 
 ## Currículo (seção "Track record", em /about/)
 

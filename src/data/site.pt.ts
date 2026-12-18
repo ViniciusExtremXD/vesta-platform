@@ -25,7 +25,7 @@
 import * as en from './site';
 import type { ConfigSelection, HelperInput, HelperNeed, Package, PackageId, SheetRow } from './site';
 
-export { confirmedOnly, slugify, wa, tracking } from './site';
+export { confirmedOnly, slugify, titled, wa, tracking } from './site';
 const { wa } = en;
 
 /* ------------------------------------------------------------------ brand */
@@ -2222,4 +2222,99 @@ export const film: typeof en.film = {
     lead: homeFinale.body,
   },
   end: { line: 'Sites e nuvem Azure, feitos por um engenheiro.', cta: 'Falar no WhatsApp' },
+};
+
+/* ------------------------------------------------- the other pages' films */
+
+const { titled } = en;
+
+export const pages: typeof en.pages = {
+  websites: {
+    hero: titled(hero.h1, 'da sua empresa.'),
+    problem: titled(problem.h2, 'deixam a desejar.'),
+    rebuild: { a: 'Os três, resolvidos', b: 'em um projeto.' },
+    layers: titled(build.h2, 'de um site.'),
+    stance: { a: 'Anúncio é aluguel.', b: 'O site é seu.' },
+    visibility: titled(visibility.h2, 'pelo que você faz.'),
+    pricing: titled(pricing.h2, 'Um orçamento grátis.'),
+    configure: titled(configure.h2, 'o seu site.'),
+    process: titled(process.h2, 'ao lançamento.'),
+    contact: titled(finale.h2, 'Receba um orçamento grátis.'),
+    live: { a: '', b: '' },
+    more: 'Ver pacotes',
+    details: 'Comparar os três',
+    end: 'Sites à altura da sua empresa.',
+  },
+  azure: {
+    hero: titled(azurePage.h1, 'no Microsoft Azure.'),
+    cta: 'Revisão de custos grátis',
+    more: 'Ver os seis serviços',
+    problem: titled(cloudProblem.h2, 'sem ninguém ver.'),
+    stance: { a: 'A nuvem cobra por hora.', b: 'Alguém precisa cuidar.' },
+    pillars: titled(pillars.h2, 'que a Microsoft publica.'),
+    catalog: titled(catalog.page.h2, 'um engenheiro.'),
+    review: { a: 'O que a revisão grátis', b: 'entrega.' },
+    costs: { a: 'O que uma revisão', b: 'costuma achar.' },
+    costsHead: ['Achado', 'Antes', 'Depois'],
+    method: titled(method.h2, 'manter.'),
+    stanceMore: { a: 'Com ou sem', b: 'a sua equipe.' },
+    contact: titled(cloudFinale.h2, 'Receba uma revisão de custos grátis.'),
+    next: { label: 'Ver as formas de contratar', href: '/engagements/' },
+    end: 'Sustentação em nuvem no Microsoft Azure, com um engenheiro.',
+  },
+  engagements: {
+    hero: titled(engagementsPage.h1, 'Antes, uma revisão grátis.'),
+    more: 'Ver as três',
+    models: [
+      { a: 'Revisão de custos,', b: 'grátis.' },
+      { a: 'Projeto de otimização,', b: 'com preço fixo.' },
+      { a: 'Operação gerenciada,', b: 'todo mês.' },
+    ],
+    includes: { a: 'O que cada uma', b: 'inclui.' },
+    terms: { a: 'Condições', b: 'por escrito.' },
+    end: 'Tudo começa por uma revisão grátis, somente leitura.',
+  },
+  about: {
+    hero: titled(about.h1, 'por todo o trabalho.'),
+    more: 'De onde vem o nome',
+    name: { a: 'O nome vem', b: 'de um asteroide.' },
+    nameLead: '4 Vesta é o asteroide mais brilhante do céu e o único que às vezes se vê a olho nu. Heinrich Olbers o descobriu em 29 de março de 1807.',
+    size: 'Tamanho',
+    orbit: { a: 'Uma volta no Sol', b: 'a cada 3,63 anos.' },
+    orbitLead: 'Ele passa entre Marte e Júpiter, a 2,36 UA do Sol. Uma UA é a distância média da Terra ao Sol.',
+    fire: { a: 'E da deusa', b: 'do fogo do lar.' },
+    bio: { a: 'Quem lê a fatura', b: 'é quem corrige.' },
+    works: { a: 'Como a Vesta', b: 'trabalha.' },
+    facts: { a: 'Dados', b: 'da empresa.' },
+    record: { a: 'Experiência', b: 'à vista.' },
+    end: 'Um engenheiro responde por todo o trabalho.',
+  },
+  contact: {
+    hero: titled(contactPage.h1, 'que faz o trabalho.'),
+    cta: 'Abrir o WhatsApp',
+    starts: { a: 'Comece', b: 'por uma linha.' },
+    helper: { a: 'Ou monte', b: 'a sua mensagem.' },
+    details: { a: 'Horário', b: 'e dados.' },
+    end: 'Quem responde é o engenheiro que faz o trabalho.',
+  },
+  work: {
+    hero: titled(work.studies.title, 'cinco sites refeitos.'),
+    more: 'Ver o primeiro estudo',
+    clients: titled(work.h1, 'publicados com permissão.'),
+    clientsLead: work.lead,
+    founding: titled(founding.title, 'três vagas.'),
+    all: 'Os cinco estudos',
+    contact: titled(finale.h2, 'Receba um orçamento grátis.'),
+    end: 'Sites à altura da sua empresa.',
+  },
+  study: {
+    emphasis: ['refeito.', 'refeita.'],
+    before: { a: 'O modelo', b: 'antigo.' },
+    after: { a: 'Refeito', b: 'pela Vesta.' },
+    layers: { a: 'As seis', b: 'camadas.' },
+    brief: { a: 'O briefing,', b: 'também fictício.' },
+    pricing: { a: 'Como seria', b: 'o preço.' },
+    next: { a: 'Os outros', b: 'estudos.' },
+  },
+  notFound: { a: 'Esta página', b: 'não foi encontrada.' },
 };

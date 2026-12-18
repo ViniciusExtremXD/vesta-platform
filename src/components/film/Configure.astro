@@ -1,0 +1,65 @@
+---
+/**
+ * The configurator of /websites/: five choices become a WhatsApp message (or an
+ * e-mail). It runs in the browser; nothing is stored or sent by the page.
+ *
+ * The wording stays in site.ts (configure.message). Its lines are read here by
+ * position, one version per choice, and the script (forms.ts) only joins them.
+ */
+import type { ConfigSelection, FilmTitle } from '../../data/site';
+import { useI18n } from '../../i18n';
+
+export interface Props { title: FilmTitle }
+const { title } = Astro.props;
+const { t } = useI18n(Astro.url);
+const { configure, hero, mail, packages, wa, film } = t;
+const S = configure.steps;
+const NAME = String.fromCharCode(0xe000), SITE = String.fromCharCode(0xe001), TRADE = String.fromCharCode(0xe002);
+const base: ConfigSelection = { ...configure.defaults, business: NAME, currentUrl: SITE, industry: TRADE };
+const line = (n: number, sel: Partial<ConfigSelection>) => configure.message({ ...base, ...sel }).split('\n')[n];
+const full = configure.message(base).split('\n');
+const lines = {
+  head: full[0],
+  foot: full[full.length - 1],
+  pack: Object.fromEntries(packages.map((p) => [p.id, line(1, { packageId: p.id })])),
+  start: { new: line(2, { start: 'new' }), rebuild: line(2, { start: 'rebuild', currentUrl: '' }), site: line(2, { start: 'rebuild' }) },
+  care: [line(3, { care: false }), line(3, { care: true })],
+  name: line(4, {}),
+  noName: line(4, { business: '' }),
+  trade: line(5, {}),
+  marks: [NAME, SITE, TRADE],
+};
+const first = configure.message(configure.defaults);
+const trades = [...Object.values(hero.showcase.tabs), S.industry.other];
+---
+
+<section class="vf-block" id="configure">
+  <div class="vf-head">
+    <h2 class="is-small">{title.a} <em>{title.b}</em></h2>
+    <p class="vf-lead">{configure.lead}</p>
+  </div>
+  <div class="vf-make" data-configure={JSON.stringify(lines)} data-page={JSON.stringify(film.page)}>
+    <form class="vf-form" autocomplete="off">
+      <fieldset><legend>{S.package.legend}</legend><div class="vf-picks">{S.package.options.map((o) => <label><input type="radio" name="pack" value={o.id} checked={o.id === configure.defaults.packageId} /><span>{o.label}</span></label>)}</div></fieldset>
+      <fieldset><legend>{S.start.legend}</legend><div class="vf-picks">{S.start.options.map((o) => <label><input type="radio" name="start" value={o.id} checked={o.id === configure.defaults.start} /><span>{o.label}</span></label>)}</div>
+        <label class="vf-field" data-when="rebuild"><span>{S.start.currentUrl.label}</span><input name="site" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="200" placeholder={S.start.currentUrl.placeholder} /></label>
+      </fieldset>
+      <fieldset><legend>{S.industry.legend}</legend><div class="vf-picks">{trades.map((o) => <label><input type="radio" name="trade" value={o} /><span>{o}</span></label>)}</div></fieldset>
+      <fieldset><legend>{S.options.legend}</legend><div class="vf-picks"><label><input type="checkbox" name="care" checked={configure.defaults.care} /><span>{S.options.care}</span></label></div></fieldset>
+      <label class="vf-field"><span>{S.name.business.label}</span><input name="name" type="text" autocomplete="organization" maxlength={S.name.business.maxLength} /></label>
+    </form>
+    <div class="vf-out">
+      <canvas width="1340" height="860" role="img" aria-label={configure.preview.siteLabel}></canvas>
+      <p class="vf-message" data-message>{first}</p>
+      <p class="vf-actions">
+        <a class="vf-btn is-violet" href={wa(first)} target="_blank" rel="noopener" data-send data-wa-intent="configurator">{configure.cta}</a>
+        <a class="vf-link" href={mail(configure.emailSubject, first)} data-mail data-subject={configure.emailSubject}>{configure.ctaEmail}</a>
+      </p>
+      <p class="vf-small">{configure.note}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/film/forms';
+</script>

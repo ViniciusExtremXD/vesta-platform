@@ -2778,7 +2778,7 @@ export const liveSites: LiveSites | null = {
   teaser: {
     label: 'Client sites',
     h2: 'Built by Vesta, live today.',
-    lead: 'The five studies above are fictional businesses. These are client sites in Brazil, built by Vesta and running now.',
+    lead: 'The study above is a fictional business. These are client sites in Brazil, built by Vesta and running now.',
     more: { label: 'See all the work', href: '/work/#sites' },
   },
   items: [
@@ -3043,4 +3043,108 @@ export const film = {
     lead: homeFinale.body,
   },
   end: { line: 'Websites and Azure cloud, by one engineer.', cta: 'Talk on WhatsApp' },
+};
+
+/* ------------------------------------------------- the other pages' films */
+
+/** Cuts an existing title in two: what comes before, and the emphasis. */
+export function titled(text: string, emphasis: string): FilmTitle {
+  if (!text.endsWith(emphasis)) throw new Error(`titled: "${text}" does not end with "${emphasis}"`);
+  return { a: text.slice(0, -emphasis.length).trim(), b: emphasis };
+}
+
+/**
+ * Titles and the few lines that exist only in the films of the inner pages
+ * (src/components/film/, src/scripts/film/). Everything else on those pages
+ * comes from the sections above.
+ */
+export const pages = {
+  websites: {
+    hero: titled(hero.h1, 'the business.'),
+    problem: titled(problem.h2, 'fall short.'),
+    rebuild: { a: 'All three, solved', b: 'in one project.' } satisfies FilmTitle,
+    layers: { a: 'Inside', b: 'a Vesta website.' } satisfies FilmTitle,
+    stance: { a: 'Ads are rented.', b: 'A website is yours.' } satisfies FilmTitle,
+    visibility: titled(visibility.h2, 'what you do.'),
+    pricing: titled(pricing.h2, 'Three business days.'),
+    configure: titled(configure.h2, 'your website.'),
+    process: titled(process.h2, 'to launch.'),
+    contact: titled(finale.h2, 'Get a free analysis.'),
+    live: titled('Built by Vesta, live today.', 'live today.'),
+    more: 'See packages',
+    details: 'Compare the three',
+    end: 'Websites that match the business.',
+  },
+  azure: {
+    hero: titled(azurePage.h1, 'on Microsoft Azure.'),
+    cta: 'Free cost review',
+    more: 'See the six services',
+    problem: titled(cloudProblem.h2, 'unnoticed.'),
+    stance: { a: 'The cloud bills by the hour.', b: 'It needs an owner.' } satisfies FilmTitle,
+    pillars: titled(pillars.h2, 'Microsoft publishes.'),
+    catalog: titled(catalog.page.h2, 'one engineer.'),
+    review: { a: 'What the free review', b: 'hands you.' } satisfies FilmTitle,
+    costs: { a: 'What a review', b: 'usually finds.' } satisfies FilmTitle,
+    costsHead: ['Finding', 'Before', 'After'],
+    method: titled(method.h2, 'maintain.'),
+    stanceMore: { a: 'With your team', b: 'or without.' } satisfies FilmTitle,
+    contact: titled(cloudFinale.h2, 'Get a free cost review.'),
+    next: { label: 'See the engagements', href: '/engagements/' } satisfies Link,
+    end: 'Cloud operations on Microsoft Azure, by one engineer.',
+  },
+  engagements: {
+    hero: titled(engagementsPage.h1, 'One free review first.'),
+    more: 'See the three',
+    models: [
+      { a: 'Cost review,', b: 'free.' },
+      { a: 'Optimization project,', b: 'at a fixed price.' },
+      { a: 'Managed operations,', b: 'every month.' },
+    ] satisfies FilmTitle[],
+    includes: { a: 'What each one', b: 'includes.' } satisfies FilmTitle,
+    terms: { a: 'Terms', b: 'in writing.' } satisfies FilmTitle,
+    end: 'It starts with a free, read-only review.',
+  },
+  about: {
+    hero: titled(about.h1, 'accountable for the work.'),
+    more: 'Where the name comes from',
+    name: { a: 'The name comes', b: 'from an asteroid.' } satisfies FilmTitle,
+    nameLead: '4 Vesta is the brightest asteroid in the sky and the only one sometimes visible to the naked eye. Heinrich Olbers found it on 29 March 1807.',
+    size: 'Size',
+    orbit: { a: 'Around the Sun', b: 'every 3.63 years.' } satisfies FilmTitle,
+    orbitLead: 'It circles between Mars and Jupiter, at 2.36 AU from the Sun. One AU is the average distance from the Earth to the Sun.',
+    fire: { a: 'And from the goddess', b: 'of the hearth.' } satisfies FilmTitle,
+    bio: { a: 'The person who reads the bill', b: 'is the person who fixes it.' } satisfies FilmTitle,
+    works: { a: 'How Vesta', b: 'works.' } satisfies FilmTitle,
+    facts: { a: 'Company', b: 'facts.' } satisfies FilmTitle,
+    record: { a: 'Experience,', b: 'in the open.' } satisfies FilmTitle,
+    end: 'One engineer, accountable for the work.',
+  },
+  contact: {
+    hero: titled(contactPage.h1, 'who does the work.'),
+    cta: 'Open WhatsApp',
+    starts: { a: 'Start with', b: 'one line.' } satisfies FilmTitle,
+    helper: { a: 'Or put together', b: 'your message.' } satisfies FilmTitle,
+    details: { a: 'Hours', b: 'and details.' } satisfies FilmTitle,
+    end: 'The answer comes from the engineer who does the work.',
+  },
+  work: {
+    hero: titled(work.studies.title, 'five rebuilds.'),
+    more: 'See the first study',
+    clients: titled(work.h1, 'live today.'),
+    clientsLead: work.lead,
+    founding: { a: 'Founding clients:', b: 'three places.' } satisfies FilmTitle,
+    all: 'All five studies',
+    contact: titled(finale.h2, 'Get a free analysis.'),
+    end: 'Websites that match the business.',
+  },
+  study: {
+    emphasis: ['rebuilt.'],
+    before: { a: 'The old', b: 'template.' } satisfies FilmTitle,
+    after: { a: 'Rebuilt', b: 'by Vesta.' } satisfies FilmTitle,
+    layers: { a: 'The six', b: 'layers.' } satisfies FilmTitle,
+    brief: { a: 'The brief,', b: 'also fictional.' } satisfies FilmTitle,
+    pricing: { a: 'How it would', b: 'be priced.' } satisfies FilmTitle,
+    next: { a: 'The other', b: 'studies.' } satisfies FilmTitle,
+  },
+  notFound: { a: 'This page', b: 'was not found.' } satisfies FilmTitle,
 };

@@ -1,0 +1,112 @@
+---
+/**
+ * What every page shares: the scene, the top bar, the menu of small screens and
+ * the close, where the core of the rock lands as the star of the logo.
+ *
+ *   slot "film"   the chapters (<section class="vf-chapter">), see stage.ts
+ *   slot (none)   the running text, in the light (.vf-block sections)
+ *
+ * The markup is a plain page first: without JavaScript, WebGL2 or a GPU, or
+ * when the visitor asks for no motion, every section stacks and reads. The page
+ * that uses the shell loads its film in a <script> (src/scripts/film/).
+ *
+ * Conversion events keep working: every contact link is a real wa.me or
+ * mailto: link inside a section with an id (src/scripts/track.ts).
+ */
+import '../../styles/film.css';
+import type { Link } from '../../data/site';
+import { useI18n, neutralPath } from '../../i18n';
+import Logo from '../Logo.astro';
+import LangSwitch from '../LangSwitch.astro';
+import Lockup from './Lockup.astro';
+
+export interface Props {
+  /** Which film plays here; also a hook for the styles (.vf[data-film="…"]). */
+  film: string;
+  /** Message behind the WhatsApp buttons of the bar, the menu and the close. */
+  talk: string;
+  /** Label of the main button in the menu and the close. */
+  cta: string;
+  /** The line under the logo. */
+  line: string;
+  /** Pictures for the slabs: { s: phone, l: desktop } URLs. */
+  pictures?: { s: string; l: string }[];
+  /** Copy of the page drawn on the home's slab. */
+  page?: unknown;
+  /** Screens of scroll after the last chapter (data-tail), desktop and phone. */
+  tail?: [number, number];
+  /** The page the camera enters at the end is a light one. */
+  bright?: boolean;
+  /** One screen and nothing else (404). */
+  single?: boolean;
+}
+
+const { film, talk, cta, line, pictures, page, tail, bright = false, single = false } = Astro.props;
+const { t, href, info } = useI18n(Astro.url);
+const { film: c, wa, navUi, brand, contact, footer } = t;
+const say = wa(talk);
+const year = new Date().getFullYear();
+const here = neutralPath(Astro.url);
+const isHere = (l: Link) => here === l.href;
+const home = here === '/';
+---
+
+<div class:list={['vf', { 'is-single': single }]} data-film={film} data-bright={bright ? '' : undefined} data-page={page ? JSON.stringify(page) : undefined} data-pictures={pictures ? JSON.stringify(pictures) : undefined}>
+  <canvas class="vf-scene" aria-hidden="true"></canvas>
+
+  <header class="vf-top">
+    <a class="vf-brand" href={href('/')} data-go={home ? '0' : undefined} aria-label={navUi.homeAria}><Logo eager alt="" height={38} /></a>
+    <nav class="vf-menu" aria-label="Menu">
+      {c.menu.map((l) => <a href={href(l.href)} aria-current={isHere(l) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <LangSwitch class="vf-lang" />
+    <a class="vf-btn" href={say} target="_blank" rel="noopener" data-wa-intent="topo">WhatsApp</a>
+    <button type="button" class="vf-btn vf-open" data-menu-open aria-haspopup="dialog">{navUi.menu}</button>
+  </header>
+
+  <div class="vf-film" data-tail={tail?.[0]} data-tail-m={tail?.[1]}>
+    <slot name="film" />
+  </div>
+
+  {
+    !single && (
+      <div class="vf-sheet is-light">
+        <slot />
+      </div>
+    )
+  }
+
+  <div class="vf-last">
+    <section class="vf-finale" id="final">
+      {
+        !single && (
+          <div class="vf-end">
+            <Lockup />
+            <div class="vf-end-row">
+              <p>{line}</p>
+              <a class="vf-btn is-violet" href={say} target="_blank" rel="noopener">{cta}</a>
+            </div>
+          </div>
+        )
+      }
+      <footer class="vf-foot">
+        <span>© {year} {brand.legalName}</span>
+        {footer.columns.studio.links.map((l) => <a href={href(l.href)}>{l.label}</a>)}
+        <a href={contact.linkedin.url} target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="vf-calm" data-motion data-calm={c.calm} data-moving={c.moving} hidden>{c.calm}</button>
+      </footer>
+    </section>
+  </div>
+
+  {!single && <div class="vf-bar" aria-hidden="true"><i></i></div>}
+  {!single && <p class="vf-hint" aria-hidden="true">{c.hint}</p>}
+
+  <dialog class="vf-dialog" data-menu aria-label={navUi.menu} lang={info.lang}>
+    <div class="vf-dialog-top"><Logo alt="" height={38} /><button type="button" class="vf-btn" data-menu-close>{navUi.close}</button></div>
+    <nav>
+      {c.menu.map((l) => <a href={href(l.href)} aria-current={isHere(l) ? 'page' : undefined}>{l.label}</a>)}
+      <a href={href('/contact/')}>{footer.columns.contact.title}</a>
+    </nav>
+    <div class="vf-dialog-end"><a class="vf-btn is-violet" href={say} target="_blank" rel="noopener" data-wa-intent="menu">{cta}</a><LangSwitch /></div>
+  </dialog>
+</div>

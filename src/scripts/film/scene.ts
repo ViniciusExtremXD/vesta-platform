@@ -1,5 +1,5 @@
 /* =========================================================================
-   Vesta — the home film's scene. Raw WebGL2, no libraries.
+   Vesta — the scene of the films. Raw WebGL2, no libraries.
 
    One protagonist: 4 Vesta, a rock with a fire inside. The rock is a cube-sphere
    mesh displaced by the same relief the site already bakes (asteroid.ts). The
@@ -7,11 +7,15 @@
    into a web page. The rock can also open in two, showing the lit core, and
    the core ends as the star of the logo.
 
+   Screens are thin boxes with a picture on the face: the concept studies and
+   the six layers of a site.
+
    Everything is a mesh, so the GPU only paints the pixels of the object. The
-   scene knows nothing of the story: film.ts moves the pieces.
+   scene knows nothing of the story: each page's film (home.ts, sites.ts…)
+   moves the pieces.
    ========================================================================= */
 
-import { COMMON, FS_BAKE, FS_NORMAL, feedBake } from '../asteroid';
+import { COMMON, FS_BAKE, FS_NORMAL, feedBake } from './relief';
 
 export type V3 = [number, number, number];
 /** 3×3, columns = the body's axes in the world. */
@@ -35,6 +39,30 @@ export interface Rock {
   night?: number;
   /** small pieces use the coarse mesh */
   small?: boolean;
+  /** which picture the slab shows (setTexture), in its own colours */
+  tex?: number;
+  /** half size of the slab */
+  ext?: V3;
+  /** a band of light at this height (× radius), and its strength */
+  scan?: [number, number];
+}
+/** A screen: a thin box with a picture on its face. */
+export interface Pane {
+  c: V3;
+  m: Mat;
+  /** half width, half height, half depth */
+  ext: V3;
+  tex: number;
+  /** second picture, uncovered from the left as wipe goes 0 → 1 */
+  to?: number;
+  wipe?: number;
+  /** brightness of the picture */
+  lit?: number;
+  /** 0 = a solid screen … 1 = a sheet of glass with the picture on it */
+  glass?: number;
+  alpha?: number;
+  /** 0 … 1: light on the edges */
+  edge?: number;
 }
 export interface Ring {
   c: V3;
@@ -69,6 +97,7 @@ export interface Frame {
   sun: number;
   rocks: Rock[];
   rings: Ring[];
+  panes?: Pane[];
   core?: Core;
   env: [number, number];
 }
@@ -191,7 +220,9 @@ in float vK;
 uniform samplerCube uH, uN, uK;
 uniform sampler2D uTex;
 uniform mat3 uM;
-uniform vec3 uExt, uKey, uRim, uCut;
+uniform vec3 uExt, uKey, uRim, uCut, uC;
+uniform vec2 uScan;
+uniform float uTrue, uS;
 uniform float uCz, uPage, uHeat, uSide, uSun, uAmb, uCoreLit, uT;
 uniform int uShadow;
 out vec4 o;
@@ -209,7 +240,8 @@ void main() {
   vec3 nb = normalize(texture(uN, u).xyz * 2.0 - 1.0);
   vec3 n = uM * nb;
   bool inside = uSide != 0.0 && !gl_FrontFacing;
-  vec3 col;
+  vec3 col, flat_ = vec3(0.0);
+  float own = 0.0; // how much of the pixel is the picture in its own colours
 
   if (inside) {
     // the hollow, lit by the core
@@ -270,14 +302,79 @@ void main() {
         float grid = smoothstep(0.485, 0.5, max(gr.x, gr.y)) * 0.05;
         s += vec3(0.5, 0.35, 1.0) * grid * edge * (1.0 - lit);
         s = mix(s, page * 0.92 + s * 0.22, lit * edge);
+        own = lit * edge * uTrue;
+        flat_ = pow(page, vec3(1.0 / 2.2)) + film(s * 0.10) * 0.12;
         s += vec3(0.75, 0.55, 1.0) * exp(-abs(y) * 60.0) * edge * 1.6 * step(0.001, uPage) * step(uPage, 0.999);
       }
       float join = smoothstep(0.25, 0.75, vK);
       col = mix(col, s, join);
       col += vec3(0.50, 0.22, 1.0) * exp(-pow((vK - 0.5) * 7.0, 2.0)) * 0.42; // the cutting edge
+      own *= join;
+    }
+    if (uScan.y > 0.0) {
+      float y = (vW.y - uC.y) / uS - uScan.x;
+      col += vec3(0.80, 0.62, 1.0) * exp(-abs(y) * 34.0) * uScan.y * 1.5 + vec3(0.36, 0.18, 1.0) * exp(-abs(y) * 7.0) * uScan.y * 0.34;
     }
   }
-  o = vec4(film(col), 1.0);
+  o = vec4(mix(film(col), flat_, own), 1.0);
+}`;
+
+/* a = a point on the surface of the unit cube */
+const VS_PANE = /* glsl */ `#version 300 es
+precision highp float;
+layout(location = 0) in vec3 a;
+uniform vec3 uC, uExt;
+uniform mat3 uM;
+${PROJECT}
+out vec3 vA, vW;
+void main() {
+  vA = a;
+  vW = uC + uM * (a * uExt);
+  gl_Position = project(vW);
+}`;
+const FS_PANE = /* glsl */ `#version 300 es
+precision highp float;
+in vec3 vA, vW;
+uniform sampler2D uTex, uTo;
+uniform mat3 uM;
+uniform vec3 uExt;
+uniform float uCz, uWipe, uLit, uGlass, uAlpha, uEdge, uDay;
+out vec4 o;
+${STUDIO}
+void main() {
+  vec3 rd = normalize(vW - vec3(0.0, 0.0, uCz)), V = -rd, A = abs(vA);
+  bool face = A.z > 0.999;
+  vec3 n = uM * (face ? vec3(0.0, 0.0, sign(vA.z)) : A.x > 0.999 ? vec3(sign(vA.x), 0.0, 0.0) : vec3(0.0, sign(vA.y), 0.0));
+  float fr = pow(1.0 - max(dot(n, V), 0.0), 5.0);
+  vec3 shine = film(studio(reflect(rd, n)) * (0.06 + 0.9 * fr));
+  vec2 m = (1.0 - A.xy) * uExt.xy;
+  float rim = 1.0 - smoothstep(0.004, 0.012, min(m.x, m.y));
+  if (!face) {
+    vec3 c = mix(vec3(0.14, 0.11, 0.22), vec3(0.62, 0.50, 0.95), uEdge) + shine * 0.5 * uLit;
+    float a = uAlpha * mix(1.0, 0.75, uGlass);
+    o = vec4(c * a, a);
+    return;
+  }
+  // from behind, the same picture, dimmer and the right way round
+  vec2 uv = vec2(vA.x * sign(vA.z) * 0.5 + 0.5, 0.5 - vA.y * 0.5);
+  vec4 t = texture(uTex, uv);
+  if (uWipe > 0.0) {
+    float x = uWipe * 1.08 - 0.04, w = fwidth(uv.x);
+    t = mix(t, texture(uTo, uv), smoothstep(x + w, x - w, uv.x));
+    float d = abs(uv.x - x), on = smoothstep(0.0, 0.05, uWipe) * smoothstep(1.0, 0.95, uWipe);
+    t.rgb += (vec3(0.95, 0.88, 1.0) * exp(-d * 260.0) + vec3(0.45, 0.25, 1.0) * exp(-d * 26.0) * 0.55) * on;
+  }
+  vec3 c = t.rgb * uLit * (vA.z < 0.0 ? 0.3 : 1.0);
+  // glass: a faint sheet with the drawing on it
+  vec3 sheet = mix(vec3(0.16, 0.12, 0.30), vec3(0.78, 0.74, 0.90), uDay) * 0.30;
+  float ga = t.a + (1.0 - t.a) * 0.30;
+  vec3 gc = c + sheet * (1.0 - t.a);
+  float a = mix(1.0, ga, uGlass);
+  c = mix(c, gc, uGlass);
+  c += shine * mix(0.30, 0.16, uGlass);
+  c = mix(c, mix(vec3(0.42, 0.36, 0.62), vec3(0.86, 0.76, 1.0), uEdge), rim * mix(0.25, 0.9, max(uGlass, uEdge)));
+  a = max(a, rim * 0.9 * max(uGlass, 0.0));
+  o = vec4(c * uAlpha, a * uAlpha);
 }`;
 
 const VS_RING = /* glsl */ `#version 300 es
@@ -434,7 +531,8 @@ export interface Scene {
   canvas: HTMLCanvasElement;
   ready: boolean;
   resize(w: number, h: number, scale: number): void;
-  setPage(src: HTMLCanvasElement): void;
+  /** picture i for slabs and screens; image data comes premultiplied */
+  setTexture(i: number, src: HTMLCanvasElement | ImageBitmap): void;
   draw(f: Frame): void;
   onLost(cb: () => void): void;
 }
@@ -464,6 +562,7 @@ export function createScene(canvas: HTMLCanvasElement, low: boolean, force: bool
   const SRC = {
     sky: [VS_FULL, FS_SKY],
     rock: [VS_ROCK, FS_ROCK],
+    pane: [VS_PANE, FS_PANE],
     ring: [VS_RING, FS_RING],
     core: [VS_CORE, FS_CORE],
     glow: [VS_GLOW, FS_GLOW],
@@ -491,9 +590,12 @@ export function createScene(canvas: HTMLCanvasElement, low: boolean, force: bool
   const texN = cube(N, true, true);
   const texK = cube(256, true, true);
   const raw = cube(N, false, false);
-  const page = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, page);
+  const pictures: WebGLTexture[] = [];
+  /** the light of the page until the picture arrives */
+  const blank = gl.createTexture()!;
+  gl.bindTexture(gl.TEXTURE_2D, blank);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([240, 237, 246, 255]));
+  const picture = (unit: number, i: number) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, pictures[i] || blank); };
   const fbo = gl.createFramebuffer();
   const none = gl.createVertexArray();
 
@@ -510,7 +612,7 @@ export function createScene(canvas: HTMLCanvasElement, low: boolean, force: bool
     return { vao, n: idx.length };
   };
   type Mesh = ReturnType<typeof mesh>;
-  let big: Mesh, small: Mesh, ring: Mesh, ball: Mesh;
+  let big: Mesh, small: Mesh, box: Mesh, ring: Mesh, ball: Mesh;
 
   let dpr = 1;
   let dead = false;
@@ -526,9 +628,13 @@ export function createScene(canvas: HTMLCanvasElement, low: boolean, force: bool
       canvas.width = Math.max(1, Math.round(w * s));
       canvas.height = Math.max(1, Math.round(h * s));
     },
-    setPage(src) {
-      gl.bindTexture(gl.TEXTURE_2D, page);
+    setTexture(i, src) {
+      if (dead) return;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, (pictures[i] ||= gl.createTexture()!));
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       const an = gl.getExtension('EXT_texture_filter_anisotropic');
@@ -562,6 +668,7 @@ export function createScene(canvas: HTMLCanvasElement, low: boolean, force: bool
     else if (step === -2) big = mesh(cubeMesh(low ? 72 : 128));
     else if (step === -1) {
       small = mesh(cubeMesh(low ? 10 : 16));
+      box = mesh(cubeMesh(1));
       ring = mesh(ringMesh(low ? 120 : 200));
       ball = mesh(ballMesh());
     } else if (step === 0) {
@@ -613,7 +720,7 @@ export function createScene(canvas: HTMLCanvasElement, low: boolean, force: bool
     gl!.disable(gl!.DEPTH_TEST);
     gl!.disable(gl!.BLEND);
 
-    const { sky, rock, ring: rg, core, glow } = P;
+    const { sky, rock, pane, ring: rg, core, glow } = P;
     view(sky, f);
     gl!.uniform1f(sky.u('uDpr'), dpr);
     gl!.uniform1f(sky.u('uDay'), f.day);
@@ -626,14 +733,11 @@ export function createScene(canvas: HTMLCanvasElement, low: boolean, force: bool
     if (f.rocks.length) {
       view(rock, f);
       [texH, texN, texK].forEach((t, i) => { gl!.activeTexture(gl!.TEXTURE0 + i); gl!.bindTexture(gl!.TEXTURE_CUBE_MAP, t); });
-      gl!.activeTexture(gl!.TEXTURE3);
-      gl!.bindTexture(gl!.TEXTURE_2D, page);
       gl!.uniform1i(rock.u('uH'), 0);
       gl!.uniform1i(rock.u('uN'), 1);
       gl!.uniform1i(rock.u('uK'), 2);
       gl!.uniform1i(rock.u('uTex'), 3);
       gl!.uniform2f(rock.u('uEnv'), f.env[0], f.env[1]);
-      gl!.uniform3fv(rock.u('uExt'), EXT);
       gl!.uniform3fv(rock.u('uKey'), f.key);
       gl!.uniform3fv(rock.u('uRim'), f.rim);
       gl!.uniform1f(rock.u('uSun'), f.sun);
@@ -644,6 +748,10 @@ export function createScene(canvas: HTMLCanvasElement, low: boolean, force: bool
         gl!.bindVertexArray(M.vao);
         gl!.uniform1i(rock.u('uShadow'), low || r.small ? 0 : 1);
         gl!.uniform1f(rock.u('uLod'), r.small ? 4 : low ? 2 : 1.5);
+        picture(3, r.tex || 0);
+        gl!.uniform1f(rock.u('uTrue'), r.tex === undefined ? 0 : 1);
+        gl!.uniform3fv(rock.u('uExt'), r.ext || EXT);
+        gl!.uniform2fv(rock.u('uScan'), r.scan || [0, 0]);
         gl!.uniform1f(rock.u('uS'), r.s);
         gl!.uniform1f(rock.u('uCarve'), r.carve || 0);
         gl!.uniform1f(rock.u('uPage'), r.page || 0);
@@ -676,6 +784,29 @@ export function createScene(canvas: HTMLCanvasElement, low: boolean, force: bool
 
     gl!.enable(gl!.BLEND);
     gl!.blendFunc(gl!.ONE, gl!.ONE_MINUS_SRC_ALPHA);
+    if (f.panes?.length) {
+      view(pane, f);
+      gl!.bindVertexArray(box.vao);
+      gl!.enable(gl!.CULL_FACE);
+      gl!.uniform1i(pane.u('uTex'), 3);
+      gl!.uniform1i(pane.u('uTo'), 4);
+      gl!.uniform2f(pane.u('uEnv'), f.env[0], f.env[1]);
+      gl!.uniform1f(pane.u('uDay'), f.day);
+      for (const q of f.panes) { // glass comes sorted by the film, back to front
+        picture(3, q.tex);
+        picture(4, q.to ?? q.tex);
+        gl!.uniform3fv(pane.u('uC'), q.c);
+        gl!.uniformMatrix3fv(pane.u('uM'), false, q.m);
+        gl!.uniform3fv(pane.u('uExt'), q.ext);
+        gl!.uniform1f(pane.u('uWipe'), q.wipe || 0);
+        gl!.uniform1f(pane.u('uLit'), q.lit ?? 1);
+        gl!.uniform1f(pane.u('uGlass'), q.glass || 0);
+        gl!.uniform1f(pane.u('uAlpha'), q.alpha ?? 1);
+        gl!.uniform1f(pane.u('uEdge'), q.edge || 0);
+        gl!.drawElements(gl!.TRIANGLES, box.n, gl!.UNSIGNED_INT, 0);
+      }
+      gl!.disable(gl!.CULL_FACE);
+    }
     if (f.rings.length) {
       view(rg, f);
       gl!.bindVertexArray(ring.vao);

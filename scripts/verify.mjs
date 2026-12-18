@@ -51,9 +51,9 @@ const US_TERMS = /US\$|\bUSD\b|\bStripe\b|\bWise\b|W-8BEN/g;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const SHOTS = path.join(ROOT, '.verify');
-
 const args = process.argv.slice(2);
+/** --out=nome: outra pasta, para rodar partes ao mesmo tempo */
+const SHOTS = path.join(ROOT, (args.find((a) => a.startsWith('--out=')) || '--out=.verify').split('=')[1]);
 const KEEP = args.includes('--keep');
 const ROUTES_ARG = (args.find((a) => a.startsWith('--routes=')) || '').split('=')[1];
 
@@ -83,8 +83,10 @@ function findChrome() {
 async function shortProfileDir() {
   for (const base of ['C:\\cmv', path.join(os.tmpdir(), 'cmv')]) {
     try {
-      await mkdir(base, { recursive: true });
-      return base;
+      // cada parte (--out) com o seu perfil: dois Chromes não dividem o mesmo
+      const dir = SHOTS === path.join(ROOT, '.verify') ? base : `${base}-${path.basename(SHOTS)}`;
+      await mkdir(dir, { recursive: true });
+      return dir;
     } catch {
       /* tenta o próximo */
     }
@@ -285,7 +287,7 @@ const IN_PAGE = {
       'data-scene',
       'data-asteroid',
       'data-dive',
-      'data-film', // a home é um filme conduzido pela rolagem (src/scripts/film/)
+      'data-film', // cada página é um filme conduzido pela rolagem (src/scripts/film/)
     ];
 
     const covered = (el) => {
@@ -867,7 +869,7 @@ O navegador carregou "${served}" em ${route} — nao e este site. Abortando.`);
       // do documento pegava o grafismo de fundo do hero, que não é
       // representativo do que o visitante lê.
       entry.curves = [];
-      // A home é um filme (src/scripts/film/): não tem revelações para medir.
+      // As páginas são filmes (src/scripts/film/): não têm revelações para medir.
       for (const sel of []) {
         entry.curves.push(await measureEntryCurve(page, sel));
       }
@@ -901,7 +903,7 @@ for (const w of [320, 360]) {
 /* ------------------------------------------------------------- sem JavaScript */
 
 console.log('\n--- com JavaScript desligado ---');
-for (const [vp, home] of VIEWPORTS.flatMap((v) => HOMES.map((h) => [v, h]))) {
+for (const [vp, home] of VIEWPORTS.flatMap((v) => routes.map((h) => [v, h]))) {
   const page = await browser.newPage();
   await page.setJavaScriptEnabled(false);
   await page.setViewport({ width: vp.width, height: vp.height, deviceScaleFactor: 1 });
@@ -913,7 +915,7 @@ for (const [vp, home] of VIEWPORTS.flatMap((v) => HOMES.map((h) => [v, h]))) {
   const ok = invisible.length === 0 && overflow.docOverflowPx <= 1;
   if (!ok) failures++;
   console.log(
-    `${ok ? 'OK' : 'X'}  ${vp.name.padEnd(7)} ${home.padEnd(5)} sem JS: invisiveis:${invisible.length} overflow:${overflow.docOverflowPx}px`
+    `${ok ? 'OK' : 'X'}  ${vp.name.padEnd(7)} ${home.padEnd(28)} sem JS: invisiveis:${invisible.length} overflow:${overflow.docOverflowPx}px`
   );
   await page.screenshot({ path: path.join(SHOTS, `nojs-${vp.name}${home.replace(/\//g, '_')}.png`) });
   report.push({ route: home, viewport: `${vp.name}-nojs`, invisible, overflow, consoleErrors: [], stuck: [], coverage: null });

@@ -1,37 +1,113 @@
 ---
+/**
+ * /azure/ — cloud operations. The film (src/scripts/film/azure.ts): loose
+ * pieces and a bill that burns, 24 hours, then five orbits in order. Then, in
+ * the light: the six services (one anchor each: #aks, #cost, #cleanup,
+ * #sustaining, #pipelines, #support), the free review, the method and contact.
+ */
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/work/PageHead.astro';
-import Problem from '../components/home/Problem.astro';
-import Services from '../components/home/Services.astro';
-import Finale from '../components/home/Finale.astro';
-import Pillars from '../components/cloud/Pillars.astro';
-import Method from '../components/cloud/Method.astro';
-import Doors from '../components/cloud/Doors.astro';
-import Catalog from '../components/cloud/Catalog.astro';
-import CostPlate from '../components/cloud/CostPlate.astro';
-import type { Door } from '../data/site';
+import Shell from '../components/film/Shell.astro';
+import Still from '../components/film/Still.astro';
+import Contact from '../components/film/Contact.astro';
+import { still } from '../lib/plates';
 import { useI18n } from '../i18n';
 
-const { t } = useI18n(Astro.url);
-const { azurePage, cloudProblem, cloudServices, cloudFinale, doors, primaryCta } = t;
-
-/* /azure/ — the cloud front in full: the illustrated cost review beside
-   the head, why (problem), the stance, the six services (#catalog, one
-   anchor each: #aks, #cost, #cleanup, #sustaining, #pipelines, #support),
-   what the free review reads (pillars), how (method). One door at the end
-   leads on to /engagements/. */
-const next: Door[] = doors.items.filter((d) => d.href === azurePage.next.href);
+const { t, href } = useI18n(Astro.url);
+const { azurePage, catalog, cloudFinale, cloudProblem, cloudServices, costPlate, method, pages, pillars, primaryCta, wa } = t;
+const P = pages.azure;
 ---
 
-<Base title={azurePage.seo.title} description={azurePage.seo.description} canonical="/azure/" cta={primaryCta} expect="page-head">
-  <PageHead label={azurePage.label} h1={azurePage.h1} lead={azurePage.lead}>
-    <CostPlate />
-  </PageHead>
-  <Problem data={cloudProblem} />
-  <Services data={cloudServices} stations={false} />
-  <Catalog variant="full" />
-  <Pillars />
-  <Method />
-  <Doors id="next" items={next} head={false} surface="s-void" />
-  <Finale data={cloudFinale} />
+<Base title={azurePage.seo.title} description={azurePage.seo.description} canonical="/azure/" cover="azure">
+  <Shell film="azure" talk={primaryCta.text} cta={P.cta} line={P.end} tail={[0.95, 0.7]}>
+    <Fragment slot="film">
+      <section class="vf-chapter is-left" id="hero" data-len="1" data-len-m="0.8">
+        <h1>{P.hero.a} <em>{P.hero.b}</em></h1>
+        <p class="vf-lead">{azurePage.lead}</p>
+        <p class="vf-actions">
+          <a class="vf-btn is-violet" href={wa(primaryCta.text)} target="_blank" rel="noopener" data-wa-intent="hero">{P.cta}</a>
+          <a class="vf-link" href="#catalog">{P.more}</a>
+        </p>
+        <Still src={still('azure')} poster />
+      </section>
+
+      <section class="vf-chapter is-left" id="problem" data-len="1.9" data-len-m="1.8">
+        <h2 class="is-small">{P.problem.a} <em>{P.problem.b}</em></h2>
+        <ol class="vf-list" data-steps data-one>
+          {cloudProblem.rows.map((r) => <li><h3>{r.title}</h3><p>{r.body}</p></li>)}
+        </ol>
+        <Still src={still('azure-problema')} />
+      </section>
+
+      <section class="vf-chapter is-left" id="services" data-tight data-len="1.7" data-len-m="1.3">
+        <h2>{P.stance.a} <em>{P.stance.b}</em></h2>
+        <p class="vf-lead">{cloudServices.lead}</p>
+        <Still src={still('azure-horas')} />
+      </section>
+
+      <section class="vf-chapter is-left" id="review" data-len="2.1" data-len-m="2.2">
+        <h2 class="is-small">{P.pillars.a} <em>{P.pillars.b}</em></h2>
+        <ol class="vf-list is-tight" data-steps data-one data-now>
+          {pillars.items.map((p) => <li><h3>{p.name}</h3><p>{p.checks.join(' · ')}</p></li>)}
+        </ol>
+        <Still src={still('azure-orbitas')} />
+      </section>
+    </Fragment>
+
+    <section class="vf-block" id="catalog">
+      <h2 class="is-small">{P.catalog.a} <em>{P.catalog.b}</em></h2>
+      <ul class="vf-cols is-wide">
+        {catalog.items.map((it) => <li id={it.id}><h3>{it.title}</h3><p><b>{it.short}</b></p><p>{it.body}</p></li>)}
+      </ul>
+    </section>
+
+    <section class="vf-block is-split" id="entrega">
+      <div>
+        <h2 class="is-small">{P.review.a} <em>{P.review.b}</em></h2>
+        <p class="vf-lead">{pillars.lead}</p>
+        <p class="vf-more"><a class="vf-link" href={href(P.next.href)}>{P.next.label}</a></p>
+      </div>
+      <div>
+        <ul class="vf-ticks is-large">{pillars.output.items.map((x) => <li>{x}</li>)}</ul>
+        <p class="vf-small vf-foot-note">{pillars.source.text} <a href={pillars.source.url} target="_blank" rel="noopener">{pillars.source.citation}</a></p>
+      </div>
+    </section>
+
+    <section class="vf-block is-split" id="costs">
+      <div>
+        <h2 class="is-small">{P.costs.a} <em>{P.costs.b}</em></h2>
+        <p class="vf-small vf-more">{costPlate.caption}</p>
+      </div>
+      <div class="vf-scroll">
+        <table class="vf-table is-finds">
+          <thead><tr>{P.costsHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{costPlate.findings.map((f) => <tr><th scope="row">{f.name}</th><td>{f.before}</td><td>{f.after}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="vf-block" id="method">
+      <div class="vf-head">
+        <h2 class="is-small">{P.method.a} <em>{P.method.b}</em></h2>
+        <p class="vf-lead">{method.sub}</p>
+      </div>
+      <ol class="vf-cols is-steps">
+        {method.steps.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}
+      </ol>
+      <p class="vf-small vf-foot-note">{method.note}</p>
+    </section>
+
+    <section class="vf-block is-split" id="team">
+      <h2 class="is-small">{P.stanceMore.a} <em>{P.stanceMore.b}</em></h2>
+      <div class="vf-prose">
+        <p>{cloudServices.bodyB}</p>
+        <p class="vf-nots"><b>{cloudServices.notOurWork.label}:</b> {cloudServices.notOurWork.items.map((x, i) => `${i ? ', ' : ''}${x.charAt(0).toLowerCase()}${x.slice(1)}`).join('')}. {cloudServices.notOurWork.follow}</p>
+      </div>
+    </section>
+
+    <Contact title={P.contact} lead={cloudFinale.body} label={cloudFinale.intentsLabel} needs={cloudFinale.intents} />
+  </Shell>
 </Base>
+
+<script>
+  import '../scripts/film/azure';
+</script>
