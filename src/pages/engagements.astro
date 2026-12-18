@@ -1,16 +1,21 @@
 ---
+/**
+ * /engagements/ — how to start. The film (src/scripts/film/engagements.ts)
+ * shows the three ways to work on the same rock: read it, open and clean it,
+ * keep it in orbit. Then, in the light: what each one includes, the terms, the
+ * questions people ask before granting access, and contact.
+ */
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/work/PageHead.astro';
-import Engagements from '../components/cloud/Engagements.astro';
-import Faq from '../components/home/Faq.astro';
-import Finale from '../components/home/Finale.astro';
+import Shell from '../components/film/Shell.astro';
+import Still from '../components/film/Still.astro';
+import Faq from '../components/film/Faq.astro';
+import Contact from '../components/film/Contact.astro';
+import { still } from '../lib/plates';
 import { useI18n } from '../i18n';
 
 const { locale, t, ui } = useI18n(Astro.url);
-const { brand, engagementsPage, engagements, cloudFaq, cloudFaqSection, cloudFinale, confirmedOnly, primaryCta } = t;
-
-/* /engagements/ — how to start: the three engagements and the questions
-   people ask before granting access. */
+const { brand, engagementsPage, engagements, cloudFaq, cloudFinale, confirmedOnly, film, pages, primaryCta, wa } = t;
+const P = pages.engagements;
 
 /* FAQPage from the same rendered, confirmed answers. */
 const faqLd = {
@@ -45,9 +50,59 @@ const servicesLd = {
 };
 ---
 
-<Base title={engagementsPage.seo.title} description={engagementsPage.seo.description} canonical="/engagements/" jsonLd={[faqLd, servicesLd]} cta={primaryCta} expect="page-head">
-  <PageHead label={engagementsPage.label} h1={engagementsPage.h1} lead={engagementsPage.lead} layout="split" />
-  <Engagements bare />
-  <Faq section={cloudFaqSection} faq={cloudFaq} />
-  <Finale data={cloudFinale} />
+<Base title={engagementsPage.seo.title} description={engagementsPage.seo.description} canonical="/engagements/" cover="engagements" jsonLd={[faqLd, servicesLd]}>
+  <Shell film="engagements" talk={primaryCta.text} cta={pages.azure.cta} line={P.end}>
+    <Fragment slot="film">
+      <section class="vf-chapter is-left" id="hero" data-len="1" data-len-m="0.8">
+        <h1>{P.hero.a} <em>{P.hero.b}</em></h1>
+        <p class="vf-lead">{engagementsPage.lead}</p>
+        <p class="vf-actions">
+          <a class="vf-btn is-violet" href={wa(primaryCta.text)} target="_blank" rel="noopener" data-wa-intent="hero">{pages.azure.cta}</a>
+          <a class="vf-link" href="#review">{P.more}</a>
+        </p>
+        <Still src={still('engagements')} poster />
+      </section>
+
+      {
+        engagements.models.map((m, i) => (
+          <section class="vf-chapter is-left" id={m.id} data-len="1.5" data-len-m="1.15" data-stay={i === 2 ? '' : undefined}>
+            <h2>{P.models[i].a} <em>{P.models[i].b}</em></h2>
+            <p class="vf-lead">{m.tagline}</p>
+            <p class="vf-soft vf-fit"><b>{engagements.labels.bestFor}:</b> {m.bestFor.charAt(0).toLowerCase() + m.bestFor.slice(1)}</p>
+            <p class="vf-more"><a class="vf-link" href={wa(m.waText)} target="_blank" rel="noopener" data-wa-intent={`engagement-${m.id}`}>{m.cta}</a></p>
+            <Still src={still(`engagements-${m.id}`)} />
+          </section>
+        ))
+      }
+    </Fragment>
+
+    <section class="vf-block" id="includes">
+      <h2 class="is-small">{P.includes.a} <em>{P.includes.b}</em></h2>
+      <div class="vf-packs">
+        {
+          engagements.models.map((m) => (
+            <article class:list={['vf-pack', { 'is-main': m.id === 'review' }]}>
+              <p class="vf-tag">{m.recommended?.confirmed ? m.recommended.text : ' '}</p>
+              <h3>{m.name}</h3>
+              <p class="vf-price is-text">{m.price}</p>
+              <ul class="vf-ticks">{confirmedOnly(m.includes).map((x) => <li>{x.text}</li>)}</ul>
+              <p class="vf-actions"><a class={m.id === 'review' ? 'vf-btn is-violet' : 'vf-btn is-tall'} href={wa(m.waText)} target="_blank" rel="noopener" data-wa-intent={`engagement-${m.id}`}>{m.cta}</a></p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="vf-block is-split" id="terms">
+      <h2 class="is-small">{P.terms.a} <em>{P.terms.b}</em></h2>
+      <dl class="vf-cells">{engagements.terms.map((c) => <div><dt>{c.value}</dt><dd>{c.caption}</dd></div>)}</dl>
+    </section>
+
+    <Faq title={film.faq.title} items={confirmedOnly(cloudFaq)} />
+    <Contact title={pages.azure.contact} lead={cloudFinale.body} label={cloudFinale.intentsLabel} needs={cloudFinale.intents} />
+  </Shell>
 </Base>
+
+<script>
+  import '../scripts/film/engagements';
+</script>

@@ -1,9 +1,9 @@
 ---
 /* /en/work/ in English: the same page as /work/, with the copy picked from the URL
-   (src/i18n). The live client sites (English only) go in under the page head, through the
-   page's slot, so the Portuguese page is not touched. */
+   (src/i18n). The live client sites (English only) open the running text, through the page's
+   slot, so the Portuguese page is not touched. */
 import Page from '../../work/index.astro';
-import LiveSites from '../../../components/work/LiveSites.astro';
+import LiveSites from '../../../components/film/LiveSites.astro';
 ---
 
-<Page><LiveSites slot="after-head" /></Page>
+<Page><LiveSites slot="live" /></Page>

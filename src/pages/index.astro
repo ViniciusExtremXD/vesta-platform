@@ -1,17 +1,12 @@
 ---
-import { Font } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import CookieNotice from '../components/CookieNotice.astro';
 import Film from '../components/film/Film.astro';
 import { useI18n } from '../i18n';
 
-/* The home page is a film (src/components/film/Film.astro): it brings its own
-   top bar and close, so Base renders it bare. The cookie notice stays. */
+/* The home page is a film: src/components/film/Film.astro. */
 const { t } = useI18n(Astro.url);
 ---
 
-<Base title={t.brand.seo.title} description={t.brand.seo.description} canonical="/" bodyClass="vf-page" bare>
-  <Font slot="head" cssVariable="--font-serif" preload />
+<Base title={t.brand.seo.title} description={t.brand.seo.description} canonical="/">
   <Film />
-  {t.tracking.gtmId && <CookieNotice />}
 </Base>

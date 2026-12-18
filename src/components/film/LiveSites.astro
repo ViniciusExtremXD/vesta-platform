@@ -1,0 +1,35 @@
+---
+/**
+ * Sites built by Vesta, live today (`liveSites` in src/data/site.ts). Only the
+ * English pages have them (Portuguese: null). Every link opens in a new tab and
+ * says so to screen readers.
+ */
+import { useI18n } from '../../i18n';
+
+export interface Props {
+  /** /websites/: the short version, with a link to the full list on /work/. */
+  teaser?: boolean;
+}
+const { teaser = false } = Astro.props;
+const { t, href } = useI18n(Astro.url);
+const s = t.liveSites;
+const title = teaser ? t.pages.websites.live : t.pages.work.clients;
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+---
+
+{
+  s && (
+    <section class="vf-block is-split" id={teaser ? 'live' : s.id}>
+      <div>
+        <h2 class="is-small">{title.a} <em>{title.b}</em></h2>
+        <p class="vf-lead">{teaser ? s.teaser.lead : s.lead}</p>
+        {teaser && <p class="vf-more"><a class="vf-link" href={href(s.teaser.more.href)}>{s.teaser.more.label}</a></p>}
+      </div>
+      <ul class="vf-rows">
+        {s.items.map((it) => (
+          <li><a href={it.url} target="_blank" rel="noopener"><b>{it.name}</b><span>{it.sector}, {it.place}</span><i>{host(it.url)}<span class="visually-hidden"> {s.newTab}</span></i></a></li>
+        ))}
+      </ul>
+    </section>
+  )
+}

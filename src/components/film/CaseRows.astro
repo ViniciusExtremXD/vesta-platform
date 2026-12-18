@@ -1,0 +1,24 @@
+---
+/** Confirmed client cases as rows (/work/, /industries/[slug]/). The first
+ *  number prints with its tool and date, never without them. */
+import type { CollectionEntry } from 'astro:content';
+import { casesCopy, verticalLabel } from '../work/verticals';
+import { useI18n } from '../../i18n';
+
+export interface Props { cases: CollectionEntry<'cases'>[] }
+const { cases } = Astro.props;
+const { locale, href, date } = useI18n(Astro.url);
+---
+
+<section class="vf-block" id="cases">
+  <h2 class="is-small">{casesCopy(locale).listTitle}</h2>
+  <ul class="vf-rows">
+    {cases.map(({ id, data: d }) => (
+      <li><a href={href(`/work/${id}/`)}>
+        <b>{d.title}</b>
+        <span>{d.client}, {verticalLabel(d.vertical, locale)}. {d.summary}{d.metrics[0] && ` ${d.metrics[0].label}: ${d.metrics[0].before} → ${d.metrics[0].after} (${d.metrics[0].tool}, ${date(d.metrics[0].measured)}).`}</span>
+        <i>{date(d.launched)}</i>
+      </a></li>
+    ))}
+  </ul>
+</section>

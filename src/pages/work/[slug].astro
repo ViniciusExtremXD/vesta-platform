@@ -2,12 +2,17 @@
 /**
  * /work/[slug]/ — one page per CONFIRMED case study. Nothing builds until an
  * entry in src/content/cases has `confirmed: true` (client permission plus
- * measured numbers; see content.config.ts). The template lives in
- * components/work/CaseStudy.astro.
+ * measured numbers; see content.config.ts). Every number carries its tool and
+ * date.
  */
+import { Picture } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import CaseStudy from '../../components/work/CaseStudy.astro';
+import Shell from '../../components/film/Shell.astro';
+import Still from '../../components/film/Still.astro';
+import { casesCopy, verticalLabel } from '../../components/work/verticals';
+import { still } from '../../lib/plates';
+import { isoDate } from '../../lib/url';
 import { useI18n } from '../../i18n';
 
 export async function getStaticPaths() {
@@ -16,10 +21,11 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { t, href } = useI18n(Astro.url);
-const { work } = t;
+const { locale, t, date, href } = useI18n(Astro.url);
+const { hero, pages, work } = t;
 const { Content } = await render(entry);
-const d = entry.data;
+const d = entry.data, T = casesCopy(locale);
+const bare = (s: string) => s.replace(/\s*↗\s*$/, '');
 
 const breadcrumbs = {
   '@context': 'https://schema.org',
@@ -32,7 +38,47 @@ const breadcrumbs = {
 ---
 
 <Base title={`${d.title} · Vesta`} description={d.summary} canonical={`/work/${entry.id}/`} ogType="article" jsonLd={breadcrumbs}>
-  <CaseStudy data={d}>
-    <Content />
-  </CaseStudy>
+  <Shell film="still" talk={hero.primary.text} cta={hero.primary.label} line={pages.work.end}>
+    <Fragment slot="film">
+      <section class="vf-chapter is-left" id="hero" data-len="0.3" data-len-m="0.2" data-stay>
+        <h1 class="is-small">{d.client} <em>{verticalLabel(d.vertical, locale)}</em></h1>
+        <p class="vf-lead">{d.summary}</p>
+        <p class="vf-actions">
+          {d.url && <a class="vf-btn" href={d.url} target="_blank" rel="noopener">{bare(T.liveSite)}</a>}
+          <a class="vf-link" href={href('/work/')}>{T.back}</a>
+        </p>
+        <Still src={still('rocha')} poster />
+      </section>
+    </Fragment>
+
+    {d.cover && <section class="vf-block" id="cover"><Picture src={d.cover} alt={T.coverAlt(d.client)} widths={[640, 960, 1400]} sizes="(min-width: 1440px) 1344px, 92vw" formats={['avif', 'webp']} /></section>}
+
+    <section class="vf-block is-split" id="story">
+      <h2 class="is-small">{d.title}</h2>
+      <div class="vf-prose">
+        <p><b>{T.problem}.</b> {d.problem}</p>
+        <p><b>{T.built}.</b> {d.solution}</p>
+        <Content />
+        <p class="vf-small">{d.location}. {T.launched} <time datetime={isoDate(d.launched)}>{date(d.launched)}</time>.</p>
+      </div>
+    </section>
+
+    {
+      d.metrics.length > 0 && (
+        <section class="vf-block is-split" id="measured">
+          <h2 class="is-small">{T.measured}</h2>
+          <div class="vf-scroll">
+            <table class="vf-table is-finds">
+              <thead><tr><th scope="col"><span class="visually-hidden">{T.measured}</span></th><th scope="col">{T.before}</th><th scope="col">{T.after}</th><th scope="col">{T.tool}</th></tr></thead>
+              <tbody>{d.metrics.map((m) => <tr><th scope="row">{m.label}</th><td>{m.before}</td><td>{m.after}</td><td>{m.tool}, <time datetime={isoDate(m.measured)}>{date(m.measured)}</time></td></tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+      )
+    }
+  </Shell>
 </Base>
+
+<script>
+  import '../../scripts/film/still';
+</script>

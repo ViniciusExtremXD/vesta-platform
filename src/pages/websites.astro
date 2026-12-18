@@ -1,27 +1,29 @@
 ---
+/**
+ * /websites/ — the website studio. The film (src/scripts/film/sites.ts): an old
+ * site goes back to raw rock and is carved into a new one, which comes apart in
+ * its six layers. Then, in the light: what it takes to be found, packages,
+ * configurator, process, questions and contact.
+ *
+ * Anchors used elsewhere: #build, #visibility, #pricing, #configure, #process,
+ * #faq. /en/websites/ passes the live client sites in the "live" slot.
+ */
 import Base from '../layouts/Base.astro';
-import Hero from '../components/home/Hero.astro';
-import Problem from '../components/home/Problem.astro';
-import Services from '../components/home/Services.astro';
-import Shutter from '../components/home/Shutter.astro';
-import Build from '../components/home/Build.astro';
-import Visibility from '../components/home/Visibility.astro';
-import TestDrive from '../components/home/TestDrive.astro';
-import Pricing from '../components/home/Pricing.astro';
-import Configurator from '../components/home/Configurator.astro';
-import Process from '../components/home/Process.astro';
-import Faq from '../components/home/Faq.astro';
-import Finale from '../components/home/Finale.astro';
+import Shell from '../components/film/Shell.astro';
+import Still from '../components/film/Still.astro';
+import Faq from '../components/film/Faq.astro';
+import Contact from '../components/film/Contact.astro';
+import Configure from '../components/film/Configure.astro';
+import { LAYERS, plate, slabs, still } from '../lib/plates';
 import { useI18n } from '../i18n';
 
-const { locale, t, ui } = useI18n(Astro.url);
-const { brand, faq, packages, confirmedOnly, websitesPage, webCta } = t;
-
-/* The website studio: the sections that were the home page before the Azure
-   practice moved there, unchanged (ids, anchors, the configurator). The
-   founder section lives on the home page and /about/. A language can add a
-   section under the hero through the "after-hero" slot: /en/websites/ passes
-   the live client sites there (src/components/work/LiveSites.astro). */
+const { locale, t, ui, href, getConcept } = useI18n(Astro.url);
+const { brand, build, care, compare, confirmedOnly, faq, finale, founding, hero, packages, pages, paperwork, pricing, problem, process: steps, services, terms, visibility, wa, websitesPage, film } = t;
+const P = pages.websites;
+const study = getConcept('dental');
+const pictures = await slabs([plate(study.id, locale, 'before'), plate(study.id, locale, 'after'), ...LAYERS.map((l) => plate(study.id, locale, l))]);
+const bare = (s: string) => s.replace(/\s*[→↓]\s*$/, '');
+const plans = packages.map((p) => ({ p, plan: steps.plans[p.id] }));
 
 /* FAQPage from the same rendered, confirmed answers. */
 const faqLd = {
@@ -61,18 +63,157 @@ const offersLd = {
 };
 ---
 
-<Base title={websitesPage.seo.title} description={websitesPage.seo.description} canonical="/websites/" jsonLd={[faqLd, offersLd]} cta={webCta} expect="page-head">
-  <Hero vtHead />
-  <slot name="after-hero" />
-  <Problem />
-  <Services />
-  <Shutter />
-  <Build />
-  <Visibility />
-  <TestDrive />
-  <Pricing />
-  <Configurator />
-  <Process />
-  <Faq />
-  <Finale />
+<Base title={websitesPage.seo.title} description={websitesPage.seo.description} canonical="/websites/" cover="websites" jsonLd={[faqLd, offersLd]}>
+  <Shell film="sites" talk={hero.primary.text} cta={hero.primary.label} line={P.end} pictures={pictures} tail={[0.95, 0.7]} bright>
+    <Fragment slot="film">
+      <section class="vf-chapter is-left" id="hero" data-len="1.1" data-len-m="0.8">
+        <h1>{P.hero.a} <em>{P.hero.b}</em></h1>
+        <p class="vf-lead">{hero.lead}</p>
+        <p class="vf-actions">
+          <a class="vf-btn is-violet" href={wa(hero.primary.text)} target="_blank" rel="noopener" data-wa-intent="hero">{hero.primary.label}</a>
+          <a class="vf-link" href="#pricing">{P.more}</a>
+        </p>
+        <Still src={still(`sites-${locale}`)} poster />
+      </section>
+
+      <section class="vf-chapter is-left" id="problem" data-len="1.9" data-len-m="1.8">
+        <h2 class="is-small">{P.problem.a} <em>{P.problem.b}</em></h2>
+        <ol class="vf-list" data-steps data-one>
+          {problem.rows.map((r) => <li><h3>{r.title}</h3><p>{r.body}</p></li>)}
+        </ol>
+        <Still src={plate(study.id, locale, 'before')} alt={study.aria.before} plate />
+      </section>
+
+      <section class="vf-chapter is-left" id="rebuild" data-len="2.2" data-len-m="2">
+        <h2 class="is-small">{P.rebuild.a} <em>{P.rebuild.b}</em></h2>
+        <ol class="vf-list" data-steps data-one>
+          {services.stations.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}
+        </ol>
+        <Still src={plate(study.id, locale, 'after')} alt={study.aria.static} plate />
+      </section>
+
+      <section class="vf-chapter is-left" id="build" data-len="2.6" data-len-m="2.7">
+        <h2 class="is-small">{P.layers.a} <em>{P.layers.b}</em></h2>
+        <ol class="vf-list is-two" data-steps data-one data-now>
+          {build.layers.map((l) => <li><h3>{l.name}</h3><p>{l.text}</p></li>)}
+        </ol>
+        <Still src={still(`sites-camadas-${locale}`)} />
+      </section>
+
+      <p class="vf-note" data-note="-1 4.1">{study.caption}</p>
+    </Fragment>
+
+    <slot name="live" />
+
+    <section class="vf-block is-split" id="services">
+      <h2 class="is-small">{P.stance.a} <em>{P.stance.b}</em></h2>
+      <div class="vf-prose">
+        <p>{services.bodyB}</p>
+        <p class="vf-nots"><b>{services.notOurWork.label}:</b> {services.notOurWork.items.map((x, i) => <span>{i ? ', ' : ''}{i ? x.charAt(0).toLowerCase() + x.slice(1) : x.charAt(0).toLowerCase() + x.slice(1)}</span>)}. {services.notOurWork.follow}</p>
+      </div>
+    </section>
+
+    <section class="vf-block" id="visibility">
+      <div class="vf-head">
+        <h2 class="is-small">{P.visibility.a} <em>{P.visibility.b}</em></h2>
+        <p class="vf-lead">{visibility.lead}</p>
+      </div>
+      <ul class="vf-cols">
+        {confirmedOnly(visibility.items).map((v) => <li><h3>{v.title}</h3><p>{v.text}</p><p class="vf-small">{v.tag}</p></li>)}
+      </ul>
+      <p class="vf-small vf-foot-note">{visibility.honesty} {visibility.source.text} <a href={visibility.source.url} target="_blank" rel="noopener">{visibility.source.citation}</a></p>
+    </section>
+
+    <section class="vf-block" id="pricing">
+      <div class="vf-head">
+        <h2 class="is-small">{P.pricing.a} <em>{P.pricing.b}</em></h2>
+        <p class="vf-lead">{pricing.lead}</p>
+      </div>
+      <div class="vf-packs">
+        {
+          packages.map((p) => (
+            <article class:list={['vf-pack', { 'is-main': p.recommended?.confirmed }]}>
+              <p class="vf-tag">{p.recommended?.confirmed ? p.recommended.text : ' '}</p>
+              <h3>{p.name}</h3>
+              <p class="vf-price">{p.price.display}<span>{p.daysLabel}</span></p>
+              <p class="vf-soft">{p.tagline}</p>
+              <ul class="vf-ticks">{confirmedOnly(p.includes).map((x) => <li>{x.text}</li>)}</ul>
+              <p class="vf-actions">
+                <a class={p.recommended?.confirmed ? 'vf-btn is-violet' : 'vf-btn is-tall'} href={wa(p.waText)} target="_blank" rel="noopener" data-wa-intent={`pricing-${p.id}`}>{bare(p.cta)}</a>
+                <a class="vf-link" href="#configure" data-pick={p.id}>{p.configure.label}</a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="vf-duo">
+        <div>
+          <h3>{pricing.rangeNote.title}</h3>
+          <p class="vf-soft">{pricing.rangeNote.text}</p>
+        </div>
+        <div>
+          <h3>{care.title}</h3>
+          <p class="vf-soft">{care.body}</p>
+          <p><a class="vf-link" href={wa(care.cta.text)} target="_blank" rel="noopener" data-wa-intent="care">{bare(care.cta.label)}</a></p>
+        </div>
+      </div>
+      <div class="vf-faq">
+        <details>
+          <summary>{P.details}</summary>
+          <div class="vf-scroll" tabindex="0" role="region" aria-label={compare.caption}>
+            <table class="vf-table">
+              <thead><tr><th scope="col"><span class="visually-hidden">{compare.rowHeader}</span></th>{compare.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+              <tbody>
+                {confirmedOnly(compare.rows).map((r) => (
+                  <tr><th scope="row">{r.label}</th>{r.values.map((v) => <td>{v === true ? <span role="img" aria-label={compare.included.label}>✓</span> : v === false ? <span role="img" aria-label={compare.notIncluded.label}>–</span> : v}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>{paperwork.title}</summary>
+          <dl class="vf-cells">{paperwork.cells.map((c) => <div><dt>{c.value}</dt><dd>{c.caption}</dd></div>)}</dl>
+          {terms.assurance.confirmed && <p>{terms.assurance.text}</p>}
+        </details>
+        {founding.confirmed && (
+          <details>
+            <summary>{founding.title}</summary>
+            <p>{founding.body} <a href={wa(founding.cta.text)} target="_blank" rel="noopener" data-wa-intent="founding">{bare(founding.cta.label)}</a></p>
+          </details>
+        )}
+      </div>
+    </section>
+
+    <Configure title={P.configure} />
+
+    <section class="vf-block is-split" id="process">
+      <div>
+        <h2 class="is-small">{P.process.a} <em>{P.process.b}</em></h2>
+        <p class="vf-lead">{steps.sub}</p>
+        <p class="vf-soft vf-more"><b>{steps.whatYouBring.title}:</b> {steps.whatYouBring.items.map((x, i) => `${i ? '; ' : ''}${x.charAt(0).toLowerCase()}${x.slice(1)}`).join('')}. {steps.whatYouBring.closing}</p>
+      </div>
+      <div class="vf-tabs">
+        <fieldset>
+          <legend class="visually-hidden">{ui.process.tabs}</legend>
+          {plans.map(({ p, plan }) => <label><input type="radio" name="plan" value={p.id} checked={p.id === steps.defaultPlan} /><span>{plan.tab}</span></label>)}
+        </fieldset>
+        {
+          plans.map(({ p, plan }) => (
+            <ol class="vf-time" data-plan={p.id}>
+              {plan.milestones.map((m) => <li><i>{m.time}</i><div><h3>{m.title}</h3><p>{m.body}</p></div></li>)}
+            </ol>
+          ))
+        }
+        <p class="vf-small">{steps.note}</p>
+      </div>
+    </section>
+
+    <Faq title={film.faq.title} items={confirmedOnly(faq)} />
+    <Contact title={P.contact} lead={finale.body} label={finale.intentsLabel} needs={finale.intents} subject={finale.email.subject} />
+  </Shell>
 </Base>
+
+<script>
+  import '../scripts/film/sites';
+</script>
