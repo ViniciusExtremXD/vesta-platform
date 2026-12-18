@@ -65,7 +65,7 @@ const glv = (v: number[]): string => `vec3(${v.map((c) => c.toFixed(5)).join(', 
 const HMIN = -0.17;
 const HMAX = 0.1;
 
-const COMMON = /* glsl */ `
+export const COMMON = /* glsl */ `
 const float HMIN = ${HMIN.toFixed(3)};
 const float HMAX = ${HMAX.toFixed(3)};
 const vec3 AX = vec3(1.0, 0.974, 0.780);
@@ -132,7 +132,7 @@ const NAMED = [
   [23.6, 201.5, 0.042, 0.7], // Minucia
 ];
 
-const FS_BAKE = /* glsl */ `#version 300 es
+export const FS_BAKE = /* glsl */ `#version 300 es
 precision highp float;
 uniform int uFace;
 uniform int uZero;
@@ -302,7 +302,7 @@ void main() {
 }`;
 
 /* normals of the full relief, from the 16-bit height by central differences */
-const FS_NORMAL = /* glsl */ `#version 300 es
+export const FS_NORMAL = /* glsl */ `#version 300 es
 precision highp float;
 uniform int uFace;
 uniform float uN;
@@ -450,6 +450,18 @@ const lowPower = (): boolean => {
   return !window.matchMedia('(pointer: fine)').matches || (nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4;
 };
 
+/** The tables the relief bake reads (shared with the home film, src/scripts/film/scene.ts). */
+export function feedBake(gl: WebGL2RenderingContext, p: WebGLProgram): void {
+  const flat = (a: number[][]) => new Float32Array(a.flat());
+  const at = (n: string) => gl.getUniformLocation(p, n);
+  gl.useProgram(p);
+  gl.uniform1i(at('uZero'), 0);
+  gl.uniform4fv(at('uLay'), flat(LAYERS));
+  gl.uniform4fv(at('uNz'), flat(NZ.map((q) => [q[0], q[1], q[2], 0])));
+  gl.uniform4fv(at('uNamed'), flat(NAMED.map((c) => [...dir(c[0], c[1]), c[2]])));
+  gl.uniform1fv(at('uNamedF'), new Float32Array(NAMED.map((c) => c[3])));
+}
+
 class Engine {
   readonly canvas: HTMLCanvasElement;
   readonly gl: WebGL2RenderingContext;
@@ -545,13 +557,7 @@ class Engine {
           this.lost.forEach((f) => f());
           return;
         }
-        gl.useProgram(pBake);
-        const flat = (a: number[][]) => new Float32Array(a.flat());
-        gl.uniform1i(gl.getUniformLocation(pBake, 'uZero'), 0);
-        gl.uniform4fv(gl.getUniformLocation(pBake, 'uLay'), flat(LAYERS));
-        gl.uniform4fv(gl.getUniformLocation(pBake, 'uNz'), flat(NZ.map((q) => [q[0], q[1], q[2], 0])));
-        gl.uniform4fv(gl.getUniformLocation(pBake, 'uNamed'), flat(NAMED.map((c) => [...dir(c[0], c[1]), c[2]])));
-        gl.uniform1fv(gl.getUniformLocation(pBake, 'uNamedF'), new Float32Array(NAMED.map((c) => c[3])));
+        feedBake(gl, pBake);
         step = 1;
       }
       if (step <= 6) bake(pBake, step - 1, true);

@@ -1,26 +1,17 @@
 ---
+import { Font } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Hero from '../components/home/Hero.astro';
-import Fronts from '../components/home/Fronts.astro';
-import Finale from '../components/home/Finale.astro';
-import HeroPortrait from '../components/cloud/HeroPortrait.astro';
-import Doors from '../components/cloud/Doors.astro';
+import CookieNotice from '../components/CookieNotice.astro';
+import Film from '../components/film/Film.astro';
 import { useI18n } from '../i18n';
 
-/* The home page: two business fronts of equal weight (website creation and
-   cloud operations) on the first screen with the founder's face, then the two
-   side by side, the next step per door, the close. `expect` holds the first
-   render until the doors are parsed, so a page transition back home can grow
-   the page head back into its door. */
+/* The home page is a film (src/components/film/Film.astro): it brings its own
+   top bar and close, so Base renders it bare. The cookie notice stays. */
 const { t } = useI18n(Astro.url);
-const { brand, homeHero, homeFinale, fronts } = t;
 ---
 
-<Base title={brand.seo.title} description={brand.seo.description} canonical="/" expect="start">
-  <Hero data={homeHero} fronts={fronts} spec={false}>
-    <HeroPortrait slot="stage" />
-  </Hero>
-  <Fronts />
-  <Doors />
-  <Finale data={homeFinale} />
+<Base title={t.brand.seo.title} description={t.brand.seo.description} canonical="/" bodyClass="vf-page" bare>
+  <Font slot="head" cssVariable="--font-serif" preload />
+  <Film />
+  {t.tracking.gtmId && <CookieNotice />}
 </Base>

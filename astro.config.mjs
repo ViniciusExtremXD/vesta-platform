@@ -42,6 +42,17 @@ export default defineConfig({
       fallbacks: ['Arial', 'Helvetica Neue', 'sans-serif'],
       options: { experimental: { variableAxis: { wdth: [['75', '125']] } } },
     },
+    // The emphasis in the home film's titles (src/components/film/).
+    {
+      name: 'Instrument Serif',
+      cssVariable: '--font-serif',
+      provider: fontProviders.google(),
+      weights: [400],
+      styles: ['italic'],
+      subsets: ['latin'],
+      display: 'swap',
+      fallbacks: ['Georgia', 'serif'],
+    },
   ],
   devToolbar: { enabled: false },
 });

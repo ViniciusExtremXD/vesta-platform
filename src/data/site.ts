@@ -2954,3 +2954,93 @@ export const legal = {
   privacyUrl: '/privacy/',
   copyright: `© ${new Date().getFullYear()} ${brand.legalName} · CNPJ ${brand.cnpj} · ${brand.city}, ${brand.country}`,
 };
+
+/* ------------------------------------------------------ the home film */
+
+/**
+ * The home page (src/components/film/): one continuous 3D film led by the
+ * scroll. The rock is 4 Vesta; the fire inside it is the goddess of the
+ * hearth (about.theName). Titles come in two parts: plain, then the emphasis.
+ * Every fact here is stated elsewhere in this file.
+ */
+export interface FilmTitle {
+  a: string;
+  b: string;
+}
+export interface FilmRow {
+  name: string;
+  text: string;
+  value: string;
+  href: string;
+}
+
+export const film = {
+  menu: [
+    { label: 'Websites', href: '/websites/' },
+    { label: 'Azure cloud', href: '/azure/' },
+    { label: 'Engagements', href: '/engagements/' },
+    { label: 'About', href: '/about/' },
+  ] satisfies Link[],
+  calm: 'View without motion',
+  moving: 'View with motion',
+  hint: 'Scroll',
+  hero: {
+    title: { a: 'Websites and Azure cloud,', b: 'by one engineer.' } satisfies FilmTitle,
+    lead: 'Vesta builds websites for businesses and runs Microsoft Azure environments. The person you talk to is the one who does the work.',
+    cta: 'Talk to Vinícius',
+    more: 'See what Vesta does',
+  },
+  sites: {
+    title: { a: 'Websites', b: 'made to measure.' } satisfies FilmTitle,
+    lead: 'New or rebuilt, in custom code, set up to be found on Google. Fixed prices from $1,200.',
+    more: { label: 'See website creation', href: '/websites/' } satisfies Link,
+  },
+  /** Drawn on the carved slab: a page for nobody in particular. */
+  page: { brand: 'Your business', nav: ['Services', 'About', 'Contact'], h1: 'Your business,', h2: 'well presented.', text: ['What you do, for whom', 'and how to reach you.'], button: 'WhatsApp' },
+  fire: {
+    title: { a: 'A fire that', b: 'never goes out.' } satisfies FilmTitle,
+    lead: 'In ancient Rome, Vesta was the goddess of the hearth, whose fire was never allowed to go out. Vesta looks after your Azure with the same care.',
+  },
+  cloud: {
+    title: { a: 'Your Azure,', b: 'in order.' } satisfies FilmTitle,
+    more: { label: 'See cloud operations', href: '/azure/' } satisfies Link,
+  },
+  steps: {
+    title: { a: 'From the first message', b: 'to delivery.' } satisfies FilmTitle,
+    items: [
+      { title: 'Conversation', text: 'You say what you need on WhatsApp. The answer comes from the engineer who would do the work.' },
+      { title: 'Free analysis', text: 'The right website package, or a read-only review of the Azure bill.' },
+      { title: 'Price in writing', text: 'Scope, timeline and price agreed before work starts.' },
+      { title: 'Delivery', text: 'The site live in your accounts, or the Azure changes documented, each with its rollback.' },
+    ],
+  },
+  engineer: {
+    title: { a: 'One engineer,', b: 'start to finish.' } satisfies FilmTitle,
+    lead: 'Vinícius Magno holds a B.S. in Computer Science from Mackenzie and builds websites and runs Azure environments himself.',
+    more: { label: 'Meet Vinícius', href: '/about/' } satisfies Link,
+  },
+  start: {
+    title: { a: 'Where', b: 'to start.' } satisfies FilmTitle,
+    groups: [
+      {
+        name: 'Websites',
+        rows: packages.map((p) => ({ name: p.name, text: p.tagline, value: p.price.display, href: '/websites/#pricing' })) as FilmRow[],
+        more: { label: 'Sites built by Vesta', href: '/work/' } satisfies Link,
+      },
+      {
+        name: 'Azure cloud',
+        rows: engagements.models.map((m) => ({ name: m.name, text: m.tagline, value: m.price, href: '/engagements/' })) as FilmRow[],
+        more: { label: 'How an engagement works', href: '/engagements/' } satisfies Link,
+      },
+    ],
+  },
+  faq: {
+    title: { a: 'Common', b: 'questions.' } satisfies FilmTitle,
+    items: [faq[3], faq[4], faq[1], faq[5], cloudFaq[0], cloudFaq[1]],
+  },
+  contact: {
+    title: { a: 'Send a few lines.', b: 'Get a free first analysis.' } satisfies FilmTitle,
+    lead: homeFinale.body,
+  },
+  end: { line: 'Websites and Azure cloud, by one engineer.', cta: 'Talk on WhatsApp' },
+};

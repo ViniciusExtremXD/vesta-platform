@@ -285,6 +285,7 @@ const IN_PAGE = {
       'data-scene',
       'data-asteroid',
       'data-dive',
+      'data-film', // a home é um filme conduzido pela rolagem (src/scripts/film/)
     ];
 
     const covered = (el) => {
@@ -866,8 +867,8 @@ O navegador carregou "${served}" em ${route} — nao e este site. Abortando.`);
       // do documento pegava o grafismo de fundo do hero, que não é
       // representativo do que o visitante lê.
       entry.curves = [];
-      // A home é o hub (hero, portas, fecho): mede as portas e o H2 delas.
-      for (const sel of ['#start [data-reveal]', '#start h2[data-split]', '.foot-brand[data-reveal]']) {
+      // A home é um filme (src/scripts/film/): não tem revelações para medir.
+      for (const sel of []) {
         entry.curves.push(await measureEntryCurve(page, sel));
       }
     }

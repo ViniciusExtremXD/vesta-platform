@@ -8,10 +8,12 @@ Site da Vesta, com **duas frentes de peso igual** sob a mesma marca: criação d
 e sustentação em nuvem (Azure). Voz executiva: frases curtas e factuais, sem trocadilho
 e sem exagero (dono, dez/2026).
 
-- **Home (`/`)**: hero com o título das duas frentes, um cartão por frente (cada um é uma
-  porta), o rosto do Vinícius (retrato no desktop, chip com foto acima do título no
-  celular); as duas frentes lado a lado (`#services`); três portas (contratação em nuvem,
-  estudos de sites, o engenheiro) e o fecho com as duas frentes (`homeFinale`).
+- **Home (`/`)**: um **filme 3D conduzido pela rolagem** (dez/2026, no formato aprovado nos
+  sites da Twogo e do Grupo Alvo). A rocha é 4 Vesta, com fogo dentro: ela é lapidada até virar
+  uma página (criação de sites), volta a ser rocha e se abre (a deusa cujo fogo não se apaga,
+  a nuvem), seis pedras entram em órbita (os seis serviços), a rocha desenha a própria órbita em
+  quatro etapas, emoldura o Vinícius e termina como a estrela do logo. Depois do filme vem o
+  conteúdo corrido: por onde começar, perguntas e contato. Ver "O filme da home".
 - **Sustentação em nuvem:** administração de ambientes Microsoft Azure, redução de
   custos (FinOps), otimização de ambientes e excelência operacional. Toda contratação começa por uma revisão de custos gratuita e
   somente leitura (Reader + Cost Management Reader), lida contra os cinco pilares do Azure
@@ -124,7 +126,7 @@ mediana de 3 execuções) e grava `src/data/measurements.json`. Com `performance
 o widget do hero não renderiza.
 
 Imagens de Open Graph (`public/og/`, português `default.png` e inglês `default-en.png`):
-`npm run og`.
+`npm run og` (as capas padrão hoje saem do filme: `scripts/film-stills.mjs`).
 
 ---
 
@@ -163,6 +165,25 @@ scripts/
   measure.mjs            Lighthouse local → measurements.json
   gen-og.mjs             imagens OG (pt e en) · gen-portrait.mjs: retrato em P&B
 ```
+
+## O filme da home
+
+- `src/components/film/Film.astro`: o HTML. É uma página comum, empilhada e legível, sem
+  JavaScript, sem WebGL2, sem placa de vídeo ou com o movimento desligado. Cada capítulo diz em
+  `data-in`/`data-out` em que trecho do filme aparece (`-m` vale para o celular).
+- `src/scripts/film/film.ts`: o roteiro (câmera, luz, objetos e texto no mesmo progresso).
+  `src/scripts/film/scene.ts`: a cena, WebGL2 puro em malhas; o relevo vem do mesmo cálculo do
+  `<Asteroid>` (`asteroid.ts`). `src/styles/film.css`: o visual. Textos: `film` em `site.ts` e
+  `site.pt.ts`.
+- A página abre parada e o filme assume depois de carregar; a primeira tela é igual nas duas, e
+  a foto da rocha segura o lugar. O movimento vale para todos (decisão do dono), com "Ver sem
+  movimento" no rodapé, que fica lembrado.
+- **O celular tem corte próprio** (`PACE` em `film.ts`): texto no alto ou dentro da órbita, uma
+  informação por vez, filme mais curto, malha e relevo menores.
+- `?filme` aceita desenho sem placa de vídeo e expõe `__film.seek(p)` / `__film.close(q)` para
+  testes. `node scripts/film-stills.mjs <endereço>` refaz as imagens paradas
+  (`src/assets/film/`) e as capas de link (`public/og/default*.png`).
+- A home anterior está na etiqueta `site-anterior-2026-12-18`.
 
 ## Regras de desempenho (não regredir)
 

@@ -236,6 +236,7 @@ const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
 
     <Font cssVariable="--font-sans" preload />
+    <slot name="head" />
 
     {tracking.searchConsoleToken && <meta name="google-site-verification" content={tracking.searchConsoleToken} />}
     {
