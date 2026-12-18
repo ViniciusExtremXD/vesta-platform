@@ -1,0 +1,40 @@
+---
+/**
+ * The owner's lockup for the close of the film, in the same geometry as
+ * ui/LogoMark.astro (fitted to the artwork) but still: here the star is the
+ * core of the rock, drawn by the scene where .vf-star says. Without the film
+ * the star is the one in this drawing.
+ */
+const rad = (d: number) => (d * Math.PI) / 180;
+const f = (n: number) => +n.toFixed(2);
+interface Ell { cx: number; cy: number; a: number; b: number; rot: number }
+const at = (e: Ell, phi: number): [number, number] => {
+  const t = rad(e.rot), u = e.a * Math.cos(rad(phi)), v = e.b * Math.sin(rad(phi));
+  return [f(e.cx + u * Math.cos(t) - v * Math.sin(t)), f(e.cy + u * Math.sin(t) + v * Math.cos(t))];
+};
+const RING: Ell = { cx: 524, cy: 516, a: 521, b: 184, rot: -38.7 };
+const outer: Ell = { ...RING, cx: RING.cx - 7, cy: RING.cy + 9, a: RING.a + 13, b: RING.b + 13 };
+const inner: Ell = { ...RING, cx: RING.cx + 2, cy: RING.cy - 2, a: RING.a - 8, b: RING.b - 7 };
+const full = (e: Ell) => `M${at(e, 0)} A${e.a} ${e.b} ${e.rot} 0 1 ${at(e, 180)} A${e.a} ${e.b} ${e.rot} 0 1 ${at(e, 0)}Z`;
+const draw = `M${at(RING, 258)} A${RING.a} ${RING.b} ${RING.rot} 1 0 ${at(RING, -2)}`;
+const swoosh = `M483,521 L549,666 C564,498 668,306 ${at(RING, 5)} C790,160 596,262 483,521Z`;
+const [sx, sy] = at(RING, 56);
+const W = 2674, Y = 20, H = 955, r = 46;
+const spike = (l: number, w: number) => `M${sx - l},${sy} L${sx - w},${sy - w} L${sx},${sy - l} L${sx + w},${sy - w} L${sx + l},${sy} L${sx + w},${sy + w} L${sx},${sy + l} L${sx - w},${sy + w}Z`;
+const slot = `left:${f(((sx - r) / W) * 100)}%;top:${f(((sy - r - Y) / H) * 100)}%;width:${f(((2 * r) / W) * 100)}%`;
+---
+
+<div class="vf-lockup">
+  <svg viewBox={`0 ${Y} ${W} ${H}`} role="img" aria-label="Vesta" overflow="visible">
+    <defs>
+      <mask id="vf-arc" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1200" height="1160"><path d={draw} fill="none" stroke="#fff" stroke-width="80" /></mask>
+      <radialGradient id="vf-orb"><stop offset="0" stop-color="#fff" /><stop offset="0.45" stop-color="#ecd9ff" /><stop offset="1" stop-color="#8a3bff" /></radialGradient>
+    </defs>
+    <path d={`${full(outer)} ${full(inner)}`} fill="#f3f0fa" fill-rule="evenodd" mask="url(#vf-arc)" />
+    <polygon points="140,210 295,210 515,688 405,748" fill="#9f22fb" />
+    <path d={swoosh} fill="#f3f0fa" />
+    <g class="vf-star-still"><path d={spike(168, 7)} fill="#c9a6ff" /><circle cx={sx} cy={sy} r={r} fill="url(#vf-orb)" /></g>
+    <text x="1030" y="630" textLength="1620" lengthAdjust="spacing" fill="#f3f0fa">VESTA</text>
+  </svg>
+  <i class="vf-star" style={slot} aria-hidden="true"></i>
+</div>

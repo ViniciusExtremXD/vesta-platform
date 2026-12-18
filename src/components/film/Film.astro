@@ -1,0 +1,197 @@
+---
+/**
+ * The home page: one 3D film led by the scroll (src/scripts/film/).
+ *
+ * The markup is a plain page first: without JavaScript, WebGL2 or a GPU, or
+ * when the visitor asks for no motion, every section stacks and reads. With
+ * the film on (html.is-live) the chapters are fixed and the scroll shows one
+ * at a time; data-in / data-out are positions in the film (the -m pair is for
+ * phones), data-go is a jump to one.
+ *
+ * Conversion events keep working: every contact link is a real wa.me or
+ * mailto: link inside a section with an id (src/scripts/track.ts).
+ */
+import { Picture } from 'astro:assets';
+import '../../styles/film.css';
+import portrait from '../../assets/vinicius-magno.jpg';
+import rock from '../../assets/film/rocha.webp';
+import slab from '../../assets/film/pagina.webp';
+import fire from '../../assets/film/fogo.webp';
+import { useI18n } from '../../i18n';
+import Logo from '../Logo.astro';
+import LangSwitch from '../LangSwitch.astro';
+import Lockup from './Lockup.astro';
+
+const { t, href } = useI18n(Astro.url);
+const { film: c, wa, mail, waMessages, homeFinale, navUi, brand, contact, founder, footer } = t;
+const talk = wa(waMessages.general);
+const year = new Date().getFullYear();
+const legal = footer.columns.studio.links;
+---
+
+<div class="vf" data-film data-page={JSON.stringify(c.page)}>
+  <canvas class="vf-scene" aria-hidden="true"></canvas>
+
+  <header class="vf-top">
+    <a class="vf-brand" href={href('/')} data-go="0" aria-label={navUi.homeAria}><Logo eager alt="" height={38} /></a>
+    <nav class="vf-menu" aria-label="Menu">
+      {c.menu.map((l) => <a href={href(l.href)}>{l.label}</a>)}
+    </nav>
+    <LangSwitch class="vf-lang" />
+    <a class="vf-btn" href={talk} target="_blank" rel="noopener" data-wa-intent="topo">WhatsApp</a>
+    <button type="button" class="vf-btn vf-open" data-menu-open aria-haspopup="dialog">{navUi.menu}</button>
+  </header>
+
+  <div class="vf-film">
+    <section class="vf-chapter is-left" id="topo" data-in="-1 -1" data-out="0.048 0.070">
+      <h1>{c.hero.title.a} <em>{c.hero.title.b}</em></h1>
+      <p class="vf-lead">{c.hero.lead}</p>
+      <p class="vf-actions">
+        <a class="vf-btn is-violet" href={talk} target="_blank" rel="noopener">{c.hero.cta}</a>
+        <a class="vf-link" href="#sites" data-go="0.205">{c.hero.more}</a>
+      </p>
+      <Picture src={rock} alt="" widths={[480, 760, 1080]} sizes="(min-width: 861px) 60vw, 92vw" formats={['avif', 'webp']} pictureAttributes={{ class: "vf-still is-poster" }} loading="eager" fetchpriority="high" decoding="async" />
+    </section>
+
+    <section class="vf-chapter is-left" id="sites" data-in="0.112 0.134" data-in-m="0.086 0.104" data-out="0.262 0.282">
+      <h2>{c.sites.title.a} <em>{c.sites.title.b}</em></h2>
+      <p class="vf-lead">{c.sites.lead}</p>
+      <p class="vf-more"><a class="vf-link" href={href(c.sites.more.href)}>{c.sites.more.label}</a></p>
+      <Picture src={slab} alt="" widths={[480, 760, 1080]} sizes="(min-width: 861px) 44vw, 92vw" formats={['avif', 'webp']} pictureAttributes={{ class: 'vf-still' }} loading="lazy" decoding="async" />
+    </section>
+
+    <section class="vf-chapter is-left" id="fogo" data-in="0.326 0.346" data-out="0.428 0.448">
+      <h2>{c.fire.title.a} <em>{c.fire.title.b}</em></h2>
+      <p class="vf-lead">{c.fire.lead}</p>
+      <Picture src={fire} alt="" widths={[480, 760, 1080]} sizes="(min-width: 861px) 44vw, 92vw" formats={['avif', 'webp']} pictureAttributes={{ class: 'vf-still' }} loading="lazy" decoding="async" />
+    </section>
+
+    <section class="vf-chapter is-right is-light" id="nuvem" data-in="0.540 0.562" data-out="0.696 0.712">
+      <h2 class="is-small">{c.cloud.title.a} <em>{c.cloud.title.b}</em></h2>
+      <ul class="vf-services">
+        {t.catalog.items.map((it) => <li><h3>{it.title}</h3><p>{it.short}</p></li>)}
+      </ul>
+      <p class="vf-more"><a class="vf-link" href={href(c.cloud.more.href)}>{c.cloud.more.label}</a></p>
+    </section>
+
+    <section class="vf-chapter is-right" id="processo" data-in="0.778 0.796" data-out="0.888 0.900">
+      <h2 class="is-small">{c.steps.title.a} <em>{c.steps.title.b}</em></h2>
+      <ol class="vf-steps">
+        {c.steps.items.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </section>
+
+    <section class="vf-chapter vf-person" id="engenheiro" data-in="0.922 0.950" data-out="2 2" data-still>
+      <Picture src={portrait} alt={founder.portrait.alt} widths={[320, 480, 720]} sizes="(min-width: 861px) 400px, 60vw" formats={['avif', 'webp']} pictureAttributes={{ class: 'vf-photo' }} loading="lazy" decoding="async" />
+      <div>
+        <h2 class="is-small">{c.engineer.title.a} <em>{c.engineer.title.b}</em></h2>
+        <p class="vf-lead">{c.engineer.lead}</p>
+        <p class="vf-more"><a class="vf-link" href={href(c.engineer.more.href)}>{c.engineer.more.label}</a></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="vf-sheet is-light">
+    <section class="vf-block" id="comecar">
+      <h2 class="is-small">{c.start.title.a} <em>{c.start.title.b}</em></h2>
+      <div class="vf-groups">
+        {c.start.groups.map((g) => (
+          <div>
+            <h3>{g.name}</h3>
+            <ul class="vf-rows">
+              {g.rows.map((r) => (
+                <li><a href={href(r.href)}><b>{r.name}</b><span>{r.text}</span><i>{r.value}</i></a></li>
+              ))}
+            </ul>
+            <p><a class="vf-link" href={href(g.more.href)}>{g.more.label}</a></p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="vf-block is-split" id="duvidas">
+      <h2 class="is-small">{c.faq.title.a} <em>{c.faq.title.b}</em></h2>
+      <div class="vf-faq">
+        {c.faq.items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </section>
+
+    <section class="vf-block is-split" id="contato">
+      <div>
+        <h2 class="is-small">{c.contact.title.a} <em>{c.contact.title.b}</em></h2>
+        <p class="vf-lead">{c.contact.lead}</p>
+        <p class="vf-more"><a class="vf-link" href={mail()}>{contact.email.address}</a></p>
+      </div>
+      <ul class="vf-needs" aria-label={homeFinale.intentsLabel}>
+        {homeFinale.intents.map((n) => (
+          <li><a href={wa(n.text)} target="_blank" rel="noopener" data-wa-intent={n.id}><span>{n.label}</span><i>WhatsApp</i></a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <div class="vf-last">
+    <section class="vf-finale" id="final">
+      <div class="vf-end">
+        <Lockup />
+        <div class="vf-end-row">
+          <p>{c.end.line}</p>
+          <a class="vf-btn is-violet" href={talk} target="_blank" rel="noopener">{c.end.cta}</a>
+        </div>
+      </div>
+      <footer class="vf-foot">
+        <span>© {year} {brand.legalName}</span>
+        {legal.map((l) => <a href={href(l.href)}>{l.label}</a>)}
+        <a href={contact.linkedin.url} target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="vf-calm" data-motion data-calm={c.calm} data-moving={c.moving} hidden>{c.calm}</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="vf-bar" aria-hidden="true"><i></i></div>
+  <p class="vf-hint" aria-hidden="true">{c.hint}</p>
+
+  <dialog class="vf-dialog" data-menu aria-label={navUi.menu}>
+    <div class="vf-dialog-top"><Logo alt="" height={38} /><button type="button" class="vf-btn" data-menu-close>{navUi.close}</button></div>
+    <nav>
+      {c.menu.map((l) => <a href={href(l.href)}>{l.label}</a>)}
+      <a href={href('/contact/')}>{footer.columns.contact.title}</a>
+    </nav>
+    <div class="vf-dialog-end"><a class="vf-btn is-violet" href={talk} target="_blank" rel="noopener" data-wa-intent="menu">{c.hero.cta}</a><LangSwitch /></div>
+  </dialog>
+</div>
+
+<script>
+  import { startFilm } from '../../scripts/film/film';
+
+  /* Motion is on for everyone (owner's decision, as on the other pages); whoever
+     prefers stillness turns it off at the foot of the page, and it is remembered. */
+  const KEY = 'vesta-calm';
+  let calm = false;
+  try { calm = localStorage.getItem(KEY) === '1'; } catch { /* private mode */ }
+
+  /* The first screen of the plain page and of the film are the same picture, so
+     the page opens plain and the film takes over once everything has loaded. */
+  const begin = () => { if (startFilm()) offer(); };
+  const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+  const settle = () => (idle ? idle(begin, { timeout: 400 }) : setTimeout(begin, 80));
+
+  const toggle = document.querySelector<HTMLButtonElement>('[data-motion]');
+  function offer() {
+    if (!toggle) return;
+    toggle.hidden = false;
+    toggle.textContent = (calm ? toggle.dataset.moving : toggle.dataset.calm) || '';
+    toggle.addEventListener('click', () => {
+      try { if (calm) localStorage.removeItem(KEY); else localStorage.setItem(KEY, '1'); } catch { /* ignore */ }
+      scrollTo(0, 0);
+      location.reload();
+    });
+  }
+  if (calm) offer();
+  else if (document.readyState === 'complete') settle();
+  else addEventListener('load', settle, { once: true });
+
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
+  menu?.addEventListener('click', (e) => { if ((e.target as Element).closest('a, [data-menu-close]')) menu.close(); });
+</script>

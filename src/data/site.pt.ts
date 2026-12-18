@@ -2151,3 +2151,75 @@ export const legal: typeof en.legal = {
   privacyUrl: en.legal.privacyUrl,
   copyright: `© ${new Date().getFullYear()} ${brand.legalName} · CNPJ ${brand.cnpj} · ${brand.city}, ${brand.country}`,
 };
+
+/* ------------------------------------------------------ the home film */
+
+export const film: typeof en.film = {
+  menu: [
+    { label: 'Criação de sites', href: '/websites/' },
+    { label: 'Nuvem Azure', href: '/azure/' },
+    { label: 'Contratação', href: '/engagements/' },
+    { label: 'Sobre', href: '/about/' },
+  ],
+  calm: 'Ver sem movimento',
+  moving: 'Ver com movimento',
+  hint: 'Role a página',
+  hero: {
+    title: { a: 'Sites e nuvem Azure,', b: 'feitos por um engenheiro.' },
+    lead: 'A Vesta cria sites para empresas e cuida de ambientes Microsoft Azure. Quem conversa com você é quem faz o trabalho.',
+    cta: 'Fale com o Vinícius',
+    more: 'Ver o que a Vesta faz',
+  },
+  sites: {
+    title: { a: 'Sites feitos', b: 'sob medida.' },
+    lead: 'Novos ou refeitos, com código próprio e prontos para o Google. A partir de R$\u00a0497, com domínio e hospedagem no primeiro ano.',
+    more: { label: 'Ver criação de sites', href: '/websites/' },
+  },
+  page: { brand: 'Sua empresa', nav: ['Serviços', 'Sobre', 'Contato'], h1: 'Sua empresa,', h2: 'bem apresentada.', text: ['O que você faz, para quem', 'e como falar com você.'], button: 'WhatsApp' },
+  fire: {
+    title: { a: 'Um fogo que', b: 'não se apaga.' },
+    lead: 'Na Roma antiga, Vesta era a deusa do lar, cujo fogo nunca podia se apagar. É com esse cuidado que a Vesta trata o seu Azure.',
+  },
+  cloud: {
+    title: { a: 'Seu Azure', b: 'em ordem.' },
+    more: { label: 'Ver sustentação em nuvem', href: '/azure/' },
+  },
+  steps: {
+    title: { a: 'Da primeira mensagem', b: 'à entrega.' },
+    items: [
+      { title: 'Conversa', text: 'Você conta o que precisa pelo WhatsApp. Quem responde é o engenheiro que faria o trabalho.' },
+      { title: 'Análise grátis', text: 'O orçamento do site ou a revisão, somente leitura, da fatura do Azure.' },
+      { title: 'Preço por escrito', text: 'Escopo, prazo e valor combinados antes de o trabalho começar.' },
+      { title: 'Entrega', text: 'O site no ar, nas suas contas, ou as mudanças no Azure documentadas, cada uma com caminho de volta.' },
+    ],
+  },
+  engineer: {
+    title: { a: 'Um engenheiro,', b: 'do começo ao fim.' },
+    lead: 'Vinícius Magno é bacharel em Ciência da Computação pelo Mackenzie. Ele mesmo cria os sites e cuida dos ambientes Azure.',
+    more: { label: 'Conheça o Vinícius', href: '/about/' },
+  },
+  start: {
+    title: { a: 'Por onde', b: 'começar.' },
+    groups: [
+      {
+        name: 'Sites, a partir de R$\u00a0497',
+        rows: packages.map((p) => ({ name: p.name, text: p.tagline, value: p.daysLabel, href: '/websites/#pricing' })),
+        more: { label: 'Estudos de sites', href: '/work/' },
+      },
+      {
+        name: 'Nuvem Azure',
+        rows: engagements.models.map((m) => ({ name: m.name, text: m.tagline, value: m.price, href: '/engagements/' })),
+        more: { label: 'Como funciona a contratação', href: '/engagements/' },
+      },
+    ],
+  },
+  faq: {
+    title: { a: 'Perguntas', b: 'frequentes.' },
+    items: [faq[3], faq[4], faq[1], faq[5], cloudFaq[0], cloudFaq[1]],
+  },
+  contact: {
+    title: { a: 'Envie algumas linhas.', b: 'Receba uma análise grátis.' },
+    lead: homeFinale.body,
+  },
+  end: { line: 'Sites e nuvem Azure, feitos por um engenheiro.', cta: 'Falar no WhatsApp' },
+};
