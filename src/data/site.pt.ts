@@ -8,7 +8,7 @@
    Facts are never retyped: names, numbers, links, ids, phone and e-mail
    come from site.ts. Only words are written here. The exception is the
    commercial terms for Brazil, which exist only in this file (owner,
-   dez/2026): sites from R$ 497 with domain and hosting for the first year,
+   dez/2026): a new site from R$ 895 to R$ 1.749 with domain and hosting for the first year,
    final value agreed before starting; 50% to start and 50% on delivery, Pix
    first and also card (payment link), boleto or bank transfer (owner,
    2026-12-02); contract in Portuguese. No other price in reais may appear,
@@ -1261,11 +1261,11 @@ export const testDrive: typeof en.testDrive = {
 
 const priceOnAnalysis = 'Sob orçamento';
 const [landingEn, googleEn, completeEn] = en.packages;
-/* Brazil: one starting price for every package, no ceiling. The dial and the
+/* Brazil: one range for every package (owner, 2026-12-19). The dial and the
    JSON-LD are drawn from these numbers. Price, lead time (`dayRange`) and the
    recommended flag are set here in full: the English packages (fixed USD
    prices, three business days) must not leak into the Portuguese pages. */
-const priceBr = { min: 497, max: null, from: true, currency: 'BRL', sub: null, note: null } as const;
+const priceBr = { min: 895, max: 1749, from: true, currency: 'BRL', sub: null, note: null } as const;
 
 export const packages: Package[] = [
   {
@@ -1361,8 +1361,8 @@ export const pricing: typeof en.pricing = {
   lead: 'Conte à Vesta o que a empresa precisa. O preço sai de um orçamento grátis e é fechado por escrito antes de o trabalho começar.',
   rangeNote: {
     title: 'Quanto custa um site',
-    text: 'Sites a partir de R$\u00a0497, com domínio e hospedagem no primeiro ano. A partir do segundo ano, a renovação de domínio e hospedagem começa em R$\u00a0147 por ano. O valor final é combinado antes de o trabalho começar.',
-    range: 'A partir de R$\u00a0497',
+    text: 'Um site novo custa de R$\u00a0895 a R$\u00a01.749, com domínio e hospedagem no primeiro ano. A partir do segundo ano, a renovação de domínio e hospedagem começa em R$\u00a0147 por ano. O valor final é combinado antes de o trabalho começar.',
+    range: 'De R$\u00a0895 a R$\u00a01.749',
   },
   analysisCta: 'Pedir orçamento',
   priceLabel: priceOnAnalysis,
@@ -1457,7 +1457,7 @@ function buildSheetRows(sel: ConfigSelection): SheetRow[] {
     { key: 'package', label: 'Pacote', value: p.name, note: null },
     { key: 'start', label: 'Ponto de partida', value: start, note: null },
     { key: 'options', label: 'Opções', value: sel.care ? 'Plano Care' : 'Nenhuma', note: null },
-    { key: 'price', label: 'Preço', value: 'Orçamento grátis', note: sel.care ? 'Care orçado com o projeto' : 'A partir de R$\u00a0497, com domínio e hospedagem no 1º ano; renovação a partir de R$\u00a0147/ano' },
+    { key: 'price', label: 'Preço', value: 'Orçamento grátis', note: sel.care ? 'Care orçado com o projeto' : 'A partir de R$\u00a0895, com domínio e hospedagem no 1º ano; renovação a partir de R$\u00a0147/ano' },
     { key: 'delivery', label: 'Prazo', value: p.daysLabel, note: null },
     { key: 'payment', label: 'Pagamento', value: 'Pix (ou cartão, boleto): 50% no início, 50% na entrega', note: null },
   ];
@@ -1680,7 +1680,7 @@ export const faq: typeof en.faq = [
   },
   {
     q: 'Quanto custa?',
-    a: 'Os sites começam em R$\u00a0497, com domínio e hospedagem no primeiro ano. A partir do segundo ano, a renovação de domínio e hospedagem começa em R$\u00a0147 por ano. O valor final é combinado por escrito antes de o trabalho começar.',
+    a: 'Um site novo custa de R$\u00a0895 a R$\u00a01.749, com domínio e hospedagem no primeiro ano. A partir do segundo ano, a renovação de domínio e hospedagem começa em R$\u00a0147 por ano. O valor final é combinado por escrito antes de o trabalho começar.',
     confirmed: true,
   },
   {
@@ -2172,7 +2172,7 @@ export const film: typeof en.film = {
   },
   sites: {
     title: { a: 'Sites feitos', b: 'sob medida.' },
-    lead: 'Novos ou refeitos, com código próprio e prontos para o Google. A partir de R$\u00a0497, com domínio e hospedagem no primeiro ano.',
+    lead: 'Novos ou refeitos, com código próprio e prontos para o Google. A partir de R$\u00a0895, com domínio e hospedagem no primeiro ano.',
     more: { label: 'Ver criação de sites', href: '/websites/' },
   },
   page: { brand: 'Sua empresa', nav: ['Serviços', 'Sobre', 'Contato'], h1: 'Sua empresa,', h2: 'bem apresentada.', text: ['O que você faz, para quem', 'e como falar com você.'], button: 'WhatsApp' },
@@ -2202,7 +2202,7 @@ export const film: typeof en.film = {
     title: { a: 'Por onde', b: 'começar.' },
     groups: [
       {
-        name: 'Sites, a partir de R$\u00a0497',
+        name: 'Sites, a partir de R$\u00a0895',
         rows: packages.map((p) => ({ name: p.name, text: p.tagline, value: p.daysLabel, href: '/websites/#pricing' })),
         more: { label: 'Estudos de sites', href: '/work/' },
       },

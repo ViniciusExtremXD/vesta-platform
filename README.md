@@ -46,7 +46,7 @@ preço de site (`webCta`) em `/websites/`, `/work/` e nos estudos.
   tipado contra o inglês: `npm run check` acusa chave faltando). Fatos (telefone, e-mail,
   números, links) vêm do `site.ts`, nunca redigitados. Desenhos dos conceitos:
   `src/data/concepts/pt.ts`. Frases soltas de componentes: `src/i18n/ui.ts`.
-- **Condições do Brasil (só no `site.pt.ts`, dono, dez/2026):** sites a partir de R$ 497,
+- **Condições do Brasil (só no `site.pt.ts`, dono, dez/2026):** site novo de R$ 895 a R$ 1.749 (dono, 19/12/2026),
   com domínio e hospedagem no primeiro ano, valor final combinado antes de começar; 50%
   para começar e 50% na entrega; pagamento por Pix em primeiro lugar e, a combinar, cartão
   (por link de pagamento), boleto ou transferência (dono, 02/12/2026); contrato em
